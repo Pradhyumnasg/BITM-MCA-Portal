@@ -36,3 +36,9 @@ next-env.d.ts
 .vscode
 *.swp
 *.swo
+
+# Confidential credentials (Do not push to public GitHub)
+*Credentials*.docx
+Faculty_Credentials.docx
+Student_Credentials.docx
+generate_docs.py
