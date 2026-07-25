@@ -260,7 +260,7 @@ export default function Home() {
                 <span
                   className="gsap-word inline-block font-black tracking-[-0.03em] leading-tight"
                   style={{
-                    fontSize:  "clamp(2.4rem, 6.2vw, 5.8rem)",
+                    fontSize:  "clamp(1.75rem, 6.2vw, 5.8rem)",
                     color:     item.gradient ? "transparent" : "#1a0008",
                     background: item.gradient
                       ? `linear-gradient(135deg, ${CRIMSON} 0%, #c8102e 45%, ${AMBER} 100%)`

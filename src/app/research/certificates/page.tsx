@@ -93,12 +93,12 @@ export default function CertificatesPage() {
         <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-4 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
           
           {/* Year Buttons */}
-          <div className="flex bg-gray-100 p-1 rounded-2xl border border-gray-200">
+          <div className="flex bg-gray-100 p-1 rounded-2xl border border-gray-200 w-full sm:w-auto overflow-x-auto max-w-full gap-1">
             {["2025-26", "2024-25", "2023-24"].map((year) => (
               <button
                 key={year}
                 onClick={() => setSelectedYear(year)}
-                className={`py-2 px-5 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
+                className={`py-2 px-3.5 sm:px-5 rounded-xl font-black text-xs uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
                   selectedYear === year 
                     ? "bg-[#7c0014] text-white shadow-md" 
                     : "text-gray-600 hover:text-gray-900"

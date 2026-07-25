@@ -228,7 +228,7 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
           <p className="text-sm font-bold">Loading user directory...</p>
         </div>
       ) : sortedUsers.length > 0 ? (
-        <div className="overflow-hidden rounded-2xl border border-gray-200">
+        <div className="overflow-x-auto rounded-2xl border border-gray-200 w-full">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-[#7c0014] text-white text-xs font-black uppercase tracking-wider">
