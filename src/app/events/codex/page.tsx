@@ -1,0 +1,443 @@
+'use client'
+
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { 
+  Calendar, 
+  Users, 
+  MapPin, 
+  Trophy, 
+  Code, 
+  CheckCircle2, 
+  BookOpen, 
+  ChevronRight, 
+  Image as ImageIcon,
+  ChevronLeft,
+  X,
+  Target,
+  ArrowRight,
+  Info
+} from 'lucide-react'
+
+// --- Data Structure ---
+const codexEvents = [
+  {
+    id: 'code-carnival-2025',
+    title: "Code Carnival",
+    summaryTitle: "Codex Forum Activity Report - 2025",
+    club: "Codex (Code Club)",
+    type: "Coding",
+    date: "21-06-2025",
+    coordinators: {
+      activity: "Dr. S D N Hayath Ali",
+      forum: "Mrs. Sharvani V"
+    },
+    audience: "MCA 2nd Semester",
+    participants: 72,
+    objectives: [
+      "To develop core programming skills through hands-on practice and guided learning.",
+      "To improve analytical thinking, debugging ability, and real-time problem-solving skills.",
+      "To introduce students to industry tools, coding standards, and emerging technologies.",
+      "To encourage teamwork, creativity, and innovation through collaborative coding challenges."
+    ],
+    summary: "The Codex Program 2025 strengthened students' technical skills through hands-on coding practice and collaborative challenges. Participants explored core programming concepts, real-time problem-solving, and debugging techniques. The event introduced industry tools, coding standards, and best practices that improved clarity and confidence. Team-based tasks encouraged creativity, innovation, and strong analytical thinking. Students also enhanced their coding accuracy, efficiency, and time management.",
+    outcomes: [
+      "Students gained stronger coding skills, improved logic building, and increased technical confidence.",
+      "Participants learned to apply programming concepts effectively in real-world tasks.",
+      "Exposure to tools and workflows enhanced their readiness for industry-level projects.",
+      "Team activities improved communication, collaboration, and project execution abilities."
+    ],
+    images: [
+      "/codex-1.png",
+      "/codex-2.png",
+      "/codex-3.png",
+      "/codex-4.jpg"
+    ]
+  }
+]
+
+export default function CodexPage() {
+  const [selectedEvent, setSelectedEvent] = useState<any>(null)
+  const [activeImageIdx, setActiveImageIdx] = useState(0)
+  const [isFullScreen, setIsFullScreen] = useState(false)
+
+  return (
+    <div className="min-h-screen bg-[#FFE5B4] pb-32">
+      
+      {/* Background Decor */}
+      <div className="fixed inset-0 pointer-events-none opacity-20">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_#7c0014_0%,_transparent_40%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,_#f97316_0%,_transparent_40%)]" />
+      </div>
+
+      {/* Header Section */}
+      <section className="relative pt-32 pb-24 border-b border-gray-200 overflow-hidden bg-[#FFE5B4]">
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-3 py-1 bg-[#7c0014]/5 backdrop-blur-md rounded-full border border-[#7c0014]/10 mb-8"
+          >
+            <Trophy className="h-4 w-4 text-[#7c0014]" />
+            <span className="text-xs font-bold text-[#7c0014] uppercase tracking-widest italic">Forum of MCA</span>
+          </motion.div>
+          
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-5xl md:text-7xl lg:text-8xl font-black text-gray-900 mb-6 uppercase tracking-tighter"
+          >
+            CODEX
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-gray-500 max-w-3xl mx-auto text-base md:text-xl font-medium px-4"
+          >
+            The official Tech-Forum of the MCA Department, dedicated to nurturing innovation,
+            technical expertise, and professional excellence through departmental activities.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Main Events Grid - Streamlined Card View */}
+      <section className="container mx-auto px-4 mt-20 relative z-20">
+        <div className="flex items-center justify-between mb-12 border-b border-gray-200 pb-6">
+          <h2 className="text-2xl font-bold text-gray-800 uppercase tracking-widest border-l-4 border-orange-500 pl-4">
+             Forum <span className="text-orange-500">Activities</span>
+          </h2>
+          <div className="flex items-center gap-2 text-gray-400 text-xs font-bold uppercase tracking-widest mr-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></span> {codexEvents.length} Recent Activity
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-12 max-w-4xl mx-auto">
+          {codexEvents.map((event, idx) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="group relative bg-[#FFE5B4] rounded-[40px] border border-gray-200 overflow-hidden hover:border-orange-500/50 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-8 md:p-12"
+            >
+              <div className="flex flex-col gap-8">
+                
+                {/* Content Header */}
+                <div className="flex flex-col md:flex-row items-start justify-between gap-6">
+                   <div className="flex-1">
+                     <div className="flex items-center gap-3 mb-4">
+                        <div className="p-2 bg-[#7c0014]/5 rounded-lg">
+                           <Code className="h-5 w-5 text-[#7c0014]" />
+                        </div>
+                        <span className="text-xs font-bold text-orange-600 uppercase tracking-[0.3em]">{event.club}</span>
+                     </div>
+                     
+                     <h3 className="text-3xl md:text-5xl font-black text-gray-900 mb-2 leading-tight uppercase italic group-hover:text-[#7c0014] transition-all">
+                       {event.title}
+                     </h3>
+                     <p className="text-gray-400 text-xs font-bold uppercase tracking-widest mb-6 italic">{event.summaryTitle}</p>
+                   </div>
+                   
+                   <div className="shrink-0">
+                      <span className="px-4 py-2 bg-orange-500 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full shadow-lg">
+                         {event.type} Activity
+                      </span>
+                   </div>
+                </div>
+
+                {/* Metadata Row */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-[#FFE5B4] rounded-3xl border border-gray-100">
+                   <div className="flex flex-col gap-1">
+                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
+                       <Calendar className="h-3 w-3 text-orange-500" /> Event Date
+                     </span>
+                     <span className="text-sm font-bold text-gray-700">{event.date}</span>
+                   </div>
+                   <div className="flex flex-col gap-1">
+                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
+                       <Users className="h-3 w-3 text-orange-500" /> Count
+                     </span>
+                     <span className="text-sm font-bold text-gray-700">{event.participants} Members</span>
+                   </div>
+                   <div className="flex flex-col gap-1">
+                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
+                       <Target className="h-3 w-3 text-orange-500" /> Audience
+                     </span>
+                     <span className="text-sm font-bold text-gray-700">{event.audience}</span>
+                   </div>
+                   <div className="flex flex-col gap-1">
+                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
+                       <MapPin className="h-3 w-3 text-orange-500" /> Status
+                     </span>
+                     <span className="text-sm font-bold text-green-600">Successfully Completed</span>
+                   </div>
+                </div>
+
+                {/* Summary Snip */}
+                <p className="text-gray-500 text-sm md:text-base leading-relaxed border-l-4 border-gray-100 pl-6 group-hover:border-[#7c0014] transition-colors">
+                   {event.summary.substring(0, 200)}...
+                </p>
+
+                {/* Action Row */}
+                <div className="flex flex-col sm:flex-row items-center gap-6 pt-4">
+                   <button 
+                     onClick={() => {
+                        setSelectedEvent(event);
+                        setActiveImageIdx(0);
+                     }}
+                     className="w-full sm:w-auto px-10 py-5 bg-[#7c0014] text-white font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-orange-500 transition-all shadow-xl flex items-center justify-center gap-3 group/btn"
+                   >
+                      Explore event <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-2 transition-transform" />
+                   </button>
+                   
+                   <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-[10px] font-bold text-orange-600 border border-orange-200 shadow-sm">
+                         H.A
+                      </div>
+                      <div className="flex flex-col">
+                         <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest leading-none">Activity Head</span>
+                         <span className="text-xs font-bold text-gray-700">{event.coordinators.activity}</span>
+                      </div>
+                   </div>
+                </div>
+
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Detailed Modal/Overlay for Insights & Images */}
+      <AnimatePresence>
+        {selectedEvent && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-12 overflow-y-auto"
+          >
+            <div className="absolute inset-0 bg-white/95 backdrop-blur-xl" onClick={() => setSelectedEvent(null)} />
+            
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="relative w-full max-w-5xl bg-[#FFE5B4] border border-gray-200 rounded-[50px] shadow-2xl overflow-hidden flex flex-col md:flex-row h-full max-h-[850px]"
+            >
+               {/* Modal Header for Mobile */}
+               <button 
+                 onClick={() => setSelectedEvent(null)}
+                 className="absolute top-6 right-6 z-50 p-3 bg-white/80 backdrop-blur-md hover:bg-red-50 text-gray-500 hover:text-[#7c0014] rounded-full transition-all border border-gray-200 shadow-lg"
+               >
+                 <X className="h-6 w-6" />
+               </button>
+
+               {/* Left Side: Premium Image Gallery */}
+               <div className="w-full md:w-[45%] bg-[#FFE5B4]/80 relative group/gallery border-r border-gray-100 h-[300px] md:h-auto overflow-hidden flex items-center justify-center">
+                   {selectedEvent.images && selectedEvent.images.length > 0 ? (
+                      <>
+                        <AnimatePresence mode="wait">
+                          <motion.img 
+                            key={activeImageIdx}
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -20 }}
+                            src={selectedEvent.images[activeImageIdx]} 
+                            alt="Event Documentation"
+                            className="w-full h-full object-cover transition-all duration-700 cursor-pointer hover:scale-105"
+                            onClick={() => setIsFullScreen(true)}
+                          />
+                        </AnimatePresence>
+
+                        {selectedEvent.images.length > 1 && (
+                          <div className="absolute inset-0 flex items-center justify-between px-4 z-40 pointer-events-none">
+                             <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setActiveImageIdx((prev) => (prev > 0 ? prev - 1 : selectedEvent.images.length - 1));
+                                }}
+                                className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/40 transition-all border border-white/20 pointer-events-auto"
+                             >
+                               <ChevronLeft className="h-6 w-6" />
+                             </button>
+                             <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setActiveImageIdx((prev) => (prev < selectedEvent.images.length - 1 ? prev + 1 : 0));
+                                }}
+                                className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/40 transition-all border border-white/20 pointer-events-auto"
+                             >
+                               <ChevronRight className="h-6 w-6" />
+                             </button>
+                          </div>
+                        )}
+                      </>
+                   ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-[#FFE5B4] p-12 text-center gap-6">
+                         <div className="p-8 bg-[#FFE5B4] rounded-full shadow-inner border border-gray-100">
+                            <Code className="h-16 w-16 text-[#7c0014]" />
+                         </div>
+                         <div className="space-y-2">
+                           <h4 className="text-lg font-bold text-gray-400 uppercase tracking-widest">Media Gallery</h4>
+                           <p className="text-gray-300 text-xs font-medium italic">Technical highlights are being processed. Snippets of Code Carnival will arrive soon.</p>
+                         </div>
+                      </div>
+                   )}
+                   
+                   <div className="absolute top-8 left-8 z-30 pointer-events-none">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full border border-gray-100 shadow-sm">
+                         <ImageIcon className="h-3 w-3 text-orange-500" />
+                         <span className="text-[10px] font-black text-gray-900 uppercase tracking-widest italic tracking-tighter">Activity Log</span>
+                      </div>
+                   </div>
+               </div>
+
+               {/* Right Side: Detailed Insights */}
+               <div className="flex-1 p-8 md:p-14 overflow-y-auto custom-scrollbar flex flex-col gap-10">
+                  
+                  <div>
+                    <h4 className="flex items-center gap-3 text-orange-600 font-bold text-[10px] uppercase tracking-[0.4em] mb-4">
+                       <Info className="h-4 w-4" /> Comprehensive Summary
+                    </h4>
+                    <p className="text-gray-600 text-sm leading-relaxed font-medium">
+                       {selectedEvent.summary}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-10">
+                    <div>
+                        <h4 className="flex items-center gap-3 text-[#7c0014] font-bold text-[10px] uppercase tracking-[0.4em] mb-6">
+                           <Target className="h-4 w-4" /> Strategic Objectives
+                        </h4>
+                        <ul className="space-y-4">
+                           {selectedEvent.objectives.map((obj: string, i: number) => (
+                             <li key={i} className="flex gap-4">
+                                <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0 mt-1" />
+                                <p className="text-gray-500 text-xs leading-relaxed font-semibold">
+                                   {obj}
+                                </p>
+                             </li>
+                           ))}
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 className="flex items-center gap-3 text-gray-900 font-bold text-[10px] uppercase tracking-[0.4em] mb-6">
+                           <Trophy className="h-4 w-4 text-orange-500" /> Program Outcomes
+                        </h4>
+                        <div className="grid grid-cols-1 gap-4">
+                           {selectedEvent.outcomes.map((out: string, i: number) => (
+                             <div key={i} className="p-4 bg-[#FFE5B4] rounded-2xl border border-gray-100">
+                                <span className="text-[10px] font-black text-orange-500/40 mb-1 block uppercase">Outcome 0{i+1}</span>
+                                <p className="text-gray-700 text-xs leading-relaxed font-bold">
+                                   {out}
+                                </p>
+                             </div>
+                           ))}
+                        </div>
+                    </div>
+                  </div>
+
+                  {/* Metadata & Coordinators Section */}
+                  <div className="pt-8 border-t border-gray-100 flex flex-wrap gap-8">
+                      <div className="flex items-center gap-3">
+                         <div className="w-10 h-10 rounded-full bg-[#FFE5B4] flex items-center justify-center text-orange-500 border border-gray-200">
+                            <Calendar className="h-4 w-4" />
+                         </div>
+                         <div className="flex flex-col">
+                            <span className="text-[9px] text-gray-400 font-bold uppercase">Date of Conduct</span>
+                            <span className="text-xs font-bold text-gray-700 uppercase tracking-tighter">{selectedEvent.date}</span>
+                         </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                         <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-xs font-black text-orange-600">
+                            HA
+                         </div>
+                         <div className="flex flex-col">
+                            <span className="text-[9px] text-gray-400 font-bold uppercase">Activity Head</span>
+                            <span className="text-xs font-bold text-gray-700 uppercase tracking-tighter">Dr. S D N Hayath Ali</span>
+                         </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                         <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-xs font-black text-[#7c0014]">
+                            SV
+                         </div>
+                         <div className="flex flex-col">
+                            <span className="text-[9px] text-gray-400 font-bold uppercase">Forum Head</span>
+                            <span className="text-xs font-bold text-gray-700 uppercase tracking-tighter">Mrs. Sharvani V</span>
+                         </div>
+                      </div>
+                  </div>
+
+               </div>
+
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Full Screen Image Viewer */}
+      <AnimatePresence>
+        {isFullScreen && selectedEvent && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 p-4 md:p-8"
+            onClick={() => setIsFullScreen(false)}
+          >
+            <button 
+              className="absolute top-6 right-6 p-2 bg-white/10 text-white rounded-full hover:bg-white/20 transition-all z-[210]"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsFullScreen(false);
+              }}
+            >
+              <X className="h-6 w-6" />
+            </button>
+
+            {/* Left Nav */}
+            {selectedEvent.images.length > 1 && (
+               <button
+                 className="absolute left-4 md:left-12 top-1/2 -translate-y-1/2 p-3 bg-white/10 text-white rounded-full hover:bg-white/20 transition-all z-[210] backdrop-blur-md"
+                 onClick={(e) => {
+                   e.stopPropagation();
+                   setActiveImageIdx((prev) => (prev > 0 ? prev - 1 : selectedEvent.images.length - 1));
+                 }}
+               >
+                 <ChevronLeft className="h-6 w-6 md:h-8 md:w-8" />
+               </button>
+            )}
+
+            {/* Right Nav */}
+            {selectedEvent.images.length > 1 && (
+               <button
+                 className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 p-3 bg-white/10 text-white rounded-full hover:bg-white/20 transition-all z-[210] backdrop-blur-md"
+                 onClick={(e) => {
+                   e.stopPropagation();
+                   setActiveImageIdx((prev) => (prev < selectedEvent.images.length - 1 ? prev + 1 : 0));
+                 }}
+               >
+                 <ChevronRight className="h-6 w-6 md:h-8 md:w-8" />
+               </button>
+            )}
+
+            <motion.img 
+              key={`fs-${activeImageIdx}`}
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              src={selectedEvent.images[activeImageIdx]}
+              alt="Full Screen View"
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+    </div>
+  )
+}
