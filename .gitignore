@@ -37,8 +37,12 @@ next-env.d.ts
 *.swp
 *.swo
 
-# Confidential credentials (Do not push to public GitHub)
+# Confidential credentials & directory files (Do not push to public GitHub)
 *Credentials*.docx
+*Directory*.docx
 Faculty_Credentials.docx
 Student_Credentials.docx
+Faculty_Directory.docx
+Student_Directory.docx
 generate_docs.py
+create_safe_docx.py
