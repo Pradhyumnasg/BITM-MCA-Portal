@@ -76,10 +76,10 @@ export default function SubjectFeedbackPage() {
   }, [currentSecData])
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
       
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-24 pb-28 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-24 pb-28 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         </div>
@@ -135,7 +135,7 @@ export default function SubjectFeedbackPage() {
                   }}
                   className={`px-4 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all border ${
                     selectedBatch === b
-                      ? 'bg-[#7c0014] text-white border-[#7c0014] shadow-md scale-105'
+                      ? 'bg-[#4338a0] text-white border-primary shadow-md scale-105'
                       : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
                   }`}
                 >
@@ -159,7 +159,7 @@ export default function SubjectFeedbackPage() {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase transition-all ${
                     selectedSem === sem
-                      ? 'bg-[#7c0014] text-white shadow-sm'
+                      ? 'bg-[#4338a0] text-white shadow-sm'
                       : 'bg-white text-gray-600 hover:text-gray-900 border border-gray-200'
                   }`}
                 >
@@ -193,10 +193,10 @@ export default function SubjectFeedbackPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-gradient-to-br from-red-50 to-red-100/50 p-5 rounded-2xl border border-red-200/80 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black text-[#7c0014] uppercase tracking-widest block mb-1">Average Grade Point</span>
+                <span className="text-[10px] font-black text-primary uppercase tracking-widest block mb-1">Average Grade Point</span>
                 <p className="text-2xl font-black text-gray-900">{stats.avgGpa} <span className="text-xs text-gray-500 font-bold">/ 10.0</span></p>
               </div>
-              <div className="p-3 bg-[#7c0014] text-white rounded-2xl shadow-sm">
+              <div className="p-3 bg-[#4338a0] text-white rounded-2xl shadow-sm">
                 <TrendingUp className="h-6 w-6" />
               </div>
             </div>
@@ -232,7 +232,7 @@ export default function SubjectFeedbackPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by Subject Code, Subject Name (e.g. Data Analytics, Operating System), or Faculty..."
-              className="w-full bg-gray-50 border-2 border-gray-200 rounded-2xl pl-12 pr-4 py-3.5 text-gray-900 text-sm font-semibold focus:outline-none focus:border-[#7c0014] focus:bg-white transition-all shadow-xs"
+              className="w-full bg-gray-50 border-2 border-gray-200 rounded-2xl pl-12 pr-4 py-3.5 text-gray-900 text-sm font-semibold focus:outline-none focus:border-primary focus:bg-white transition-all shadow-xs"
             />
           </div>
 
@@ -240,7 +240,7 @@ export default function SubjectFeedbackPage() {
           <div className="overflow-hidden rounded-2xl border border-gray-200">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#7c0014] text-white text-xs font-black uppercase tracking-wider">
+                <tr className="bg-[#4338a0] text-white text-xs font-black uppercase tracking-wider">
                   <th className="py-4 px-5">Sl No</th>
                   <th className="py-4 px-5">Subject Code</th>
                   <th className="py-4 px-5">Subject Name</th>
@@ -253,7 +253,7 @@ export default function SubjectFeedbackPage() {
                   filteredEntries.map((item, idx) => (
                     <tr key={idx} className={`hover:bg-red-50/40 transition-colors ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/60'}`}>
                       <td className="py-3.5 px-5 font-bold text-gray-400 text-xs">{item.slNo}</td>
-                      <td className="py-3.5 px-5 font-mono font-extrabold text-[#7c0014]">
+                      <td className="py-3.5 px-5 font-mono font-extrabold text-primary">
                         {item.subjectCode}
                       </td>
                       <td className="py-3.5 px-5 font-extrabold text-gray-900">
@@ -264,8 +264,8 @@ export default function SubjectFeedbackPage() {
                         <span>{item.faculty}</span>
                       </td>
                       <td className="py-3.5 px-5 text-right">
-                        <span className="inline-flex items-center gap-1 font-black text-sm px-3.5 py-1 rounded-full bg-[#7c0014]/10 text-[#7c0014] border border-[#7c0014]/20 shadow-xs">
-                          <Star className="w-3.5 h-3.5 fill-current text-[#7c0014]" />
+                        <span className="inline-flex items-center gap-1 font-black text-sm px-3.5 py-1 rounded-full bg-[#4338a0]/10 text-primary border border-primary/20 shadow-xs">
+                          <Star className="w-3.5 h-3.5 fill-current text-primary" />
                           {item.gpa.toFixed(2)}
                         </span>
                       </td>

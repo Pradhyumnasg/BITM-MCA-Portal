@@ -35,11 +35,14 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const userRoleCookie = request.cookies.get('bitm_user_role')?.value
+  const { data: profile } = user
+    ? await supabase.from('users').select('role').eq('id', user.id).single()
+    : { data: null }
+  const verifiedRole = profile?.role
 
   // Protect admin routes specifically for admin & hod roles
   if (request.nextUrl.pathname.startsWith('/admin')) {
-    if (userRoleCookie !== 'admin' && userRoleCookie !== 'hod' && !user) {
+    if (!user || (verifiedRole !== 'admin' && verifiedRole !== 'hod')) {
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       return NextResponse.redirect(url)
@@ -49,7 +52,6 @@ export async function updateSession(request: NextRequest) {
   // Protect dashboard & portal routes
   if (
     !user &&
-    !userRoleCookie &&
     (request.nextUrl.pathname.startsWith('/dashboard') ||
       request.nextUrl.pathname.startsWith('/student-portal') ||
       request.nextUrl.pathname.startsWith('/lms') ||

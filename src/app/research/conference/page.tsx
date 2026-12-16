@@ -1,10 +1,14 @@
 'use client'
+import { withVerifiedFaculty } from '@/data/verified-paper-faculty'
+import { researchArchiveGroups, researchPeriod } from '@/data/research-papers'
+import { ArchiveFilters } from '@/components/ArchiveFilters'
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Layers, ExternalLink, Calendar, Search, Globe } from 'lucide-react'
 
 const conferenceDataByYear: Record<string, any[]> = {
+  [researchPeriod]: researchArchiveGroups("Conference"),
   "2024-25": [
     {
       faculty: "Dr. Girish Kumar D",
@@ -67,27 +71,27 @@ const conferenceDataByYear: Record<string, any[]> = {
 }
 
 export default function ConferencePage() {
-  const [selectedYear, setSelectedYear] = useState("2024-25")
+  const [selectedYear, setSelectedYear] = useState<string>(researchPeriod)
   const [searchTerm, setSearchTerm] = useState("")
 
-  const rawList = conferenceDataByYear[selectedYear] || []
+  const rawList = withVerifiedFaculty(conferenceDataByYear[selectedYear] || [])
 
   const filteredData = rawList
     .map((group: any) => ({
       ...group,
       papers: group.papers.filter((p: any) =>
-        p.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         group.faculty.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (p.publisher && p.publisher.toLowerCase().includes(searchTerm.toLowerCase()))
+        [p.publisher, p.type, p.source].some(value => value?.toLowerCase().includes(searchTerm.trim().toLowerCase()))
       )
     }))
     .filter((group: any) => group.papers.length > 0)
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
-      
+    <div className="min-h-screen bg-background pb-20 font-sans">
+
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-20 pb-28 relative overflow-hidden text-center">
+      <section className="portal-masthead bg-[#4338a0] pt-20 pb-28 relative overflow-hidden text-center">
         <div className="container mx-auto px-4 relative z-10">
           <span className="inline-block px-3 py-1 bg-white/10 text-orange-300 text-xs font-black uppercase tracking-widest rounded-full mb-4 border border-white/20">
             Audit Verified Proceedings
@@ -96,45 +100,15 @@ export default function ConferencePage() {
             Conference <span className="text-orange-400">Publications</span>
           </h1>
           <p className="text-white/80 max-w-2xl mx-auto text-sm md:text-base font-medium">
-            International and national IEEE conference proceedings presented by department faculty members
+            International and national conference proceedings presented by department faculty members
           </p>
         </div>
       </section>
 
       {/* Controls Bar */}
       <section className="container mx-auto px-4 max-w-6xl -mt-8 relative z-20">
-        <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-4 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          
-          {/* Year Buttons */}
-          <div className="flex bg-gray-100 p-1 rounded-2xl border border-gray-200">
-            {["2024-25", "2023-24"].map((year) => (
-              <button
-                key={year}
-                onClick={() => setSelectedYear(year)}
-                className={`py-2 px-5 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
-                  selectedYear === year 
-                    ? "bg-[#7c0014] text-white shadow-md" 
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {year}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Box */}
-          <div className="relative w-full md:w-[350px]">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <input
-              type="text"
-              placeholder="Search conference paper title or author..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7c0014]/20 text-xs font-bold text-gray-900"
-            />
-          </div>
-
-        </div>
+        <ArchiveFilters periodLabel="Publication period" years={[researchPeriod, "2024-25", "2023-24"]} year={selectedYear} onYearChange={setSelectedYear}
+          query={searchTerm} onQueryChange={setSearchTerm} placeholder="Search conference paper title or author..." />
       </section>
 
       {/* Conference Table List */}
@@ -143,7 +117,7 @@ export default function ConferencePage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50 border-b border-gray-100 text-xs font-black text-gray-500 uppercase tracking-wider">
+                <tr className="bg-muted border-b border-border text-xs font-black text-foreground uppercase tracking-wider">
                   <th className="px-6 py-4 w-1/3">Faculty Author</th>
                   <th className="px-6 py-4">Conference Proceedings</th>
                 </tr>
@@ -154,13 +128,13 @@ export default function ConferencePage() {
                     <tr key={idx} className="hover:bg-orange-50/20 transition-colors">
                       <td className="px-6 py-6 align-top font-bold text-gray-900">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-[#7c0014]/10 text-[#7c0014] flex items-center justify-center font-black text-sm">
-                            {item.faculty.charAt(0)}
+                          <div className="w-9 h-9 rounded-full bg-[#4338a0]/10 text-primary flex items-center justify-center font-black text-sm">
+                            {item.faculty === 'Faculty not listed' ? '—' : item.faculty.charAt(0)}
                           </div>
                           <div>
                             <h3 className="font-extrabold text-sm text-gray-900">{item.faculty}</h3>
                             <span className="text-[10px] bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full font-bold uppercase mt-1 inline-block">
-                              {item.papers.length} Papers
+                              {item.papers.length} {item.papers.length === 1 ? 'Paper' : 'Papers'}
                             </span>
                           </div>
                         </div>
@@ -171,7 +145,7 @@ export default function ConferencePage() {
                           <div key={pIdx} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="px-2.5 py-0.5 bg-orange-600 text-white rounded-md text-[10px] font-black uppercase">
-                                IEEE Conference
+                                {paper.publisher === "IEEE" ? "IEEE Conference" : paper.type}
                               </span>
                               {paper.isbn && (
                                 <span className="text-[10px] font-bold text-gray-500 bg-gray-200 px-2 py-0.5 rounded-md">
@@ -191,7 +165,7 @@ export default function ConferencePage() {
 
                             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-gray-200/60 text-xs">
                               <span className="font-bold text-orange-700">
-                                🏛 Published in IEEE Xplore Digital Library
+                                🏛 {paper.publisher === "IEEE" ? "Published in IEEE Xplore Digital Library" : paper.source}
                               </span>
                               {paper.link && (
                                 <a
@@ -200,7 +174,7 @@ export default function ConferencePage() {
                                   rel="noopener noreferrer"
                                   className="text-[10px] font-black text-blue-600 hover:underline flex items-center gap-1"
                                 >
-                                  IEEE Xplore Paper ↗
+                                  {paper.publisher === "IEEE" ? "IEEE Xplore Paper" : "View paper"} ↗
                                 </a>
                               )}
                             </div>

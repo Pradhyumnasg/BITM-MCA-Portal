@@ -54,22 +54,12 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
     setFeedback(null)
 
     try {
-      const { error: userError } = await supabase
-        .from('users')
-        .update({ role: newRole })
-        .eq('id', userId)
-
-      if (userError) throw userError
-
-      if (newRole === 'faculty' || newRole === 'hod') {
-        await supabase
-          .from('faculty')
-          .upsert({ id: userId, department: 'MCA' })
-      } else if (newRole === 'student') {
-        await supabase
-          .from('students')
-          .upsert({ id: userId, usn: 'PENDING_' + userId.slice(0, 8).toUpperCase() })
-      }
+      const { data: savedRole, error } = await supabase.rpc('assign_staff_role', {
+        target_id: userId,
+        new_role: newRole,
+      })
+      if (error) throw error
+      if (savedRole !== newRole) throw new Error('Role change was not confirmed.')
 
       setUsers(prev =>
         prev.map(u => (u.id === userId ? { ...u, role: newRole } : u))
@@ -106,23 +96,20 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
   })
 
   const renderRoleTag = (user: UserRecord) => {
-    const cleanEmail = (user.email || '').toLowerCase()
-    const isGirish = cleanEmail.includes('girish')
-    const isPradhyumn = cleanEmail.includes('pradhyumn')
-    const isAdminUser = user.role === 'admin' || isGirish || isPradhyumn
+    const isAdminUser = user.role === 'admin' || user.role === 'hod'
 
     // 1. Admin / HOD Dual Admin Role — Red Badge
     if (isAdminUser) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase rounded-lg tracking-wider bg-red-100 text-[#7c0014] border border-red-200 shadow-xs">
-          <span className="w-2 h-2 rounded-full bg-[#7c0014]" />
-          {isGirish ? 'HOD & ADMIN' : 'ADMIN'}
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase rounded-lg tracking-wider bg-red-100 text-primary border border-red-200 shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-[#4338a0]" />
+          {user.role === 'hod' ? 'HOD' : 'ADMIN'}
         </span>
       )
     }
 
     // 2. Faculty Role — Purple Badge
-    if (user.role === 'faculty' || user.role === 'hod') {
+    if (user.role === 'faculty') {
       return (
         <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase rounded-lg tracking-wider bg-purple-100 text-purple-900 border border-purple-200 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-purple-600" />
@@ -146,7 +133,7 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
             <option value="hod">HOD</option>
             <option value="admin">Admin</option>
           </select>
-          {updatingId === user.id && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7c0014]" />}
+          {updatingId === user.id && <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />}
         </div>
       )
     }
@@ -177,30 +164,12 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
     return ''
   }
 
-  const getDisplayEmail = (user: UserRecord): string => {
-    const email = (user.email || '').toLowerCase()
-    const name = (user.name || '').toLowerCase()
-
-    if (email.includes('girish') || name.includes('girish')) return 'girishkumar@bitm.edu.in'
-    if (email.includes('hayath') || name.includes('hayath')) return 'dr.hayathali@bitm.edu.in'
-    if (email.includes('sharvan') || name.includes('sharvani')) return 'sharvani@bitm.edu.in'
-    if (email.includes('subhashree') || name.includes('subhashree')) return 'subhashree@bitm.edu.in'
-    if (email.includes('jennifer') || name.includes('jennifer')) return 'jennifermary@bitm.edu.in'
-    if (email.includes('prakash') || name.includes('prakash')) return 'prakash@bitm.edu.in'
-    if (email.includes('harshitha') || name.includes('harshitha')) return 'harshitha@bitm.edu.in'
-    if (email.includes('sreelakshmi') || name.includes('sreelakshmi')) return 'sreelakshmi.j@bitm.edu.in'
-    if (email.includes('nida') || name.includes('nida')) return 'nidafatima@bitm.edu.in'
-    if (email.includes('pradhyumn') || name.includes('pradhyumn')) return 'pradhyumn@bitm.edu.in'
-
-    return user.email
-  }
-
   return (
     <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-6 md:p-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h3 className="text-xl font-extrabold text-gray-900 flex items-center gap-2">
-            <Shield className="h-5 w-5 text-[#7c0014]" />
+            <Shield className="h-5 w-5 text-primary" />
             User Role Management
           </h3>
           <p className="text-sm text-gray-500 font-medium mt-1">
@@ -224,14 +193,14 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
       {/* List */}
       {loading ? (
         <div className="py-12 flex flex-col items-center justify-center text-gray-500">
-          <Loader2 className="h-8 w-8 animate-spin text-[#7c0014] mb-2" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary mb-2" />
           <p className="text-sm font-bold">Loading user directory...</p>
         </div>
       ) : sortedUsers.length > 0 ? (
         <div className="overflow-x-auto rounded-2xl border border-gray-200 w-full">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-[#7c0014] text-white text-xs font-black uppercase tracking-wider">
+              <tr className="bg-[#4338a0] text-white text-xs font-black uppercase tracking-wider">
                 <th className="py-3.5 px-5">User</th>
                 <th className="py-3.5 px-5">Email</th>
                 <th className="py-3.5 px-5">Role Tag</th>
@@ -246,13 +215,13 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
                 const avatarUrl = getFacultyAvatar(user)
 
                 return (
-                  <tr key={user.id} className={`hover:bg-[#7c0014]/5 transition-colors ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/60'}`}>
+                  <tr key={user.id} className={`hover:bg-[#4338a0]/5 transition-colors ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/60'}`}>
                     <td className="py-3.5 px-5 font-bold text-gray-900 flex items-center gap-3">
                       {avatarUrl ? (
                         <img
                           src={avatarUrl}
                           alt={formattedName}
-                          className="w-9 h-9 rounded-full object-cover border-2 border-[#7c0014]/20 shadow-xs shrink-0"
+                          className="w-9 h-9 rounded-full object-cover border-2 border-primary/20 shadow-xs shrink-0"
                           onError={(e) => {
                             // Fallback to initial avatar if image fails to load
                             (e.target as HTMLElement).style.display = 'none';
@@ -262,17 +231,17 @@ export default function UserList({ currentUserRole, currentUserId }: UserListPro
                         />
                       ) : null}
                       <div
-                        className="w-9 h-9 rounded-full bg-[#7c0014]/10 border border-[#7c0014]/20 flex items-center justify-center text-[#7c0014] shrink-0"
+                        className="w-9 h-9 rounded-full bg-[#4338a0]/10 border border-primary/20 flex items-center justify-center text-primary shrink-0"
                         style={{ display: avatarUrl ? 'none' : 'flex' }}
                       >
                         <UserIcon className="w-4 h-4" />
                       </div>
                       <span>{formattedName}</span>
                       {user.id === currentUserId && (
-                        <span className="text-[10px] bg-[#7c0014] text-white px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">YOU</span>
+                        <span className="text-[10px] bg-[#4338a0] text-white px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">YOU</span>
                       )}
                     </td>
-                    <td className="py-3.5 px-5 font-mono text-xs font-semibold text-gray-600">{getDisplayEmail(user)}</td>
+                    <td className="py-3.5 px-5 font-mono text-xs font-semibold text-gray-600">{user.email}</td>
                     <td className="py-3.5 px-5">
                       {renderRoleTag(user)}
                     </td>

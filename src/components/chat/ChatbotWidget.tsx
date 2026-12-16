@@ -118,7 +118,7 @@ export function ChatbotWidget() {
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(true)}
         className={cn(
-          "fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-[#7c0014] text-white shadow-[0_0_20px_rgba(124,0,20,0.5)] flex items-center justify-center transition-all",
+          "fixed bottom-[calc(var(--credits-height)+0.75rem)] right-6 z-50 h-14 w-14 rounded-full bg-[#4338a0] text-white shadow-[0_0_20px_rgba(67,56,160,0.5)] flex items-center justify-center transition-all",
           isOpen ? "opacity-0 pointer-events-none scale-0" : "opacity-100"
         )}
         title="NexaAI - Global Intelligence Assistant"
@@ -135,16 +135,16 @@ export function ChatbotWidget() {
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
             className={cn(
-              "fixed z-50 flex flex-col rounded-3xl border border-[#7c0014]/40 shadow-2xl overflow-hidden bg-[#0a0a0a]/98 backdrop-blur-xl transition-all duration-300",
+              "fixed z-50 flex flex-col rounded-3xl border border-primary/40 shadow-2xl overflow-hidden bg-[#0a0a0a]/98 backdrop-blur-xl transition-all duration-300",
               isExpanded 
                 ? "inset-4 md:inset-8 w-auto h-auto max-h-none"
-                : "bottom-6 right-6 w-[94vw] max-w-[720px] md:w-[680px] lg:w-[720px] h-[660px] max-h-[88vh]"
+                : "bottom-[calc(var(--credits-height)+0.75rem)] right-6 w-[94vw] max-w-[720px] md:w-[680px] lg:w-[720px] h-[660px] max-h-[calc(100dvh-var(--credits-height)-1.5rem)]"
             )}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#7c0014]/25">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#4338a0]/25">
               <div className="flex items-center space-x-3">
-                <div className="bg-[#7c0014] p-2.5 rounded-2xl border border-white/20 shadow-sm">
+                <div className="bg-[#4338a0] p-2.5 rounded-2xl border border-white/20 shadow-sm">
                   <Bot className="h-5 w-5 text-orange-400" />
                 </div>
                 <div>
@@ -186,7 +186,7 @@ export function ChatbotWidget() {
                 <button
                   key={chip.label}
                   onClick={() => sendMessage(chip.query)}
-                  className="shrink-0 text-xs font-bold px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:bg-[#7c0014]/40 hover:border-[#7c0014]/60 hover:text-orange-300 transition-colors"
+                  className="shrink-0 text-xs font-bold px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:bg-[#4338a0]/40 hover:border-primary/60 hover:text-orange-300 transition-colors"
                 >
                   {chip.label}
                 </button>
@@ -209,7 +209,7 @@ export function ChatbotWidget() {
                   )}>
                     <div className={cn(
                       "p-1.5 rounded-full",
-                      m.role === 'user' ? "bg-white/10" : "bg-[#7c0014]/30"
+                      m.role === 'user' ? "bg-white/10" : "bg-[#4338a0]/30"
                     )}>
                       {m.role === 'user'
                         ? <User className="h-3 w-3 text-gray-300" />
@@ -224,7 +224,7 @@ export function ChatbotWidget() {
                   <div className={cn(
                     "px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm w-full space-y-3",
                     m.role === 'user'
-                      ? "bg-[#7c0014] text-white rounded-tr-none max-w-fit"
+                      ? "bg-[#4338a0] text-white rounded-tr-none max-w-fit"
                       : "bg-[#141414] border border-white/10 text-gray-200 rounded-tl-none"
                   )}>
                     <p className="font-medium">{m.content}</p>
@@ -246,7 +246,7 @@ export function ChatbotWidget() {
                                   <span className="text-[10px] font-black text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded-md border border-orange-500/20 uppercase">
                                     {student.usn}
                                   </span>
-                                  <span className="text-[10px] font-black text-red-300 bg-[#7c0014]/50 border border-red-500/30 px-2 py-0.5 rounded-md uppercase">
+                                  <span className="text-[10px] font-black text-red-300 bg-[#4338a0]/50 border border-red-500/30 px-2 py-0.5 rounded-md uppercase">
                                     {currentSem}
                                   </span>
                                 </div>
@@ -338,7 +338,7 @@ export function ChatbotWidget() {
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="rounded-full bg-[#7c0014] hover:bg-[#9c0018] disabled:opacity-40 text-white h-10 w-10 p-0 shrink-0 flex items-center justify-center transition-colors"
+                  className="rounded-full bg-[#4338a0] hover:bg-[#202459] disabled:opacity-40 text-white h-10 w-10 p-0 shrink-0 flex items-center justify-center transition-colors"
                 >
                   <Send className="h-4 w-4 ml-0.5" />
                 </button>

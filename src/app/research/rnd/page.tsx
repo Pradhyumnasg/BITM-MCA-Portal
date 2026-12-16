@@ -2,8 +2,8 @@
 
 import * as React from 'react'
 import { motion } from 'framer-motion'
-import { 
-  FileText, Award, BookOpen, Layers, ShieldCheck, 
+import {
+  FileText, Award, BookOpen, Layers, ShieldCheck,
   Sparkles, ExternalLink, GraduationCap, Users, Calendar, ArrowRight
 } from 'lucide-react'
 import Link from 'next/link'
@@ -23,9 +23,9 @@ export default function RndPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] flex flex-col font-sans pb-20">
+    <div className="min-h-screen bg-background flex flex-col font-sans pb-20">
       {/* Hero Header */}
-      <section className="bg-[#7c0014] relative py-16 md:py-24 overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] relative py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_50%_0%,_#ffffff_0%,_transparent_60%)]" />
         <div className="container mx-auto px-4 text-center relative z-10">
           <span className="inline-block px-3 py-1 bg-white/10 text-amber-300 text-xs font-black uppercase tracking-widest rounded-full mb-4 border border-white/20">
@@ -42,11 +42,11 @@ export default function RndPage() {
 
       {/* Main Content Container */}
       <div className="container mx-auto px-4 max-w-6xl -mt-8 relative z-20 space-y-10">
-        
+
         {/* Year Filter Controls */}
         <div className="bg-white p-4 rounded-3xl shadow-xl border border-gray-200 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-[#7c0014]" />
+            <Calendar className="w-5 h-5 text-primary" />
             <span className="text-xs font-black text-gray-900 uppercase tracking-wider">Academic Year Scope:</span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -61,7 +61,7 @@ export default function RndPage() {
                 onClick={() => setActiveYear(tab.id as any)}
                 className={`px-4 py-2 text-xs font-black rounded-xl transition-all ${
                   activeYear === tab.id
-                    ? 'bg-[#7c0014] text-white shadow-md'
+                    ? 'bg-[#4338a0] text-white shadow-md'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
@@ -76,8 +76,8 @@ export default function RndPage() {
           {auditSummary.map((item, idx) => {
             const Icon = item.icon
             return (
-              <Link 
-                key={idx} 
+              <Link
+                key={idx}
                 href={item.link}
                 className="p-5 bg-white rounded-3xl border border-gray-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all group flex flex-col justify-between"
               >
@@ -88,7 +88,7 @@ export default function RndPage() {
                   <span className="text-2xl md:text-3xl font-black text-gray-900">{item.count}</span>
                 </div>
                 <div>
-                  <h3 className="text-xs font-extrabold text-gray-800 group-hover:text-[#7c0014] transition-colors leading-snug">
+                  <h3 className="text-xs font-extrabold text-gray-800 group-hover:text-primary transition-colors leading-snug">
                     {item.label}
                   </h3>
                   <span className="text-[10px] font-bold text-orange-600 inline-flex items-center gap-1 mt-2">
@@ -104,7 +104,7 @@ export default function RndPage() {
         <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-gray-200 space-y-6">
           <div className="flex items-center justify-between border-b border-gray-100 pb-4">
             <div>
-              <span className="text-[10px] font-black tracking-widest text-[#7c0014] uppercase block">
+              <span className="text-[10px] font-black tracking-widest text-primary uppercase block">
                 Official R&D Record
               </span>
               <h2 className="text-xl md:text-2xl font-black text-gray-900">Research Excellence Highlights</h2>
@@ -115,7 +115,7 @@ export default function RndPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             {/* Patents Card */}
             <div className="p-5 bg-amber-50/50 rounded-2xl border border-amber-200 space-y-3">
               <div className="flex items-center gap-2 text-amber-900 font-black text-sm">
@@ -132,14 +132,14 @@ export default function RndPage() {
 
             {/* Q1 & Q2 High Impact Journals */}
             <div className="p-5 bg-red-50/50 rounded-2xl border border-red-200 space-y-3">
-              <div className="flex items-center gap-2 text-[#7c0014] font-black text-sm">
-                <FileText className="w-5 h-5 text-[#7c0014]" />
+              <div className="flex items-center gap-2 text-primary font-black text-sm">
+                <FileText className="w-5 h-5 text-primary" />
                 <span>Q1 & Q2 Indexed Journal Publications</span>
               </div>
               <p className="text-xs text-gray-600 font-medium leading-relaxed">
                 High-impact journal papers published in Springer (Q1 - Geopolymer Machine Learning), Elsevier (Q2 - Neuroimaging Deep Learning), JOWUA (Q2 - AI-IoT Crop Monitoring), ITM Web of Conferences, and Science & Culture.
               </p>
-              <Link href="/research/journal" className="inline-flex items-center gap-1 text-xs font-black text-[#7c0014] hover:underline">
+              <Link href="/research/journal" className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline">
                 Explore Journal Publications ↗
               </Link>
             </div>

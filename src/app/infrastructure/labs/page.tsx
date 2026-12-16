@@ -2,10 +2,10 @@ import { Laptop, Cpu, MonitorPlay, AppWindow, Server, Wifi, Presentation, Shield
 
 export default function ComputerLabsPage() {
   return (
-    <div className="min-h-screen bg-[#FFE5B4] flex flex-col font-sans">
+    <div className="min-h-screen bg-background flex flex-col font-sans">
       
       {/* Hero Section (No Images) */}
-      <section className="bg-[#7c0014] relative py-16 md:py-24 overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] relative py-16 md:py-24 overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_50%_0%,_#ffffff_0%,_transparent_60%)]" />
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="inline-flex items-center justify-center p-3 bg-white/10 rounded-2xl mb-6 backdrop-blur-sm border border-white/20">
@@ -25,11 +25,11 @@ export default function ComputerLabsPage() {
         {/* 1. Classroom Infrastructure Section */}
         <section className="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-gray-200/80 space-y-6">
           <div className="flex items-center gap-4 border-b border-gray-100 pb-6">
-            <div className="p-3.5 bg-orange-50 text-[#7c0014] rounded-2xl border border-orange-100 shadow-xs">
+            <div className="p-3.5 bg-orange-50 text-primary rounded-2xl border border-orange-100 shadow-xs">
               <Presentation className="h-7 w-7" />
             </div>
             <div>
-              <span className="text-[10px] font-black tracking-widest text-[#7c0014] uppercase mb-1 block">
+              <span className="text-[10px] font-black tracking-widest text-primary uppercase mb-1 block">
                 Infrastructure Overview
               </span>
               <h2 className="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">
@@ -44,7 +44,7 @@ export default function ComputerLabsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div className="p-4 bg-orange-50/60 rounded-2xl border border-orange-100 space-y-2">
-              <div className="flex items-center gap-2 text-[#7c0014] font-black text-sm">
+              <div className="flex items-center gap-2 text-primary font-black text-sm">
                 <Presentation className="h-4 w-4" />
                 <span>Classroom Projection</span>
               </div>
@@ -54,7 +54,7 @@ export default function ComputerLabsPage() {
             </div>
 
             <div className="p-4 bg-red-50/60 rounded-2xl border border-red-100 space-y-2">
-              <div className="flex items-center gap-2 text-[#7c0014] font-black text-sm">
+              <div className="flex items-center gap-2 text-primary font-black text-sm">
                 <ShieldCheck className="h-4 w-4" />
                 <span>Spacious Lecture Halls</span>
               </div>
@@ -64,8 +64,8 @@ export default function ComputerLabsPage() {
             </div>
 
             <div className="p-4 bg-amber-50/60 rounded-2xl border border-amber-100 space-y-2">
-              <div className="flex items-center gap-2 text-[#7c0014] font-black text-sm">
-                <CheckCircle2 className="h-4 w-4 text-[#7c0014]" />
+              <div className="flex items-center gap-2 text-primary font-black text-sm">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
                 <span>Interactive Teaching Boards</span>
               </div>
               <p className="text-xs text-gray-600 font-medium">
@@ -78,11 +78,11 @@ export default function ComputerLabsPage() {
         {/* 2. Computer Laboratory Equipment Specifications Table */}
         <section className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200/80">
           <div className="bg-white p-6 md:p-8 border-b border-gray-100 flex items-center gap-4">
-            <div className="p-3.5 bg-red-50 text-[#7c0014] rounded-2xl border border-red-100 shadow-xs">
+            <div className="p-3.5 bg-red-50 text-primary rounded-2xl border border-red-100 shadow-xs">
               <Server className="h-7 w-7" />
             </div>
             <div>
-              <span className="text-[10px] font-black tracking-widest text-[#7c0014] uppercase mb-1 block">
+              <span className="text-[10px] font-black tracking-widest text-primary uppercase mb-1 block">
                 Computing Facilities
               </span>
               <h2 className="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">
@@ -139,7 +139,7 @@ export default function ComputerLabsPage() {
                       <li><span className="font-extrabold text-gray-900">Storage:</span> 512GB High Speed SSD</li>
                     </ul>
                   </td>
-                  <td className="py-5 px-6 text-center font-black align-middle text-2xl text-[#7c0014]">72</td>
+                  <td className="py-5 px-6 text-center font-black align-middle text-2xl text-primary">72</td>
                 </tr>
 
                 {/* Switches Header */}
@@ -240,11 +240,11 @@ export default function ComputerLabsPage() {
           {/* Application Software */}
           <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200/80">
             <div className="bg-white p-6 md:p-8 border-b border-gray-100 flex items-center gap-4">
-              <div className="p-3.5 bg-red-50 text-[#7c0014] rounded-2xl border border-red-100 shadow-xs">
+              <div className="p-3.5 bg-red-50 text-primary rounded-2xl border border-red-100 shadow-xs">
                 <AppWindow className="h-7 w-7" />
               </div>
               <div>
-                <span className="text-[10px] font-black tracking-widest text-[#7c0014] uppercase mb-1 block">
+                <span className="text-[10px] font-black tracking-widest text-primary uppercase mb-1 block">
                   Development Tools
                 </span>
                 <h2 className="text-2xl font-black text-gray-900 tracking-tight">

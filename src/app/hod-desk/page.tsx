@@ -1,8 +1,8 @@
 export default function HODDesk() {
   return (
-    <div className="min-h-screen bg-[#FFE5B4] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-[#7c0014] to-red-900 relative py-20 px-4 mt-16 shadow-lg">
+      <section className="portal-masthead bg-gradient-to-r from-[#4338a0] to-red-900 relative py-20 px-4 mt-16 shadow-lg">
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="container mx-auto relative z-10 text-center">
           <h1 className="font-serif text-4xl font-bold text-white md:text-6xl tracking-tight">
@@ -16,10 +16,10 @@ export default function HODDesk() {
 
       {/* Main Content Area */}
       <section className="py-16 md:py-24 px-4 flex-grow bg-[url('https://www.transparenttextures.com/patterns/dust.png')]">
-        <div className="container mx-auto max-w-4xl bg-[#FFE5B4] rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] overflow-hidden border border-gray-100">
+        <div className="container mx-auto max-w-4xl bg-background rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] overflow-hidden border border-gray-100">
           <div className="p-8 md:p-14">
             
-            <h2 className="text-2xl font-bold text-[#7c0014] mb-8 font-serif border-b pb-4 border-gray-200">
+            <h2 className="text-2xl font-bold text-primary mb-8 font-serif border-b pb-4 border-gray-200">
               Welcome
             </h2>
             
@@ -52,7 +52,7 @@ export default function HODDesk() {
               </div>
               <div className="text-center md:text-left">
                 <h3 className="text-xl font-bold text-gray-900 font-serif">Dr. Girish Kumar D</h3>
-                <p className="text-[#7c0014] font-medium mt-1">BE, MTech, PhD</p>
+                <p className="text-primary font-medium mt-1">BE, MTech, PhD</p>
                 <p className="text-gray-500 text-sm mt-1 uppercase tracking-wide font-semibold">Head of the Department – MCA</p>
               </div>
             </div>

@@ -134,7 +134,7 @@ export default function GlobalStudentSearch() {
               className="bg-white max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl border border-gray-200 my-8"
             >
               {/* Modal Header */}
-              <div className="p-6 md:p-8 bg-[#7c0014] text-white flex justify-between items-start gap-4 relative overflow-hidden">
+              <div className="p-6 md:p-8 bg-[#4338a0] text-white flex justify-between items-start gap-4 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
                 <div className="relative z-10 flex-1">
                   <div className="flex items-center gap-3 mb-3">
@@ -172,7 +172,7 @@ export default function GlobalStudentSearch() {
 
                   <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs">
                     <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Current Standing</span>
-                    <span className="text-xs font-extrabold text-[#7c0014]">
+                    <span className="text-xs font-extrabold text-primary">
                       {getCurrentSemester(selectedStudent.batch)}
                     </span>
                   </div>
@@ -213,11 +213,11 @@ export default function GlobalStudentSearch() {
                 <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <BarChart2 className="h-5 w-5 text-[#7c0014]" />
+                      <BarChart2 className="h-5 w-5 text-primary" />
                       <h4 className="text-base font-extrabold text-gray-900">Academic Marks Breakdown</h4>
                     </div>
                     {studentMarks && (
-                      <span className="text-xs font-black text-[#7c0014] bg-[#7c0014]/10 px-3 py-1 rounded-full border border-[#7c0014]/20">
+                      <span className="text-xs font-black text-primary bg-[#4338a0]/10 px-3 py-1 rounded-full border border-primary/20">
                         Evaluated Records Available
                       </span>
                     )}
@@ -238,13 +238,13 @@ export default function GlobalStudentSearch() {
                               onClick={() => setActiveSemTab(semKey)}
                               className={`py-2 px-4 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 shrink-0 ${
                                 activeSemTab === semKey
-                                  ? 'border-[#7c0014] text-[#7c0014] bg-red-50/50 rounded-t-lg'
+                                  ? 'border-primary text-primary bg-red-50/50 rounded-t-lg'
                                   : 'border-transparent text-gray-400 hover:text-gray-700'
                               }`}
                             >
                               <span>{semLabel}</span>
                               {hasData && (
-                                <span className="text-[10px] bg-[#7c0014]/10 text-[#7c0014] px-1.5 py-0.5 rounded-full font-bold">
+                                <span className="text-[10px] bg-[#4338a0]/10 text-primary px-1.5 py-0.5 rounded-full font-bold">
                                   {stats.percentage}%
                                 </span>
                               )}
@@ -301,7 +301,7 @@ export default function GlobalStudentSearch() {
                               })}
                             </div>
 
-                            <div className="p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-[#7c0014]">
+                            <div className="p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-primary">
                               <span>Semester Total Aggregate</span>
                               <span className="font-black text-sm">
                                 {stats.obtained} / {stats.totalMax} ({stats.percentage}%)
@@ -341,7 +341,7 @@ export default function GlobalStudentSearch() {
               className="bg-white max-w-3xl w-full rounded-3xl overflow-hidden shadow-2xl border border-gray-200 my-8"
             >
               {/* Faculty Modal Header */}
-              <div className="p-6 md:p-8 bg-[#7c0014] text-white flex justify-between items-start gap-4 relative overflow-hidden">
+              <div className="p-6 md:p-8 bg-[#4338a0] text-white flex justify-between items-start gap-4 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
                 <div className="relative z-10 flex-1 flex items-center gap-4">
                   <img
@@ -385,7 +385,7 @@ export default function GlobalStudentSearch() {
                   onClick={() => setActiveFacultyTab('journals')}
                   className={`pb-3 px-3 text-xs font-extrabold uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 ${
                     activeFacultyTab === 'journals'
-                      ? 'border-[#7c0014] text-[#7c0014]'
+                      ? 'border-primary text-primary'
                       : 'border-transparent text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -397,7 +397,7 @@ export default function GlobalStudentSearch() {
                   onClick={() => setActiveFacultyTab('patents')}
                   className={`pb-3 px-3 text-xs font-extrabold uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 ${
                     activeFacultyTab === 'patents'
-                      ? 'border-[#7c0014] text-[#7c0014]'
+                      ? 'border-primary text-primary'
                       : 'border-transparent text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -409,7 +409,7 @@ export default function GlobalStudentSearch() {
                   onClick={() => setActiveFacultyTab('fdps')}
                   className={`pb-3 px-3 text-xs font-extrabold uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 ${
                     activeFacultyTab === 'fdps'
-                      ? 'border-[#7c0014] text-[#7c0014]'
+                      ? 'border-primary text-primary'
                       : 'border-transparent text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -421,7 +421,7 @@ export default function GlobalStudentSearch() {
                   onClick={() => setActiveFacultyTab('certs')}
                   className={`pb-3 px-3 text-xs font-extrabold uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 ${
                     activeFacultyTab === 'certs'
-                      ? 'border-[#7c0014] text-[#7c0014]'
+                      ? 'border-primary text-primary'
                       : 'border-transparent text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -451,15 +451,15 @@ export default function GlobalStudentSearch() {
                 {activeFacultyTab === 'journals' && (
                   <div className="space-y-4">
                     <h4 className="text-sm font-black text-gray-900 uppercase tracking-wider flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-[#7c0014]" /> Published Journals & Conference Proceedings
+                      <FileText className="w-4 h-4 text-primary" /> Published Journals & Conference Proceedings
                     </h4>
 
                     {[...selectedFaculty.journals, ...selectedFaculty.conferences].length > 0 ? (
                       <div className="space-y-3">
                         {[...selectedFaculty.journals, ...selectedFaculty.conferences].map((item, i) => (
-                          <div key={i} className="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-xs hover:border-[#7c0014]/30 transition">
+                          <div key={i} className="bg-white p-4 rounded-2xl border border-gray-200/80 shadow-xs hover:border-primary/30 transition">
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-[10px] font-black text-[#7c0014] bg-red-50 px-2.5 py-0.5 rounded-md uppercase border border-red-100">
+                              <span className="text-[10px] font-black text-primary bg-red-50 px-2.5 py-0.5 rounded-md uppercase border border-red-100">
                                 {item.type}
                               </span>
                               {item.month && (
@@ -472,7 +472,7 @@ export default function GlobalStudentSearch() {
                             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500 pt-2 border-t border-gray-100">
                               <span>Publisher: <strong className="text-gray-800">{item.publisher || 'Academic Publication'}</strong></span>
                               {item.link && (
-                                <a href={item.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#7c0014] font-bold hover:underline">
+                                <a href={item.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary font-bold hover:underline">
                                   View Publication <ExternalLink className="w-3 h-3" />
                                 </a>
                               )}
@@ -582,7 +582,7 @@ export default function GlobalStudentSearch() {
                         <span className="text-sm font-black text-green-700">{facultyDualStudentData.package}</span>
                       </div>
                       <p className="text-base font-black text-gray-900">
-                        Placed at <span className="text-[#7c0014]">{facultyDualStudentData.company}</span> (MCA {facultyDualStudentData.batch} Batch)
+                        Placed at <span className="text-primary">{facultyDualStudentData.company}</span> (MCA {facultyDualStudentData.batch} Batch)
                       </p>
                       <p className="text-xs text-gray-600 font-medium">
                         Student USN: <strong>{facultyDualStudentData.usn}</strong> — Completed MCA degree and appointed as Faculty in the BITM Department of MCA.
@@ -594,7 +594,7 @@ export default function GlobalStudentSearch() {
                         <h5 className="text-xs font-extrabold text-gray-900">Evaluated Student Semester Marks Record:</h5>
                         <div className="text-xs font-medium text-gray-700 bg-gray-50 p-3 rounded-xl border border-gray-100 flex justify-between">
                           <span>Semester I Aggregate Score</span>
-                          <span className="font-black text-[#7c0014]">
+                          <span className="font-black text-primary">
                             {calculateSemStats(facultyDualMarks.sem1)?.obtained} / 700 ({calculateSemStats(facultyDualMarks.sem1)?.percentage}%)
                           </span>
                         </div>
@@ -613,7 +613,7 @@ export default function GlobalStudentSearch() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h3 className="text-xl font-extrabold text-gray-900 flex items-center gap-2">
-            <Search className="h-5 w-5 text-[#7c0014]" />
+            <Search className="h-5 w-5 text-primary" />
             Global Search Filter
           </h3>
           <p className="text-sm text-gray-500 font-medium mt-1">
@@ -626,7 +626,7 @@ export default function GlobalStudentSearch() {
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
-            className="bg-gray-50 border border-gray-200 text-gray-800 text-xs font-bold rounded-xl p-2.5 outline-none focus:border-[#7c0014]"
+            className="bg-gray-50 border border-gray-200 text-gray-800 text-xs font-bold rounded-xl p-2.5 outline-none focus:border-primary"
           >
             <option value="All">All Categories (Students & Faculty)</option>
             <option value="Students Only">Students Only</option>
@@ -634,6 +634,7 @@ export default function GlobalStudentSearch() {
             <option value="2023-2025">2023-2025 Student Batch</option>
             <option value="2024-2026">2024-2026 Student Batch</option>
             <option value="2025-2027">2025-2027 Student Batch</option>
+            <option value="2026-2028">2026-2028 Student Batch</option>
           </select>
         </div>
       </div>
@@ -646,7 +647,7 @@ export default function GlobalStudentSearch() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by Name (e.g. Dr Hayath Ali, Pallavi, Pradhyumn), USN (3BR24MC001), Company (BITM), or Patents/Journals..." 
-          className="w-full bg-gray-50 border-2 border-gray-200 rounded-2xl pl-12 pr-10 py-3.5 text-gray-900 text-sm font-semibold focus:outline-none focus:border-[#7c0014] focus:bg-white transition-all shadow-xs"
+          className="w-full bg-gray-50 border-2 border-gray-200 rounded-2xl pl-12 pr-10 py-3.5 text-gray-900 text-sm font-semibold focus:outline-none focus:border-primary focus:bg-white transition-all shadow-xs"
         />
         {query && (
           <button 
@@ -664,7 +665,7 @@ export default function GlobalStudentSearch() {
           <div className="space-y-6">
             <div className="flex items-center justify-between text-xs font-bold text-gray-500 px-1">
               <span>Found {filteredStudents.length + filteredFaculty.length} match{filteredStudents.length + filteredFaculty.length !== 1 ? 'es' : ''}</span>
-              <span className="uppercase text-[10px] tracking-wider text-[#7c0014]">Click any card to view full profile & contributions</span>
+              <span className="uppercase text-[10px] tracking-wider text-primary">Click any card to view full profile & contributions</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[600px] overflow-y-auto pr-1 scrollbar-thin">
@@ -680,11 +681,11 @@ export default function GlobalStudentSearch() {
                     {/* Top Badges */}
                     <div className="flex items-center justify-between mb-2">
                       {faculty.roleTag === 'admin' || faculty.id === 'fac_girish' || faculty.name.includes('Girish') ? (
-                        <span className="text-[10px] font-black text-[#7c0014] bg-red-100 border border-red-200 px-2.5 py-0.5 rounded-md uppercase">
+                        <span className="text-[10px] font-black text-primary bg-red-100 border border-red-200 px-2.5 py-0.5 rounded-md uppercase">
                           HOD & ADMIN
                         </span>
                       ) : faculty.roleTag === 'hod' ? (
-                        <span className="text-[10px] font-black text-[#7c0014] bg-red-100 border border-red-200 px-2.5 py-0.5 rounded-md uppercase">
+                        <span className="text-[10px] font-black text-primary bg-red-100 border border-red-200 px-2.5 py-0.5 rounded-md uppercase">
                           HOD & ADMIN
                         </span>
                       ) : (
@@ -765,13 +766,13 @@ export default function GlobalStudentSearch() {
                         <span className="text-[10px] font-black text-orange-500 bg-orange-50 px-2.5 py-0.5 rounded-md border border-orange-100 uppercase">
                           {student.usn}
                         </span>
-                        <span className="text-[10px] font-black text-[#7c0014] bg-red-50 border border-red-100 px-2 py-0.5 rounded-md uppercase">
+                        <span className="text-[10px] font-black text-primary bg-red-50 border border-red-100 px-2 py-0.5 rounded-md uppercase">
                           {currentSem}
                         </span>
                       </div>
 
                       {/* Student Name */}
-                      <h4 className="text-base font-extrabold text-gray-900 group-hover:text-[#7c0014] transition-colors leading-tight mb-2">
+                      <h4 className="text-base font-extrabold text-gray-900 group-hover:text-primary transition-colors leading-tight mb-2">
                         {student.name}
                       </h4>
                     </div>
@@ -782,7 +783,7 @@ export default function GlobalStudentSearch() {
                       {primaryStats ? (
                         <div className="flex items-center justify-between text-xs font-bold text-gray-700 bg-gray-100/70 p-2 rounded-xl">
                           <span className="text-[10px] text-gray-500 uppercase font-black">Score</span>
-                          <span className="text-[#7c0014] font-black">
+                          <span className="text-primary font-black">
                             {primaryStats.obtained} / {primaryStats.totalMax} ({primaryStats.percentage}%)
                           </span>
                         </div>

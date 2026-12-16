@@ -61,7 +61,7 @@ export function TestimonialsCard({
                 duration: 0.4,
                 ease: "easeInOut",
               }}
-              className="absolute inset-0 origin-bottom flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#7c0014] to-red-950 p-6 shadow-2xl border border-white/10"
+              className="absolute inset-0 origin-bottom flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#4338a0] to-red-950 p-6 shadow-2xl border border-white/10"
               style={{
                 pointerEvents: isActive(index) ? "auto" : "none",
               }}

@@ -42,7 +42,7 @@ export default function InternshipPage() {
   }, [lightboxIndex])
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
 
       {/* Lightbox */}
       <AnimatePresence>
@@ -99,7 +99,7 @@ export default function InternshipPage() {
       </AnimatePresence>
 
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-24 pb-32 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-24 pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div
@@ -135,7 +135,7 @@ export default function InternshipPage() {
 
           {/* Batch Toggle */}
           <div className="flex flex-col gap-2 w-full sm:w-auto">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">
               Select Batch
             </span>
             <div className="flex bg-gray-100 p-1.5 rounded-2xl shadow-inner border border-gray-200/50 gap-1">
@@ -145,7 +145,7 @@ export default function InternshipPage() {
                   onClick={() => setActiveBatch(batch)}
                   className={`flex-1 px-4 sm:px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 ${
                     activeBatch === batch
-                      ? 'bg-[#7c0014] text-white shadow-lg transform scale-[1.02]'
+                      ? 'bg-[#4338a0] text-white shadow-lg transform scale-[1.02]'
                       : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/50'
                   }`}
                 >
@@ -157,11 +157,11 @@ export default function InternshipPage() {
 
           {/* Stats */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-2 h-2 rounded-full bg-[#7c0014]" />
+            <div className="w-2 h-2 rounded-full bg-[#4338a0]" />
             <span className="text-sm font-bold text-gray-500 uppercase tracking-widest">
               Batch {activeBatch}
             </span>
-            <span className="px-3 py-1 bg-[#7c0014]/10 text-[#7c0014] text-sm font-extrabold rounded-full border border-[#7c0014]/20">
+            <span className="px-3 py-1 bg-[#4338a0]/10 text-primary text-sm font-extrabold rounded-full border border-primary/20">
               {images.length} Certificate{images.length !== 1 ? 's' : ''}
             </span>
           </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { usePortalSession } from "@/components/PortalSession"
 import React, { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { createClient } from '@/lib/supabase/client'
@@ -12,81 +13,7 @@ import {
 } from 'lucide-react'
 import DataExtractorStudio from '@/components/admin/DataExtractorStudio'
 
-// --- Batch Curriculum Directory Structure ---
-const BATCH_CURRICULUM: Record<string, Record<number, string[]>> = {
-  '2025-2027': {
-    1: [
-      'PROBLEM SOLVING USING C',
-      'DISCRETE MATHEMATICS, GRAPH THEORY, PROBABILITY AND STATISTICS',
-      'DATABASE MANAGEMENT SYSTEMS',
-      'OPERATING SYSTEM',
-      'WEB TECHNOLOGIES',
-      'DBMS AND WEB TECHNOLOGIES LABORATORY',
-      'RESEARCH METHODOLOGY AND IPR'
-    ],
-    2: [
-      'DATA ANALYTICS USING PYTHON',
-      'DATA STRUCTURE AND ALGORITHMS',
-      'DATA STRUCTURE AND ALGORITHMS LABORATORY',
-      'OBJECT ORIENTED PROGRAMMING USING JAVA',
-      'OBJECT ORIENTED PROGRAMMING USING JAVA LABORATORY',
-      'SOFTWARE ENGINEERING',
-      'WEB APPLICATION DEVELOPMENT'
-    ],
-    3: [
-      'MACHINE LEARNING',
-      'DEEP LEARNING',
-      'COMPUTER VISION',
-      'DATA MINING AND WAREHOUSING',
-      'STATISTICAL ANALYSIS USING R',
-      'SOCIAL MEDIA ANALYTICS',
-      'PROJECT WORK'
-    ],
-    4: [
-      'AGENTIC AI',
-      'DATA ENGINEERING',
-      'TECHNICAL SEMINAR',
-      'INTERNSHIP',
-      'PROJECT WORK PHASE-2'
-    ]
-  },
-  '2026-2028': {
-    1: [
-      'PROBLEM SOLVING USING C',
-      'DISCRETE MATHEMATICS, GRAPH THEORY, PROBABILITY AND STATISTICS',
-      'DATABASE MANAGEMENT SYSTEMS',
-      'OPERATING SYSTEM',
-      'WEB TECHNOLOGIES',
-      'DBMS AND WEB TECHNOLOGIES LABORATORY',
-      'RESEARCH METHODOLOGY AND IPR'
-    ],
-    2: [
-      'DATA ANALYTICS USING PYTHON',
-      'DATA STRUCTURE AND ALGORITHMS',
-      'DATA STRUCTURE AND ALGORITHMS LABORATORY',
-      'OBJECT ORIENTED PROGRAMMING USING JAVA',
-      'OBJECT ORIENTED PROGRAMMING USING JAVA LABORATORY',
-      'SOFTWARE ENGINEERING',
-      'WEB APPLICATION DEVELOPMENT'
-    ],
-    3: [
-      'MACHINE LEARNING',
-      'DEEP LEARNING',
-      'COMPUTER VISION',
-      'DATA MINING AND WAREHOUSING',
-      'STATISTICAL ANALYSIS USING R',
-      'SOCIAL MEDIA ANALYTICS',
-      'PROJECT WORK'
-    ],
-    4: [
-      'AGENTIC AI',
-      'DATA ENGINEERING',
-      'TECHNICAL SEMINAR',
-      'INTERNSHIP',
-      'PROJECT WORK PHASE-2'
-    ]
-  }
-}
+import { BATCH_CURRICULUM } from '@/data/lms-curriculum'
 
 type LMSMaterial = {
   id: string
@@ -107,8 +34,7 @@ type LMSMaterial = {
 export default function NotesPage() {
   const [materials, setMaterials] = useState<LMSMaterial[]>([])
   const [loading, setLoading] = useState(true)
-  const [currentUser, setCurrentUser] = useState<any>(null)
-  const [userRole, setUserRole] = useState<string | null>(null)
+  const { user: currentUser, role: userRole, loading: checkingRole } = usePortalSession()
   const [showUploadModal, setShowUploadModal] = useState(false)
   const [showAiStudio, setShowAiStudio] = useState(false)
   const [previewFile, setPreviewFile] = useState<{ url: string; title: string } | null>(null)
@@ -140,31 +66,7 @@ export default function NotesPage() {
 
   useEffect(() => {
     setIsMounted(true)
-    // Get current session & role
-    const getSession = async () => {
-      const savedRole = typeof window !== 'undefined' ? localStorage.getItem('bitm_user_role') : null
-      const savedBatch = typeof window !== 'undefined' ? localStorage.getItem('bitm_user_batch') : null
-      if (savedRole) {
-        setUserRole(savedRole)
-      }
-      if (savedBatch) {
-        setUserBatch(savedBatch)
-      }
-      const { data: { session } } = await supabase.auth.getSession()
-      if (session?.user) {
-        setCurrentUser(session.user)
-        if (!savedRole) {
-          const { data } = await supabase
-            .from('users')
-            .select('role')
-            .eq('id', session.user.id)
-            .single()
-          setUserRole(data?.role ?? 'student')
-        }
-      }
-    }
-
-    getSession()
+    setUserBatch(localStorage.getItem('bitm_user_batch'))
     fetchMaterials()
   }, [])
 
@@ -196,6 +98,7 @@ export default function NotesPage() {
   const isEligibleToUpload = userRole === 'admin' || userRole === 'faculty' || userRole === 'hod'
 
   const ALLOWED_EXTENSIONS = ['pdf', 'pptx', 'ppt']
+  const MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 
   const validateAndSetFile = (file: File | null) => {
     if (!file) {
@@ -209,6 +112,11 @@ export default function NotesPage() {
         text: 'Only PowerPoint (.pptx, .ppt) and PDF (.pdf) documents can be uploaded. Images, audio/video, or other files are blocked.',
         type: 'error'
       })
+      setUploadForm(prev => ({ ...prev, file: null }))
+      return
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setFeedback({ text: 'File is larger than the 20 MB upload limit.', type: 'error' })
       setUploadForm(prev => ({ ...prev, file: null }))
       return
     }
@@ -232,7 +140,11 @@ export default function NotesPage() {
 
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!uploadForm.file || !currentUser || !isEligibleToUpload) return
+    if (!currentUser) {
+      setFeedback({ text: 'Your verified session is missing or expired. Sign in again before uploading.', type: 'error' })
+      return
+    }
+    if (!uploadForm.file || !isEligibleToUpload) return
 
     const file = uploadForm.file
     const fileExt = file.name.split('.').pop()?.toLowerCase() || ''
@@ -263,7 +175,7 @@ export default function NotesPage() {
         .from('lms-materials')
         .getPublicUrl(filePath)
 
-      // 3. Insert record into database (with schema fallback if batch column is absent in DB)
+      // 3. Insert metadata only after storage succeeds.
       const insertPayload: any = {
         subject_name: uploadForm.subjectName.toUpperCase().trim(),
         semester: Number(uploadForm.semester),
@@ -273,19 +185,13 @@ export default function NotesPage() {
         batch: uploadForm.batch
       }
 
-      let { error: dbError } = await supabase
+      const { error: dbError } = await supabase
         .from('lms_content')
         .insert(insertPayload)
-
-      if (dbError && (dbError.message?.includes('batch') || dbError.code === '42703')) {
-        delete insertPayload.batch
-        const { error: fallbackError } = await supabase
-          .from('lms_content')
-          .insert(insertPayload)
-        dbError = fallbackError
+      if (dbError) {
+        await supabase.storage.from('lms-materials').remove([filePath])
+        throw dbError
       }
-
-      if (dbError) throw dbError
 
       setFeedback({ text: 'Study material uploaded successfully!', type: 'success' })
       setUploadForm(prev => ({ ...prev, file: null }))
@@ -386,8 +292,12 @@ export default function NotesPage() {
     return combined.sort()
   }, [selectedBatch, selectedSem, materials])
 
+  const visibleBatches = isMounted && userRole === 'student'
+    ? [userBatch || '2025-2027']
+    : Array.from(new Set([...Object.keys(BATCH_CURRICULUM), ...materials.flatMap(material => material.batch ? [material.batch] : [])])).sort()
+
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
       
       {/* Inline PDF Viewer Modal */}
       <AnimatePresence>
@@ -471,7 +381,7 @@ export default function NotesPage() {
               className="bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-gray-200"
             >
               {/* Modal Header */}
-              <div className="p-6 bg-[#7c0014] text-white flex justify-between items-center relative overflow-hidden">
+              <div className="p-6 bg-[#4338a0] text-white flex justify-between items-center relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
                 <div className="relative z-10">
                   <h2 className="text-xl font-black uppercase tracking-wider flex items-center gap-2">
@@ -578,7 +488,7 @@ export default function NotesPage() {
                 <button
                   type="submit"
                   disabled={uploading || !uploadForm.file}
-                  className="w-full py-3 bg-[#7c0014] hover:bg-[#9c0018] text-white font-bold rounded-xl transition flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[#7c0014]/20 mt-2"
+                  className="w-full py-3 bg-[#4338a0] hover:bg-[#202459] text-white font-bold rounded-xl transition flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[#4338a0]/20 mt-2"
                 >
                   {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                   {uploading ? 'Uploading Materials...' : 'Upload File'}
@@ -590,7 +500,7 @@ export default function NotesPage() {
       </AnimatePresence>
 
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-24 pb-32 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-24 pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div
@@ -618,11 +528,12 @@ export default function NotesPage() {
             className="text-white/70 max-w-2xl mx-auto text-sm md:text-base font-medium"
           >
             Browse batch folders, semester directories, and subject notes.
-            {isEligibleToUpload ? ' Faculty members can upload notes directly into subject folders.' : ' Students can view and download study materials.'}
+            {isEligibleToUpload ? ' Faculty members can upload notes directly into subject folders.' : userRole === 'student' ? ' Students can view and download study materials.' : ''}
           </motion.p>
 
           {/* Student Access Banner */}
-          {!isEligibleToUpload && (
+          {!checkingRole && !userRole && <p role="alert">Could not verify your portal role. Please sign in again.</p>}
+          {userRole === 'student' && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -672,7 +583,7 @@ export default function NotesPage() {
                     onClick={() => setSelectedType(type)}
                     className={`px-3 py-1.5 font-extrabold text-xs rounded-xl transition-all ${
                       selectedType === type
-                        ? 'bg-white text-[#7c0014] shadow-xs'
+                        ? 'bg-white text-primary shadow-xs'
                         : 'text-gray-500 hover:text-gray-900'
                     }`}
                   >
@@ -685,7 +596,7 @@ export default function NotesPage() {
               {isEligibleToUpload && (
                 <button
                   onClick={() => handleOpenUploadModal()}
-                  className="bg-[#7c0014] hover:bg-[#9c0018] text-white font-black text-xs uppercase tracking-wider px-5 py-3 rounded-2xl transition flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-[#7c0014]/20"
+                  className="bg-[#4338a0] hover:bg-[#202459] text-white font-black text-xs uppercase tracking-wider px-5 py-3 rounded-2xl transition flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-[#4338a0]/20"
                 >
                   <Plus className="w-4 h-4" /> Upload Material
                 </button>
@@ -693,6 +604,14 @@ export default function NotesPage() {
             </div>
 
             {/* Breadcrumb Navigation Bar */}
+            {isEligibleToUpload && <div>
+              <button type="button" aria-expanded={showAiStudio} onClick={() => setShowAiStudio(open => !open)}
+                className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 px-4 py-3 font-semibold text-indigo-800">
+                <Sparkles size={18} /> {showAiStudio ? 'Close AI Extractor' : 'Upload notes with AI Extractor'}
+              </button>
+              {showAiStudio && <DataExtractorStudio currentUserRole={userRole ?? undefined} onPublished={fetchMaterials}
+                notesFolder={{ batch: selectedBatch ?? '2026-2028', semester: selectedSem ?? 1, subject: selectedSubject ?? '' }} />}
+            </div>}
             {!searchQuery && (
               <div className="flex items-center justify-between gap-3 pt-2">
                 <nav className="flex items-center flex-wrap gap-2 text-xs font-extrabold text-gray-600">
@@ -700,7 +619,7 @@ export default function NotesPage() {
                     onClick={() => { setSelectedBatch(null); setSelectedSem(null); setSelectedSubject(null); }}
                     className="flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl transition"
                   >
-                    <Home className="w-3.5 h-3.5 text-[#7c0014]" /> Root Batches
+                    <Home className="w-3.5 h-3.5 text-primary" /> Root Batches
                   </button>
 
                   {selectedBatch && (
@@ -710,7 +629,7 @@ export default function NotesPage() {
                         onClick={() => { setSelectedSem(null); setSelectedSubject(null); }}
                         className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 ${
                           !selectedSem
-                            ? 'bg-[#7c0014] text-white font-black'
+                            ? 'bg-[#4338a0] text-white font-black'
                             : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
                         }`}
                       >
@@ -726,7 +645,7 @@ export default function NotesPage() {
                         onClick={() => { setSelectedSubject(null); }}
                         className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 ${
                           !selectedSubject
-                            ? 'bg-[#7c0014] text-white font-black'
+                            ? 'bg-[#4338a0] text-white font-black'
                             : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
                         }`}
                       >
@@ -769,18 +688,15 @@ export default function NotesPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-[#7c0014]" /> Select Batch Directory
+                  <Layers className="w-4 h-4 text-primary" /> Select Batch Directory
                 </h3>
                 <span className="text-xs font-bold text-gray-400">
-                  {isMounted && userRole === 'student' ? '1 Batch Folder' : '2 Batch Folders'}
+                  {visibleBatches.length} Batch {visibleBatches.length === 1 ? 'Folder' : 'Folders'}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {(isMounted && userRole === 'student' 
-                  ? [userBatch || '2025-2027'] 
-                  : (['2025-2027', '2026-2028'] as const)
-                ).map((batch) => {
+                {visibleBatches.map((batch) => {
                   const totalBatchFiles = fileCounts[`batch:${batch}`] || 0
                   return (
                     <motion.div
@@ -800,7 +716,7 @@ export default function NotesPage() {
                       </div>
 
                       <div>
-                        <h4 className="text-xl font-black text-gray-900 group-hover:text-[#7c0014] transition-colors mb-1">
+                        <h4 className="text-xl font-black text-gray-900 group-hover:text-primary transition-colors mb-1">
                           {batch} Batch
                         </h4>
                         <p className="text-xs text-gray-500 font-medium mb-4">
@@ -809,7 +725,7 @@ export default function NotesPage() {
 
                         <div className="flex items-center justify-between text-xs font-extrabold text-amber-900 pt-3 border-t border-amber-200/60">
                           <span>{totalBatchFiles} Uploaded Files</span>
-                          <span className="flex items-center gap-1 text-[#7c0014] group-hover:translate-x-1 transition-transform">
+                          <span className="flex items-center gap-1 text-primary group-hover:translate-x-1 transition-transform">
                             Open Batch <ChevronRight className="w-4 h-4" />
                           </span>
                         </div>
@@ -856,7 +772,7 @@ export default function NotesPage() {
                       </div>
 
                       <div>
-                        <h4 className="text-lg font-black text-gray-900 group-hover:text-[#7c0014] transition-colors mb-1">
+                        <h4 className="text-lg font-black text-gray-900 group-hover:text-primary transition-colors mb-1">
                           Semester {semNum}
                         </h4>
                         <p className="text-xs text-gray-500 font-medium mb-4">
@@ -865,7 +781,7 @@ export default function NotesPage() {
 
                         <div className="flex items-center justify-between text-xs font-extrabold text-orange-900 pt-3 border-t border-orange-200/60">
                           <span>{semFilesCount} Files</span>
-                          <span className="flex items-center gap-1 text-[#7c0014] group-hover:translate-x-1 transition-transform">
+                          <span className="flex items-center gap-1 text-primary group-hover:translate-x-1 transition-transform">
                             Open <ChevronRight className="w-4 h-4" />
                           </span>
                         </div>
@@ -908,7 +824,7 @@ export default function NotesPage() {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <h4 className="text-xs font-black text-gray-900 group-hover:text-[#7c0014] transition-colors leading-snug uppercase truncate">
+                          <h4 className="text-xs font-black text-gray-900 group-hover:text-primary transition-colors leading-snug uppercase truncate">
                             {subName}
                           </h4>
                         </div>
@@ -916,7 +832,7 @@ export default function NotesPage() {
                           <span className="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md font-black">
                             {subFilesCount} {subFilesCount === 1 ? 'file' : 'files'}
                           </span>
-                          <span className="text-[#7c0014] font-extrabold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                          <span className="text-primary font-extrabold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
                             View Notes <ChevronRight className="w-3.5 h-3.5" />
                           </span>
                         </div>
@@ -935,7 +851,7 @@ export default function NotesPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-[#7c0014]" />
+                  <FileText className="w-5 h-5 text-primary" />
                   <h3 className="text-base font-black text-gray-900 uppercase">
                     {searchQuery ? `Search Results for "${searchQuery}"` : selectedSubject}
                   </h3>
@@ -949,7 +865,7 @@ export default function NotesPage() {
                   {isEligibleToUpload && (
                     <button
                       onClick={() => handleOpenUploadModal(selectedSubject || undefined)}
-                      className="px-3.5 py-1.5 bg-[#7c0014] hover:bg-[#9c0018] text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-sm"
+                      className="px-3.5 py-1.5 bg-[#4338a0] hover:bg-[#202459] text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-sm"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Note To Folder
                     </button>
@@ -959,7 +875,7 @@ export default function NotesPage() {
 
               {loading ? (
                 <div className="py-20 text-center flex flex-col items-center justify-center text-gray-500 bg-gray-50 rounded-3xl border border-gray-200">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#7c0014] mb-3" />
+                  <Loader2 className="w-8 h-8 animate-spin text-primary mb-3" />
                   <p className="font-bold text-sm">Loading files inside folder...</p>
                 </div>
               ) : visibleMaterials.length > 0 ? (
@@ -979,7 +895,7 @@ export default function NotesPage() {
                         animate={{ opacity: 1, scale: 1 }}
                         className="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-xs flex flex-col justify-between group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden"
                       >
-                        <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#7c0014]/5 to-transparent rounded-bl-full pointer-events-none" />
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#4338a0]/5 to-transparent rounded-bl-full pointer-events-none" />
 
                         <div>
                           {/* Badges */}
@@ -1016,7 +932,7 @@ export default function NotesPage() {
                           </div>
 
                           {/* Subject / Title */}
-                          <h4 className="text-base font-black text-gray-900 group-hover:text-[#7c0014] transition-colors leading-snug uppercase mb-4">
+                          <h4 className="text-base font-black text-gray-900 group-hover:text-primary transition-colors leading-snug uppercase mb-4">
                             {material.subject_name}
                           </h4>
                         </div>
@@ -1038,7 +954,7 @@ export default function NotesPage() {
                             {/* Read / View Action (All Users) */}
                             <button
                               onClick={() => setPreviewFile({ url: material.file_url, title: material.subject_name })}
-                              className="flex-1 bg-[#7c0014]/5 hover:bg-[#7c0014]/10 text-[#7c0014] font-bold text-xs py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 border border-[#7c0014]/10"
+                              className="flex-1 bg-[#4338a0]/5 hover:bg-[#4338a0]/10 text-primary font-bold text-xs py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 border border-primary/10"
                             >
                               <Eye className="w-3.5 h-3.5" /> Read
                             </button>

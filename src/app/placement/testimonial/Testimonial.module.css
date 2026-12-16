@@ -1,0 +1,18 @@
+.page { min-height: 100%; background: #f7f7f7; padding: clamp(2rem, 6vw, 5rem) 1rem clamp(4rem, 8vw, 7rem); color: #18181b; }
+.shell { width: min(100%, 1240px); margin-inline: auto; }
+.heading { margin-bottom: 2rem; }
+.heading p { display: flex; align-items: center; gap: .45rem; color: #a16207; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.heading h1 { margin-top: .55rem; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.055em; }
+.heading span { display: block; margin-top: .5rem; color: #71717a; font-size: 1rem; }
+.testimonial { display: grid; grid-template-columns: minmax(260px, .8fr) 1.2fr; min-height: 510px; overflow: hidden; border-radius: 1.25rem; background: #fff; box-shadow: 0 18px 45px rgba(24, 24, 27, .1); }
+.studentVisual { display: grid; min-height: 440px; place-items: center; align-content: center; gap: 1rem; background: linear-gradient(145deg, #d7d5d5, #efeaea 52%, #c7c4c4); color: #52525b; }
+.avatar { display: grid; width: min(62%, 260px); aspect-ratio: 1; place-items: center; border: 10px solid rgba(255, 255, 255, .6); border-radius: 50%; background: linear-gradient(145deg, #e8799b, #b84b70); color: #fff; font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 850; letter-spacing: -.08em; box-shadow: 0 16px 32px rgba(96, 39, 58, .22); }
+.studentVisual span { border-radius: 999px; background: rgba(255, 255, 255, .65); padding: .45rem .8rem; font-size: .78rem; font-weight: 750; }
+.quoteBlock { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 5vw, 5rem); }
+.quoteIcon { color: #d4ad00; }
+.quoteBlock blockquote { max-width: 48rem; margin-top: 1.8rem; font-size: clamp(1.15rem, 2vw, 1.75rem); line-height: 1.7; }
+.name { margin-top: 2.1rem; color: #3f3f46; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 850; }
+.accent { display: flex; width: min(100%, 340px); height: 14px; margin-top: 4rem; }
+.accent span { width: 36%; background: #d4ad00; }
+.accent i { flex: 1; background: #0ea5e9; }
+@media (max-width: 780px) { .testimonial { grid-template-columns: 1fr; } .studentVisual { min-height: 300px; } .avatar { width: 170px; } .quoteBlock { padding: 2rem 1.35rem 2.5rem; } .quoteBlock blockquote { line-height: 1.55; } .accent { margin-top: 2.5rem; } }

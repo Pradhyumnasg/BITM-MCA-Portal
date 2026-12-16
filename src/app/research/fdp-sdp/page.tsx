@@ -1,9 +1,10 @@
 'use client'
+import { ArchiveFilters } from '@/components/ArchiveFilters'
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Sparkles, Users, Calendar, Search, Award, 
+import {
+  Sparkles, Users, Calendar, Search, Award,
   GraduationCap, CheckCircle2, Filter, ChevronDown, ChevronUp, ExternalLink, BookOpen
 } from 'lucide-react'
 
@@ -162,10 +163,10 @@ export default function FdpSdpPage() {
     (showHackathons ? activeData.hackathons.length + activeData.phdCount : 0)
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
-      
+    <div className="min-h-screen bg-background pb-20 font-sans">
+
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-20 pb-28 relative overflow-hidden text-center">
+      <section className="portal-masthead bg-[#4338a0] pt-20 pb-28 relative overflow-hidden text-center">
         <div className="container mx-auto px-4 relative z-10">
           <span className="inline-block px-3 py-1 bg-white/10 text-purple-300 text-xs font-black uppercase tracking-widest rounded-full mb-4 border border-white/20">
             Workshops & External Outreach
@@ -181,38 +182,8 @@ export default function FdpSdpPage() {
 
       {/* Controls Bar */}
       <section className="container mx-auto px-4 max-w-6xl -mt-8 relative z-20 space-y-4">
-        <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-4 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          
-          {/* Year Buttons */}
-          <div className="flex bg-gray-100 p-1 rounded-2xl border border-gray-200 w-full sm:w-auto overflow-x-auto max-w-full gap-1">
-            {["2025-26", "2024-25", "2023-24"].map((year) => (
-              <button
-                key={year}
-                onClick={() => setSelectedYear(year)}
-                className={`py-2 px-3.5 sm:px-5 rounded-xl font-black text-xs uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
-                  selectedYear === year 
-                    ? "bg-[#7c0014] text-white shadow-md" 
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {year}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Box */}
-          <div className="relative w-full md:w-[350px]">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <input
-              type="text"
-              placeholder="Search workshops, topic, institution..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7c0014]/20 text-xs font-bold text-gray-900"
-            />
-          </div>
-
-        </div>
+        <ArchiveFilters years={["2025-26", "2024-25", "2023-24"]} year={selectedYear} onYearChange={setSelectedYear}
+          query={searchTerm} onQueryChange={setSearchTerm} placeholder="Search workshops, topic, institution..." />
 
         {/* Category Filter Toggle Bar */}
         <div className="bg-white rounded-2xl shadow-md border border-gray-200 p-2 flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
@@ -227,7 +198,7 @@ export default function FdpSdpPage() {
               onClick={() => setCategoryTab(cat.id as any)}
               className={`py-2 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all ${
                 categoryTab === cat.id
-                  ? "bg-[#7c0014] text-white shadow-md"
+                  ? "bg-[#4338a0] text-white shadow-md"
                   : "bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200"
               }`}
             >
@@ -239,10 +210,10 @@ export default function FdpSdpPage() {
 
       {/* Content Container */}
       <section className="container mx-auto px-4 max-w-6xl mt-8 space-y-8">
-        
+
         {/* Ph.D Registration Interactive Banner */}
         {showHackathons && (
-          <div className="bg-[#7c0014] text-white rounded-3xl shadow-xl overflow-hidden border border-[#9c0018]">
+          <div className="bg-[#4338a0] text-white rounded-3xl shadow-xl overflow-hidden border border-[#202459]">
             <button
               onClick={() => setShowPhdDetails(!showPhdDetails)}
               className="w-full p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-left hover:bg-white/5 transition cursor-pointer"
@@ -258,7 +229,7 @@ export default function FdpSdpPage() {
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <span className="px-4 py-2 bg-amber-400 text-[#7c0014] rounded-2xl text-xs font-black tracking-wide shadow-md flex items-center gap-1.5">
+                <span className="px-4 py-2 bg-amber-400 text-primary rounded-2xl text-xs font-black tracking-wide shadow-md flex items-center gap-1.5">
                   <span>3 Candidates</span>
                   {showPhdDetails ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </span>
@@ -273,7 +244,7 @@ export default function FdpSdpPage() {
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="border-t border-white/10 bg-[#600010] p-6 space-y-4"
+                  className="border-t border-white/10 bg-[#202459] p-6 space-y-4"
                 >
                   <h4 className="text-xs font-black text-amber-300 uppercase tracking-widest">
                     Registered Ph.D Research Scholars & Profiles
@@ -289,7 +260,7 @@ export default function FdpSdpPage() {
                             className="w-14 h-14 rounded-2xl object-cover border-2 border-amber-500 shadow-md shrink-0"
                           />
                           <div>
-                            <h5 className="font-black text-sm text-[#7c0014] leading-snug">{scholar.name}</h5>
+                            <h5 className="font-black text-sm text-primary leading-snug">{scholar.name}</h5>
                             <p className="text-[11px] font-bold text-gray-600">{scholar.designation}</p>
                             <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md inline-block mt-1">
                               Ph.D Scholar
@@ -308,7 +279,7 @@ export default function FdpSdpPage() {
                             href={scholar.website}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] font-black text-[#7c0014] hover:underline flex items-center gap-1"
+                            className="text-[10px] font-black text-primary hover:underline flex items-center gap-1"
                           >
                             Profile ↗
                           </a>

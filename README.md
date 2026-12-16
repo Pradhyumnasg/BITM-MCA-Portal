@@ -162,3 +162,33 @@ Licensed under the [MIT License](LICENSE).
   <br />
    <b>Don't forget to Star this repository if you like the project!</b> 
 </div>
+
+## Unified Review Meeting workspace
+
+The Review Meeting application is integrated into this Next.js portal at `/review-meeting`.
+The homepage and shared branding use its indigo, teal, and rounded-card design. Existing
+LMS, administration, placement, research, and event routes remain available from navigation.
+The former portal homepage is retained at `/department-overview`.
+
+Review routes include agenda, syllabus documents and coverage, second-semester results,
+IA attendance and performance analytics, faculty feedback, research activities, roadmap,
+proctoring, and the original department, faculty, events, and publications pages. Existing
+`/portal` and `/portal/*` URLs redirect into the review workspace.
+
+The imported report data is a snapshot from `Pradhyumnasg/mca-reviewmeeting`, not a live
+Supabase sync. Source components and data live in `src/review`; report downloads and images
+live in `public/review-files` and `public/review-assets`. Shared styling is defined in
+`src/app/review-theme.css`. The integration uses native Next.js routes, with no iframe or
+second app server.
+
+Validate imported report calculations and feedback mappings:
+
+```bash
+node --test tests/review/*.test.mjs
+npx tsc --noEmit
+npm run build -- --webpack
+```
+
+### Verified uploads and AI extraction
+
+Copy `.env.example` to `.env.local`, keep `OPENAI_API_KEY` server-side, and configure real Supabase Auth accounts for staff. Apply migrations through `0003_verified_ingestion.sql` before testing uploads. The extractor accepts documents up to 20 MB, creates an editable structured preview, and publishes only after staff confirmation. Faculty accounts can publish only to LMS Notes; HOD and admin accounts can publish to all listed destinations.

@@ -103,8 +103,8 @@ const nonFacultyData = [
 
 // Reusable Faculty Card Component
 const FacultyCard = ({ name, designation, teachingExp, email, image, website }: any) => (
-  <div className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-[#FFE5B4] shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-    <div className="relative aspect-square overflow-hidden bg-[#FFE5B4]/80">
+  <div className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-background shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+    <div className="relative aspect-square overflow-hidden bg-background/80">
       <img
         src={image}
         alt={name}
@@ -132,11 +132,11 @@ const FacultyCard = ({ name, designation, teachingExp, email, image, website }: 
       </div>
     </div>
     <div className="flex flex-1 flex-col p-5">
-      <h3 className="font-serif text-xl font-bold text-gray-900 group-hover:text-[#7c0014] transition-colors">
+      <h3 className="font-serif text-xl font-bold text-gray-900 group-hover:text-primary transition-colors">
         {name}
       </h3>
       <div className="mt-1 flex items-center justify-between">
-        <span className="text-sm font-medium text-[#7c0014]">
+        <span className="text-sm font-medium text-primary">
           {designation}
         </span>
       </div>
@@ -151,7 +151,7 @@ const FacultyCard = ({ name, designation, teachingExp, email, image, website }: 
               href={website}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 bg-[#7c0014]/10 hover:bg-[#7c0014] text-[#7c0014] hover:text-white rounded-lg transition-all"
+              className="p-1.5 bg-[#4338a0]/10 hover:bg-[#4338a0] text-primary hover:text-white rounded-lg transition-all"
               title="Open Google Site"
             >
               <ExternalLink className="h-4 w-4" />
@@ -165,9 +165,9 @@ const FacultyCard = ({ name, designation, teachingExp, email, image, website }: 
 
 export default function FacultyProfiles() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#FFE5B4]">
+    <div className="flex flex-col min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="bg-[#7c0014] relative py-16 md:py-24">
+      <section className="portal-masthead bg-[#4338a0] relative py-16 md:py-24">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">
             Our Faculty
@@ -180,9 +180,9 @@ export default function FacultyProfiles() {
       </section>
 
       {/* Faculty Grid */}
-      <section className="py-16 md:py-24 bg-[#FFE5B4]">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 max-w-7xl">
-          <h2 className="mb-12 font-serif text-3xl font-bold text-center text-[#7c0014] relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#7c0014]">
+          <h2 className="mb-12 font-serif text-3xl font-bold text-center text-primary relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#4338a0]">
             Teaching Faculty
           </h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -194,9 +194,9 @@ export default function FacultyProfiles() {
       </section>
 
       {/* Non-Faculty Grid */}
-      <section className="pb-16 md:pb-24 bg-[#FFE5B4]">
+      <section className="pb-16 md:pb-24 bg-background">
         <div className="container mx-auto px-4 max-w-7xl">
-          <h2 className="mb-12 font-serif text-3xl font-bold text-center text-[#7c0014] relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#7c0014]">
+          <h2 className="mb-12 font-serif text-3xl font-bold text-center text-primary relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#4338a0]">
             Non-Teaching Staff
           </h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

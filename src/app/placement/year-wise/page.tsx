@@ -4,47 +4,9 @@ import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { GraduationCap, Search, X, Building2, BadgeDollarSign, ChevronRight, Briefcase } from 'lucide-react'
 
-const placementData: Record<string, { name: string; usn: string; company: string; package: string }[]> = {
-  "2023-2025": [
-    { name: "Archana K", usn: "3BR23MC004", company: "Accenture", package: "3.83 LPA" },
-    { name: "Ayesha Firdose", usn: "3BR23MC006", company: "Accenture", package: "3.83 LPA" },
-    { name: "Nida Fatima K", usn: "3BR23MC025", company: "BITM", package: "3 LPA" },
-    { name: "Pooja", usn: "3BR23MC032", company: "Accenture", package: "3.83 LPA" },
-    { name: "Pradhyumn SG", usn: "3BR23MC034", company: "BITM", package: "3 LPA" },
-    { name: "Tannu Chaudhary", usn: "3BR23MC062", company: "Accenture", package: "3.83 LPA" },
-    { name: "Tunkarapalli Swetha", usn: "3BR23MC065", company: "Accenture", package: "3.83 LPA" },
-    { name: "Varalakshmi H", usn: "3BR23MC069", company: "Accenture", package: "3.83 LPA" },
-    { name: "Amanullah", usn: "3BR23MC002", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "Archana Nadagouda", usn: "3BR23MC005", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "Boya Vishnu Vardhan", usn: "3BR23MC011", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "P S Suma", usn: "3BR23MC028", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "Ranjitha K", usn: "3BR23MC040", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "Sandhya Rani Maddani", usn: "3BR23MC046", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "Shreya K", usn: "3BR23MC054", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "B Snehalatha", usn: "3BR23MC055", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "Sohail PS", usn: "3BR23MC056", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "T Akhila", usn: "3BR23MC060", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "Tafeem", usn: "3BR23MC061", company: "Tech Mahindra", package: "3.2 - 5.5 LPA" },
-    { name: "B Yasmeen Naaz", usn: "3BR23MC008", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Vennela R", usn: "3BR23MC035", company: "Savantis Solutions", package: "3.5 LPA" },
-  ],
-  "2024-2026": [
-    { name: "Grace Angel P", usn: "3BR24MC020", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "M Shravani", usn: "3BR24MC032", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Mohammed Furqan S", usn: "3BR24MC035", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Namitha Y", usn: "3BR24MCO38", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Naveen Srinivas P", usn: "3BR24MC039", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "P Venu Gopal Reddy", usn: "3BR24MC043", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Shivashankara", usn: "3BR24MC059", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Thirumala B", usn: "3BR24MC066", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "U Pooja", usn: "3BR24MC068", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Vamshi Krishna B", usn: "3BR24MC073", company: "Savantis Solutions", package: "3.5 LPA" },
-    { name: "Hari Priya", usn: "3BR24MC077", company: "Savantis Solutions", package: "3.5 LPA" },
-  ],
-  "2025-2027": []
-}
+import { placementData } from '@/data/placement'
 
-const batches = ["2023-2025", "2024-2026", "2025-2027"]
+const batches = Object.keys(placementData)
 
 export default function YearWisePlacement() {
   const [selectedBatch, setSelectedBatch] = useState("2023-2025")
@@ -64,7 +26,7 @@ export default function YearWisePlacement() {
   }, [currentData, searchQuery])
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
 
       {/* Student Detail Modal */}
       <AnimatePresence>
@@ -84,7 +46,7 @@ export default function YearWisePlacement() {
               className="bg-white max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl border border-gray-200"
             >
               {/* Modal Header */}
-              <div className="p-6 md:p-8 bg-[#7c0014] flex justify-between items-start gap-4 relative overflow-hidden">
+              <div className="p-6 md:p-8 bg-[#4338a0] flex justify-between items-start gap-4 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
                 <div className="relative z-10 text-white">
                   <div className="w-14 h-14 bg-white/20 border border-white/30 rounded-2xl flex items-center justify-center font-black text-2xl mb-4">
@@ -129,8 +91,8 @@ export default function YearWisePlacement() {
                 </div>
 
                 <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs flex items-center gap-4">
-                  <div className="p-2 bg-[#7c0014]/5 rounded-xl">
-                    <GraduationCap className="h-4 w-4 text-[#7c0014]" />
+                  <div className="p-2 bg-[#4338a0]/5 rounded-xl">
+                    <GraduationCap className="h-4 w-4 text-primary" />
                   </div>
                   <div>
                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-0.5">Academic Batch</p>
@@ -154,7 +116,7 @@ export default function YearWisePlacement() {
       </AnimatePresence>
 
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-24 pb-32 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-24 pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div
@@ -190,7 +152,7 @@ export default function YearWisePlacement() {
 
           {/* Batch Toggle */}
           <div className="flex flex-col gap-2 w-full lg:w-auto">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">
               Select Batch Cycle
             </span>
             <div className="flex flex-wrap lg:flex-nowrap bg-gray-100 p-1.5 rounded-2xl shadow-inner border border-gray-200/50 w-full lg:w-fit gap-1">
@@ -200,7 +162,7 @@ export default function YearWisePlacement() {
                   onClick={() => { setSelectedBatch(batch); setSearchQuery("") }}
                   className={`flex-1 lg:flex-none px-4 sm:px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 ${
                     selectedBatch === batch
-                      ? "bg-[#7c0014] text-white shadow-lg transform scale-[1.02]"
+                      ? "bg-[#4338a0] text-white shadow-lg transform scale-[1.02]"
                       : "text-gray-500 hover:text-gray-800 hover:bg-gray-200/50"
                   }`}
                 >
@@ -212,7 +174,7 @@ export default function YearWisePlacement() {
 
           {/* Search Box */}
           <div className="flex flex-col gap-2 w-full lg:w-[400px]">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">
               Locate Student
             </span>
             <div className="relative group">
@@ -236,18 +198,18 @@ export default function YearWisePlacement() {
       <section className="container mx-auto px-4 max-w-6xl mt-8">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-2 h-2 rounded-full bg-[#7c0014]" />
+            <div className="w-2 h-2 rounded-full bg-[#4338a0]" />
             <span className="text-sm font-bold text-gray-500 uppercase tracking-widest">
               Batch {selectedBatch}
             </span>
-            <span className="px-3 py-1 bg-[#7c0014]/10 text-[#7c0014] text-sm font-extrabold rounded-full border border-[#7c0014]/20">
+            <span className="px-3 py-1 bg-[#4338a0]/10 text-primary text-sm font-extrabold rounded-full border border-primary/20">
               {filteredData.length} Student{filteredData.length !== 1 ? 's' : ''} Placed
             </span>
           </div>
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-[#7c0014] transition-colors"
+              className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-primary transition-colors"
             >
               <X className="w-4 h-4" /> Clear Search
             </button>
@@ -276,12 +238,12 @@ export default function YearWisePlacement() {
                     onClick={() => setSelectedStudent(student)}
                     className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group hover:-translate-y-1 relative overflow-hidden"
                   >
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#7c0014]/5 to-transparent rounded-bl-full pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#4338a0]/5 to-transparent rounded-bl-full pointer-events-none" />
 
                     <div className="flex flex-col h-full gap-4">
                       {/* Avatar + USN */}
                       <div className="flex items-start justify-between">
-                        <div className="w-12 h-12 bg-red-50 text-[#7c0014] rounded-2xl flex items-center justify-center font-black text-xl shadow-sm border border-red-100/50 group-hover:bg-[#7c0014] group-hover:text-white transition-colors">
+                        <div className="w-12 h-12 bg-red-50 text-primary rounded-2xl flex items-center justify-center font-black text-xl shadow-sm border border-red-100/50 group-hover:bg-[#4338a0] group-hover:text-white transition-colors">
                           {student.name.charAt(0).toUpperCase()}
                         </div>
                         <span className="text-[10px] font-black text-orange-500 bg-orange-50 px-2.5 py-1 rounded-full uppercase border border-orange-100">
@@ -291,7 +253,7 @@ export default function YearWisePlacement() {
 
                       {/* Name + Batch */}
                       <div className="flex-1 mt-1">
-                        <h3 className="text-xl font-extrabold text-gray-900 group-hover:text-[#7c0014] transition-colors leading-tight mb-1">
+                        <h3 className="text-xl font-extrabold text-gray-900 group-hover:text-primary transition-colors leading-tight mb-1">
                           {student.name}
                         </h3>
                         <p className="text-xs text-gray-400 font-semibold uppercase tracking-wider">
@@ -308,7 +270,7 @@ export default function YearWisePlacement() {
 
                       {/* Footer */}
                       <div className="pt-3 border-t border-gray-100 flex items-center justify-end">
-                        <div className="flex items-center text-[#7c0014] font-bold text-sm gap-1 group-hover:translate-x-1 transition-transform">
+                        <div className="flex items-center text-primary font-bold text-sm gap-1 group-hover:translate-x-1 transition-transform">
                           View Profile <ChevronRight className="w-4 h-4" />
                         </div>
                       </div>

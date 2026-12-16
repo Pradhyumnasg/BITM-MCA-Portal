@@ -94,24 +94,24 @@ export default function KridaashaktiPage() {
   const [isFullScreen, setIsFullScreen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-32">
+    <div className="min-h-screen bg-background pb-32">
       
       {/* Background Decor */}
       <div className="fixed inset-0 pointer-events-none opacity-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_#7c0014_0%,_transparent_40%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_#4338a0_0%,_transparent_40%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,_#f97316_0%,_transparent_40%)]" />
       </div>
 
       {/* Header Section */}
-      <section className="relative pt-32 pb-24 border-b border-gray-200 overflow-hidden bg-[#FFE5B4] shadow-sm">
+      <section className="portal-masthead relative pt-32 pb-24 border-b border-gray-200 overflow-hidden bg-background shadow-sm">
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 bg-[#7c0014]/5 backdrop-blur-md rounded-full border border-[#7c0014]/10 mb-8"
+            className="inline-flex items-center gap-2 px-3 py-1 bg-[#4338a0]/5 backdrop-blur-md rounded-full border border-primary/10 mb-8"
           >
-            <Dumbbell className="h-4 w-4 text-[#7c0014]" />
-            <span className="text-xs font-bold text-[#7c0014] uppercase tracking-widest italic">MCA Sports Club</span>
+            <Dumbbell className="h-4 w-4 text-primary" />
+            <span className="text-xs font-bold text-primary uppercase tracking-widest italic">MCA Sports Club</span>
           </motion.div>
           
           <motion.h1
@@ -153,20 +153,20 @@ export default function KridaashaktiPage() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="group relative bg-[#FFE5B4] rounded-[40px] border border-gray-200 overflow-hidden hover:border-orange-500/50 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-8 md:p-12"
+              className="group relative bg-background rounded-[40px] border border-gray-200 overflow-hidden hover:border-orange-500/50 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-8 md:p-12"
             >
               <div className="flex flex-col gap-8">
                 
                 <div className="flex flex-col md:flex-row items-start justify-between gap-6">
                    <div className="flex-1">
                      <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-[#7c0014]/5 rounded-lg">
-                           <Dumbbell className="h-5 w-5 text-[#7c0014]" />
+                        <div className="p-2 bg-[#4338a0]/5 rounded-lg">
+                           <Dumbbell className="h-5 w-5 text-primary" />
                         </div>
                         <span className="text-xs font-bold text-orange-600 uppercase tracking-[0.3em]">{event.club}</span>
                      </div>
                      
-                     <h3 className="text-3xl md:text-5xl font-black text-gray-900 mb-2 leading-tight uppercase italic group-hover:text-[#7c0014] transition-all">
+                     <h3 className="text-3xl md:text-5xl font-black text-gray-900 mb-2 leading-tight uppercase italic group-hover:text-primary transition-all">
                        {event.title}
                      </h3>
                      <p className="text-gray-400 text-xs font-bold uppercase tracking-widest mb-6 italic">{event.summaryTitle}</p>
@@ -179,7 +179,7 @@ export default function KridaashaktiPage() {
                    </div>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-[#FFE5B4] rounded-3xl border border-gray-100">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 bg-background rounded-3xl border border-gray-100">
                    <div className="flex flex-col gap-1">
                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
                        <Calendar className="h-3 w-3 text-orange-500" /> Event Date
@@ -206,7 +206,7 @@ export default function KridaashaktiPage() {
                    </div>
                 </div>
 
-                <p className="text-gray-500 text-sm md:text-base leading-relaxed border-l-4 border-gray-100 pl-6 group-hover:border-[#7c0014] transition-colors">
+                <p className="text-gray-500 text-sm md:text-base leading-relaxed border-l-4 border-gray-100 pl-6 group-hover:border-primary transition-colors">
                    {event.summary.substring(0, 220)}...
                 </p>
 
@@ -216,7 +216,7 @@ export default function KridaashaktiPage() {
                         setSelectedEvent(event);
                         setActiveImageIdx(0);
                      }}
-                     className="w-full sm:w-auto px-10 py-5 bg-[#7c0014] text-white font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-orange-500 transition-all shadow-xl flex items-center justify-center gap-3 group/btn"
+                     className="w-full sm:w-auto px-10 py-5 bg-[#4338a0] text-white font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-orange-500 transition-all shadow-xl flex items-center justify-center gap-3 group/btn"
                    >
                       Explore event <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-2 transition-transform" />
                    </button>
@@ -251,17 +251,17 @@ export default function KridaashaktiPage() {
             <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
-              className="relative w-full max-w-5xl bg-[#FFE5B4] border border-gray-200 rounded-[50px] shadow-2xl overflow-hidden flex flex-col md:flex-row h-full max-h-[850px]"
+              className="relative w-full max-w-5xl bg-background border border-gray-200 rounded-[50px] shadow-2xl overflow-hidden flex flex-col md:flex-row h-full max-h-[850px]"
             >
                <button 
                  onClick={() => setSelectedEvent(null)}
-                 className="absolute top-6 right-6 z-50 p-3 bg-white/80 backdrop-blur-md hover:bg-red-50 text-gray-500 hover:text-[#7c0014] rounded-full transition-all border border-gray-200 shadow-lg"
+                 className="absolute top-6 right-6 z-50 p-3 bg-white/80 backdrop-blur-md hover:bg-red-50 text-gray-500 hover:text-primary rounded-full transition-all border border-gray-200 shadow-lg"
                >
                  <X className="h-6 w-6" />
                </button>
 
                {/* Left Side: Gallery/Placeholder */}
-               <div className="w-full md:w-[45%] bg-[#FFE5B4]/80 relative group/gallery border-r border-gray-100 h-[300px] md:h-auto overflow-hidden flex items-center justify-center">
+               <div className="w-full md:w-[45%] bg-background/80 relative group/gallery border-r border-gray-100 h-[300px] md:h-auto overflow-hidden flex items-center justify-center">
                    {selectedEvent.images && selectedEvent.images.length > 0 ? (
                       <>
                         <AnimatePresence mode="wait">
@@ -301,8 +301,8 @@ export default function KridaashaktiPage() {
                         )}
                       </>
                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center bg-[#FFE5B4] p-12 text-center gap-6">
-                         <div className="p-8 bg-[#FFE5B4] rounded-full shadow-inner border border-gray-100">
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-background p-12 text-center gap-6">
+                         <div className="p-8 bg-background rounded-full shadow-inner border border-gray-100">
                             <ImageIcon className="h-16 w-16 text-gray-200" />
                          </div>
                          <div className="space-y-2">
@@ -333,7 +333,7 @@ export default function KridaashaktiPage() {
 
                   <div className="grid grid-cols-1 gap-10">
                     <div>
-                        <h4 className="flex items-center gap-3 text-[#7c0014] font-bold text-[10px] uppercase tracking-[0.4em] mb-6">
+                        <h4 className="flex items-center gap-3 text-primary font-bold text-[10px] uppercase tracking-[0.4em] mb-6">
                            <Target className="h-4 w-4" /> Core Objectives
                         </h4>
                         <ul className="space-y-4">
@@ -354,7 +354,7 @@ export default function KridaashaktiPage() {
                         </h4>
                         <div className="grid grid-cols-1 gap-4">
                            {selectedEvent.outcomes.map((out: string, i: number) => (
-                             <div key={i} className="p-4 bg-[#FFE5B4] rounded-2xl border border-gray-100 hover:bg-[#FFE5B4] transition-colors">
+                             <div key={i} className="p-4 bg-background rounded-2xl border border-gray-100 hover:bg-background transition-colors">
                                 <div className="flex items-center justify-between mb-1">
                                    <span className="text-[9px] font-black text-orange-500/40 uppercase tracking-widest">Impact 0{i+1}</span>
                                    <CheckCircle2 className="h-3 w-3 text-green-400" />
@@ -379,7 +379,7 @@ export default function KridaashaktiPage() {
                           </div>
                        </div>
                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-[10px] font-black text-[#7c0014]">
+                          <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-[10px] font-black text-primary">
                              SV
                           </div>
                           <div className="flex flex-col">

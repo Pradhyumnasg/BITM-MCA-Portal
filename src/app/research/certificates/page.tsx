@@ -1,4 +1,5 @@
 'use client'
+import { ArchiveFilters } from '@/components/ArchiveFilters'
 
 import { useState } from 'react'
 import { Award, GraduationCap, Calendar, Search, ShieldCheck, CheckCircle2, Filter } from 'lucide-react'
@@ -6,11 +7,20 @@ import { Award, GraduationCap, Calendar, Search, ShieldCheck, CheckCircle2, Filt
 const certDataByYear: Record<string, { globalCerts: any[], nptelCerts: any[], proctoredExams: any[] }> = {
   "2025-26": {
     globalCerts: [
-      { faculty: "Dr. Girish Kumar D", title: "AWS Cloud Practitioner", date: "11th July 2025" },
-      { faculty: "Dr. SDN Hayath Ali", title: "Oracle Certified Foundations Associate", date: "31st Oct 2025" },
-      { 
-        faculty: "Mr. Pradhyumn SG", 
-        title: "Introduction to Model Context Protocol", 
+      {
+        faculty: "Dr. Girish Kumar D",
+        title: "AWS Cloud Practitioner",
+        date: "11th July 2025"
+      },
+      {
+        faculty: "Dr. SDN Hayath Ali",
+        title: "Oracle Certified Foundations Associate",
+        date: "31st Oct 2025",
+        link: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=0ABD695CCFFBE521003EF9B5B537163EFF8D5C1F1ED3BB1DF087AD50F2D103F2"
+      },
+      {
+        faculty: "Mr. Pradhyumn SG",
+        title: "Introduction to Model Context Protocol",
         date: "10th April 2026",
         certNo: "8gbfe2uxtpqy",
         link: "https://verify.skilljar.com/c/8gbfe2uxtpqy"
@@ -22,6 +32,10 @@ const certDataByYear: Record<string, { globalCerts: any[], nptelCerts: any[], pr
       { faculty: "Ms. M M Harshitha", title: "Machine Learning Foundation Certification", date: "25th Sep 2025" }
     ],
     nptelCerts: [
+      { faculty: "Mrs. Jennifer Mary S", title: "Research Writing", duration: "Aug–Sep 2026 (4 Weeks)" },
+      { faculty: "Ms. Nida Fatima K", title: "Research Writing", duration: "Aug–Sep 2026 (4 Weeks)" },
+      { faculty: "Dr. Girish Kumar D", title: "Accreditation and Outcome Based Learning", duration: "Aug–Oct 2026 (8 Weeks)" },
+      { faculty: "Mr. Pradhyumn SG", title: "Software Conceptual Design", duration: "Aug–Sep 2026 (4 Weeks)" },
       { faculty: "Dr. SDN Hayath Ali", title: "Wireless Ad Hoc and Sensor Networks", duration: "Jan - Mar 2026 (8 Weeks)" },
       { faculty: "Mrs. Sharvani V", title: "Introduction to Quantum computing: Quantum Algorithms and Qiskit", duration: "Jan - Feb 2026 (4 Weeks)" },
       { faculty: "Mrs. Subhashree D C", title: "Edge Computing", duration: "Jan - Mar 2026 (8 Weeks)" },
@@ -65,16 +79,16 @@ export default function CertificatesPage() {
   const showProctored = (categoryTab === 'ALL' || categoryTab === 'PROCTORED') && proctoredFiltered.length > 0
   const showNptel = (categoryTab === 'ALL' || categoryTab === 'NPTEL')
 
-  const totalResults = 
+  const totalResults =
     (showGlobal ? globalFiltered.length : 0) +
     (showProctored ? proctoredFiltered.length : 0) +
     (showNptel ? nptelFiltered.length : 0)
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
-      
+    <div className="min-h-screen bg-background pb-20 font-sans">
+
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-20 pb-28 relative overflow-hidden text-center">
+      <section className="portal-masthead bg-[#4338a0] pt-20 pb-28 relative overflow-hidden text-center">
         <div className="container mx-auto px-4 relative z-10">
           <span className="inline-block px-3 py-1 bg-white/10 text-emerald-300 text-xs font-black uppercase tracking-widest rounded-full mb-4 border border-white/20">
             Audit Verified Certifications
@@ -90,38 +104,8 @@ export default function CertificatesPage() {
 
       {/* Controls Bar */}
       <section className="container mx-auto px-4 max-w-6xl -mt-8 relative z-20 space-y-4">
-        <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-4 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          
-          {/* Year Buttons */}
-          <div className="flex bg-gray-100 p-1 rounded-2xl border border-gray-200 w-full sm:w-auto overflow-x-auto max-w-full gap-1">
-            {["2025-26", "2024-25", "2023-24"].map((year) => (
-              <button
-                key={year}
-                onClick={() => setSelectedYear(year)}
-                className={`py-2 px-3.5 sm:px-5 rounded-xl font-black text-xs uppercase tracking-wider transition-all whitespace-nowrap shrink-0 ${
-                  selectedYear === year 
-                    ? "bg-[#7c0014] text-white shadow-md" 
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {year}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Box */}
-          <div className="relative w-full md:w-[350px]">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <input
-              type="text"
-              placeholder="Search certification title or faculty..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7c0014]/20 text-xs font-bold text-gray-900"
-            />
-          </div>
-
-        </div>
+        <ArchiveFilters years={["2025-26", "2024-25", "2023-24"]} year={selectedYear} onYearChange={setSelectedYear}
+          query={searchTerm} onQueryChange={setSearchTerm} placeholder="Search certification title or faculty..." />
 
         {/* Category Filter Toggle Bar */}
         <div className="bg-white rounded-2xl shadow-md border border-gray-200 p-2 flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
@@ -136,7 +120,7 @@ export default function CertificatesPage() {
               onClick={() => setCategoryTab(cat.id as any)}
               className={`py-2 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all ${
                 categoryTab === cat.id
-                  ? "bg-[#7c0014] text-white shadow-md"
+                  ? "bg-[#4338a0] text-white shadow-md"
                   : "bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200"
               }`}
             >
@@ -148,7 +132,7 @@ export default function CertificatesPage() {
 
       {/* Main Content Sections */}
       <section className="container mx-auto px-4 max-w-6xl mt-8 space-y-8">
-        
+
         {/* 1. Global Industry Certifications */}
         {showGlobal && (
           <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-6 md:p-8 space-y-4">
@@ -165,6 +149,7 @@ export default function CertificatesPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {globalFiltered.map((cert: any, idx: number) => (
                 <div key={idx} className="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-200 space-y-2">
+                  {cert.image && <img src={cert.image} alt={`${cert.faculty} — ${cert.title}`} className="w-full rounded-xl border border-emerald-200 object-cover" />}
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
                       {cert.date}
@@ -240,7 +225,7 @@ export default function CertificatesPage() {
             {nptelFiltered.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {nptelFiltered.map((cert: any, idx: number) => (
-                  <div key={idx} className="p-4 bg-blue-50/50 rounded-2xl border border-blue-200 flex items-center justify-between">
+                  <div key={idx} className="p-4 bg-blue-50/50 rounded-2xl border border-blue-200 flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h3 className="font-extrabold text-sm text-gray-900">{cert.title}</h3>
                       <p className="text-xs text-blue-800 font-bold mt-1">👤 {cert.faculty}</p>

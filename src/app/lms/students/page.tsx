@@ -1,19 +1,32 @@
 'use client'
 
+import { usePortalSession } from "@/components/PortalSession"
 import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { GraduationCap, Search, Users, X, Award, BarChart3, ChevronRight, Percent, Star, CheckCircle2, Building2, BarChart2 } from 'lucide-react'
 import ResultChart from '@/components/ResultChart'
 import { marks2023_2025, marks2024_2026, marks2025_2027, type StudentMarks } from '@/data/student-marks'
-import { allStudents } from '@/data/student-records'
+import { allStudents, students2026_28 } from '@/data/student-records'
 
-const batchData: Record<string, StudentMarks[]> = {
+type RosterStudent = StudentMarks & { section?: 'A' | 'B'; rollNo?: number }
+
+const roster2026_28: RosterStudent[] = students2026_28.map((student) => ({
+  usn: student.usn,
+  name: student.name,
+  sem1: {},
+  total: null,
+  section: student.section,
+  rollNo: student.rollNo,
+}))
+
+const batchData: Record<string, RosterStudent[]> = {
   '2023-2025': marks2023_2025,
   '2024-2026': marks2024_2026,
   '2025-2027': marks2025_2027,
+  '2026-2028': roster2026_28,
 }
 
-const batches = ['2023-2025', '2024-2026', '2025-2027'] as const
+const batches = ['2023-2025', '2024-2026', '2025-2027', '2026-2028'] as const
 
 // Helper to compute stats for a single semester
 const calculateSemStats = (semObj: Record<string, number | null> | undefined, isSem3Project: boolean = false) => {
@@ -43,37 +56,36 @@ const calculateSemStats = (semObj: Record<string, number | null> | undefined, is
 export default function StudentsPage() {
   const [activeBatch, setActiveBatch] = useState<string>('2023-2025')
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedStudent, setSelectedStudent] = useState<StudentMarks | null>(null)
+  const [selectedStudent, setSelectedStudent] = useState<RosterStudent | null>(null)
+  const [sectionFilter, setSectionFilter] = useState<'All' | 'A' | 'B'>('All')
   const [chartSem, setChartSem] = useState<"sem1" | "sem2" | "sem3" | "sem4">("sem1")
   const [isMounted, setIsMounted] = useState(false)
-  const [userRole, setUserRole] = useState<string | null>(null)
+  const { role: userRole } = usePortalSession()
   const [userBatch, setUserBatch] = useState<string | null>(null)
 
   React.useEffect(() => {
     setIsMounted(true)
     if (typeof window !== 'undefined') {
-      const role = localStorage.getItem('bitm_user_role')
       const batch = localStorage.getItem('bitm_user_batch')
-      setUserRole(role)
       setUserBatch(batch)
-      if (role === 'student' && batch) {
+      if (userRole === 'student' && batch) {
         setActiveBatch(batch)
       }
     }
-  }, [])
+  }, [userRole])
 
   const students = batchData[activeBatch] || []
 
   // Filter students based on search query
   const filtered = useMemo(() => {
-    if (!searchQuery) return students
     const q = searchQuery.toLowerCase().trim()
     return students.filter(
       s =>
-        (s.name && s.name.toLowerCase().includes(q)) ||
-        (s.usn && s.usn.toLowerCase().includes(q))
+        (sectionFilter === 'All' || s.section === sectionFilter) &&
+        (!q || (s.name && s.name.toLowerCase().includes(q)) ||
+        (s.usn && s.usn.toLowerCase().includes(q)))
     )
-  }, [students, searchQuery])
+  }, [students, searchQuery, sectionFilter])
 
   // Lookup placement record if available
   const studentPlacementRecord = useMemo(() => {
@@ -89,7 +101,7 @@ export default function StudentsPage() {
   }
 
   // Open modal and auto-select latest semester with marks
-  const handleOpenStudentModal = (student: StudentMarks) => {
+  const handleOpenStudentModal = (student: RosterStudent) => {
     setSelectedStudent(student)
     if (student.sem4 && typeof student.sem4 === 'object' && Object.values(student.sem4).some(v => v !== null && v !== undefined)) {
       setChartSem('sem4')
@@ -138,7 +150,7 @@ export default function StudentsPage() {
   }, [selectedStudent, chartSem, activeBatch])
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
       {/* Student Profile & Result Modal (Identical Layout to Global Search Filter) */}
       <AnimatePresence>
         {selectedStudent && (
@@ -157,7 +169,7 @@ export default function StudentsPage() {
               className="bg-white max-w-4xl w-full rounded-3xl overflow-hidden shadow-2xl border border-gray-200 my-8 flex flex-col"
             >
               {/* Modal Header */}
-              <div className="p-6 md:p-8 bg-[#7c0014] text-white flex justify-between items-start gap-4 relative overflow-hidden shrink-0">
+              <div className="p-6 md:p-8 bg-[#4338a0] text-white flex justify-between items-start gap-4 relative overflow-hidden shrink-0">
                 <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
                 <div className="relative z-10 flex-1">
                   <div className="flex items-center gap-3 mb-3">
@@ -196,7 +208,7 @@ export default function StudentsPage() {
 
                   <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs">
                     <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Current Standing</span>
-                    <span className="text-xs font-extrabold text-[#7c0014]">
+                    <span className="text-xs font-extrabold text-primary">
                       {activeBatch === "2023-2025" ? "MCA Completed (Graduated)" : activeBatch === "2024-2026" ? "MCA 4th Sem" : "MCA 1st Sem"}
                     </span>
                   </div>
@@ -240,7 +252,7 @@ export default function StudentsPage() {
                       <BarChart3 className="h-5 w-5 text-orange-500" />
                       <h4 className="text-base font-extrabold text-gray-900">Performance Visual Analytics</h4>
                     </div>
-                    <span className="text-xs font-black text-[#7c0014] bg-red-50 px-3 py-1 rounded-full border border-red-100">
+                    <span className="text-xs font-black text-primary bg-red-50 px-3 py-1 rounded-full border border-red-100">
                       {chartSem.toUpperCase()}
                     </span>
                   </div>
@@ -251,10 +263,10 @@ export default function StudentsPage() {
                 <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <BarChart2 className="h-5 w-5 text-[#7c0014]" />
+                      <BarChart2 className="h-5 w-5 text-primary" />
                       <h4 className="text-base font-extrabold text-gray-900">Academic Marks Breakdown</h4>
                     </div>
-                    <span className="text-xs font-black text-[#7c0014] bg-[#7c0014]/10 px-3 py-1 rounded-full border border-[#7c0014]/20">
+                    <span className="text-xs font-black text-primary bg-[#4338a0]/10 px-3 py-1 rounded-full border border-primary/20">
                       Evaluated Records Available
                     </span>
                   </div>
@@ -273,13 +285,13 @@ export default function StudentsPage() {
                             onClick={() => setChartSem(semKey)}
                             className={`py-2 px-4 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 shrink-0 ${
                               chartSem === semKey
-                                ? "border-[#7c0014] text-[#7c0014] bg-red-50/50 rounded-t-lg"
+                                ? "border-primary text-primary bg-red-50/50 rounded-t-lg"
                                 : "border-transparent text-gray-400 hover:text-gray-700"
                             }`}
                           >
                             <span>{semLabel}</span>
                             {hasData && (
-                              <span className="text-[10px] bg-[#7c0014]/10 text-[#7c0014] px-1.5 py-0.5 rounded-full font-bold">
+                              <span className="text-[10px] bg-[#4338a0]/10 text-primary px-1.5 py-0.5 rounded-full font-bold">
                                 {stats.percentage}%
                               </span>
                             )}
@@ -338,7 +350,7 @@ export default function StudentsPage() {
                             })}
                           </div>
 
-                          <div className="p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-[#7c0014]">
+                          <div className="p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-primary">
                             <span>Semester Total Aggregate</span>
                             <span className="font-black text-sm">
                               {stats.obtained} / {stats.totalMax} ({stats.percentage}%)
@@ -356,7 +368,7 @@ export default function StudentsPage() {
       </AnimatePresence>
 
       {/* Hero */}
-      <section className="bg-[#7c0014] pt-24 pb-32 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-24 pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div
@@ -392,7 +404,7 @@ export default function StudentsPage() {
 
           {/* Batch Toggle */}
           <div className="flex flex-col gap-2 w-full lg:w-auto">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">
               Select Batch Cycle
             </span>
             <div className="flex flex-wrap lg:flex-nowrap bg-gray-100 p-1.5 rounded-2xl shadow-inner border border-gray-200/50 w-full lg:w-fit gap-1">
@@ -402,10 +414,10 @@ export default function StudentsPage() {
               ).map((batch) => (
                 <button
                   key={batch}
-                  onClick={() => { setActiveBatch(batch); setSearchQuery('') }}
+                  onClick={() => { setActiveBatch(batch); setSearchQuery(''); setSectionFilter('All') }}
                   className={`flex-1 lg:flex-none px-4 sm:px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 ${
                     activeBatch === batch
-                      ? 'bg-[#7c0014] text-white shadow-lg transform scale-[1.02]'
+                      ? 'bg-[#4338a0] text-white shadow-lg transform scale-[1.02]'
                       : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/50'
                   }`}
                 >
@@ -415,9 +427,22 @@ export default function StudentsPage() {
             </div>
           </div>
 
+          {activeBatch === '2026-2028' && (
+            <div className="flex flex-col gap-2 w-full lg:w-auto">
+              <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">Section</span>
+              <div className="flex rounded-2xl bg-gray-100 p-1.5">
+                {(['All', 'A', 'B'] as const).map((section) => (
+                  <button key={section} type="button" onClick={() => setSectionFilter(section)} className={`rounded-xl px-4 py-2 text-sm font-bold ${sectionFilter === section ? 'bg-primary text-white shadow' : 'text-gray-500'}`}>
+                    {section === 'All' ? 'All' : `Section ${section}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Search Box */}
           <div className="flex flex-col gap-2 w-full lg:w-[400px]">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">
               Locate Student
             </span>
             <div className="relative group">
@@ -441,18 +466,18 @@ export default function StudentsPage() {
       <section className="container mx-auto px-4 max-w-6xl mt-8">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-2 h-2 rounded-full bg-[#7c0014]" />
+            <div className="w-2 h-2 rounded-full bg-[#4338a0]" />
             <span className="text-sm font-bold text-gray-500 uppercase tracking-widest">
               Batch {activeBatch}
             </span>
-            <span className="px-3 py-1 bg-[#7c0014]/10 text-[#7c0014] text-sm font-extrabold rounded-full border border-[#7c0014]/20">
+            <span className="px-3 py-1 bg-[#4338a0]/10 text-primary text-sm font-extrabold rounded-full border border-primary/20">
               {filtered.length} Student{filtered.length !== 1 ? 's' : ''} Listed
             </span>
           </div>
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-[#7c0014] transition-colors"
+              className="flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-primary transition-colors"
             >
               <X className="w-4 h-4" /> Clear Search
             </button>
@@ -473,10 +498,11 @@ export default function StudentsPage() {
             {filtered.length > 0 ? (
               <div className="bg-white rounded-3xl border border-gray-200 shadow-lg overflow-hidden">
                 {/* Table Header */}
-                <div className="grid grid-cols-[56px_180px_1fr] bg-[#7c0014] text-white text-xs font-black uppercase tracking-widest px-6 py-4">
+                <div className={`grid ${activeBatch === '2026-2028' ? 'grid-cols-[56px_180px_1fr_90px]' : 'grid-cols-[56px_180px_1fr]'} bg-[#4338a0] text-white text-xs font-black uppercase tracking-widest px-6 py-4`}>
                   <span className="text-white/60">#</span>
                   <span>USN</span>
                   <span>Student Name</span>
+                  {activeBatch === '2026-2028' && <span>Section</span>}
                 </div>
 
                 {/* Rows */}
@@ -487,13 +513,13 @@ export default function StudentsPage() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.1 }}
-                      onClick={() => handleOpenStudentModal(student)}
-                      className={`grid grid-cols-[56px_180px_1fr] items-center px-6 py-3.5 hover:bg-[#7c0014]/5 transition-colors cursor-pointer group ${
+                      onClick={() => activeBatch !== '2026-2028' && handleOpenStudentModal(student)}
+                      className={`grid ${activeBatch === '2026-2028' ? 'grid-cols-[56px_180px_1fr_90px]' : 'grid-cols-[56px_180px_1fr]'} items-center px-6 py-3.5 hover:bg-[#4338a0]/5 transition-colors group ${activeBatch === '2026-2028' ? '' : 'cursor-pointer'} ${
                         idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/70'
                       }`}
                     >
                       {/* Serial */}
-                      <span className="text-xs font-bold text-gray-300 tabular-nums">{idx + 1}</span>
+                      <span className="text-xs font-bold text-gray-300 tabular-nums">{student.rollNo ?? idx + 1}</span>
 
                       {/* USN */}
                       <span className="text-xs font-black text-orange-500 bg-orange-50 border border-orange-100 px-2.5 py-1 rounded-full w-fit tracking-wider uppercase">
@@ -501,9 +527,10 @@ export default function StudentsPage() {
                       </span>
 
                       {/* Name */}
-                      <span className="text-sm font-semibold text-gray-800 group-hover:text-[#7c0014] transition-colors">
+                      <span className="text-sm font-semibold text-gray-800 group-hover:text-primary transition-colors">
                         {student.name}
                       </span>
+                      {activeBatch === '2026-2028' && <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">Section {student.section}</span>}
                     </motion.div>
                   ))}
                 </div>
@@ -511,7 +538,7 @@ export default function StudentsPage() {
                 {/* Footer count */}
                 <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400 font-bold uppercase tracking-wider">
                   <span>Showing {filtered.length} of {students.length} Records</span>
-                  <span>Department of Computer Applications</span>
+                  <span>{activeBatch === '2026-2028' ? 'Results not available' : 'Department of Computer Applications'}</span>
                 </div>
               </div>
             ) : (

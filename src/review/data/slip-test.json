@@ -1,0 +1,1478 @@
+{
+  "subjects": [
+    {
+      "code": "1MMC101",
+      "name": "MATHS"
+    },
+    {
+      "code": "1MMC102",
+      "name": "DBMS"
+    },
+    {
+      "code": "1MMC103",
+      "name": "AI"
+    },
+    {
+      "code": "1MMC104",
+      "name": "DSA"
+    },
+    {
+      "code": "1MMC105",
+      "name": "OS & SS"
+    },
+    {
+      "code": "1MMC106",
+      "name": "JAVA"
+    },
+    {
+      "code": "1MRMI109",
+      "name": "RM & IPR"
+    }
+  ],
+  "sections": [
+    {
+      "name": "A",
+      "students": [
+        {
+          "roll": 1,
+          "usn": "22BI26MCA001-T",
+          "name": "ANUSHA MALLIKARJUNA SAJJAN",
+          "marks": [
+            10,
+            18,
+            9,
+            11,
+            20,
+            14,
+            null
+          ]
+        },
+        {
+          "roll": 2,
+          "usn": "22BI26MCA002-T",
+          "name": "GAYATHRI S K",
+          "marks": [
+            14,
+            19,
+            12,
+            14,
+            20,
+            15,
+            null
+          ]
+        },
+        {
+          "roll": 3,
+          "usn": "22BI26MCA003-T",
+          "name": "LAVAKUMAR N V",
+          "marks": [
+            16,
+            18,
+            16,
+            19,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 4,
+          "usn": "22BI26MCA004-T",
+          "name": "K DEEPTHI",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 5,
+          "usn": "22BI26MCA005-T",
+          "name": "S PAMPAPATHI",
+          "marks": [
+            11,
+            19,
+            13,
+            12,
+            8,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 6,
+          "usn": "22BI26MCA006-T",
+          "name": "G VARSHA",
+          "marks": [
+            11,
+            "ab",
+            16,
+            "ab",
+            18,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 7,
+          "usn": "22BI26MCA007-T",
+          "name": "K MOHAMMED FURQUAN",
+          "marks": [
+            15,
+            19,
+            15,
+            8,
+            20,
+            16,
+            null
+          ]
+        },
+        {
+          "roll": 8,
+          "usn": "22BI26MCA008-T",
+          "name": "SARA",
+          "marks": [
+            11,
+            16,
+            5,
+            "ab",
+            15,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 9,
+          "usn": "22BI26MCA009-T",
+          "name": "K GAYATHRI",
+          "marks": [
+            15,
+            16,
+            16,
+            18,
+            20,
+            20,
+            null
+          ]
+        },
+        {
+          "roll": 10,
+          "usn": "22BI26MCA010-T",
+          "name": "MAHAMMED S MADNI",
+          "marks": [
+            19,
+            15,
+            14,
+            9,
+            15,
+            14,
+            null
+          ]
+        },
+        {
+          "roll": 11,
+          "usn": "22BI26MCA011-T",
+          "name": "S MD SAQLEEN",
+          "marks": [
+            8,
+            16,
+            15,
+            15,
+            20,
+            16,
+            null
+          ]
+        },
+        {
+          "roll": 12,
+          "usn": "22BI26MCA012-T",
+          "name": "WASEEM S",
+          "marks": [
+            7,
+            18,
+            11,
+            6,
+            20,
+            12,
+            null
+          ]
+        },
+        {
+          "roll": 13,
+          "usn": "22BI26MCA013-T",
+          "name": "ANCHI MAHAMMAD DAWOOD",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 14,
+          "usn": "22BI26MCA014-T",
+          "name": "ANKITHA K B",
+          "marks": [
+            18,
+            20,
+            16,
+            15,
+            19,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 15,
+          "usn": "22BI26MCA015-T",
+          "name": "GAJAARAM RAJA GOUD",
+          "marks": [
+            15,
+            15,
+            16,
+            12,
+            20,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 16,
+          "usn": "22BI26MCA016-T",
+          "name": "GAVISIDDESH G K",
+          "marks": [
+            11,
+            12,
+            11,
+            9,
+            19,
+            15,
+            null
+          ]
+        },
+        {
+          "roll": 17,
+          "usn": "22BI26MCA017-T",
+          "name": "Y ANUNYA",
+          "marks": [
+            11,
+            16,
+            12,
+            13,
+            18,
+            13,
+            null
+          ]
+        },
+        {
+          "roll": 18,
+          "usn": "22BI26MCA018-T",
+          "name": "JANGAMA VEERENDRA SWAMY",
+          "marks": [
+            15,
+            19,
+            12,
+            8,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 19,
+          "usn": "22BI26MCA019-T",
+          "name": "B GOUTHAMI",
+          "marks": [
+            18,
+            16,
+            12,
+            15,
+            19,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 20,
+          "usn": "22BI26MCA020-T",
+          "name": "KANAK CHAWDA",
+          "marks": [
+            18,
+            16,
+            15,
+            18,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 21,
+          "usn": "22BI26MCA021-T",
+          "name": "UMME ASMA",
+          "marks": [
+            14,
+            "ab",
+            8,
+            "ab",
+            17,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 22,
+          "usn": "22BI26MCA022-T",
+          "name": "K DEEKSHITHA",
+          "marks": [
+            16,
+            18,
+            12,
+            14,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 23,
+          "usn": "22BI26MCA023-T",
+          "name": "DIVAKAR BABU B",
+          "marks": [
+            10,
+            19,
+            16,
+            12,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 24,
+          "usn": "22BI26MCA024-T",
+          "name": "E POONAM",
+          "marks": [
+            18,
+            19,
+            15,
+            17,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 25,
+          "usn": "22BI26MCA026-T",
+          "name": "RASHMI M HUGDE",
+          "marks": [
+            "ab",
+            19,
+            "ab",
+            17,
+            "ab",
+            20,
+            null
+          ]
+        },
+        {
+          "roll": 26,
+          "usn": "22BI26MCA027-T",
+          "name": "TARUN ROY",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 27,
+          "usn": "22BI26MCA028-T",
+          "name": "R ZEENATH BEGUM",
+          "marks": [
+            18,
+            19,
+            15,
+            19,
+            20,
+            20,
+            null
+          ]
+        },
+        {
+          "roll": 28,
+          "usn": "22BI26MCA029-T",
+          "name": "VISHNUPRIYA V K",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 29,
+          "usn": "22BI26MCA030-T",
+          "name": "R NANDINI",
+          "marks": [
+            17,
+            16,
+            15,
+            14,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 31,
+          "usn": "22BI26MCA032-T",
+          "name": "KIRANA KUMARA HADIMANI",
+          "marks": [
+            13,
+            18,
+            10,
+            17,
+            16,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 32,
+          "usn": "22BI26MCA033-T",
+          "name": "I M DIVYA",
+          "marks": [
+            17,
+            19,
+            19,
+            8,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 33,
+          "usn": "22BI26MCA034-T",
+          "name": "KALUVA SAMATHA",
+          "marks": [
+            17,
+            19,
+            17,
+            16,
+            20,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 34,
+          "usn": "22BI26MCA035-T",
+          "name": "D SRIJA",
+          "marks": [
+            16,
+            "ab",
+            12,
+            "ab",
+            17,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 35,
+          "usn": "22BI26MCA036-T",
+          "name": "VASANT",
+          "marks": [
+            17,
+            12,
+            10,
+            4,
+            14,
+            8,
+            null
+          ]
+        },
+        {
+          "roll": 36,
+          "usn": "22BI26MCA038-T",
+          "name": "SHIAK ANISHA",
+          "marks": [
+            14,
+            19,
+            18,
+            "ab",
+            20,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 37,
+          "usn": "22BI26MCA039-T",
+          "name": "H YUVARAJ",
+          "marks": [
+            "ab",
+            8,
+            "ab",
+            "ab",
+            "ab",
+            12,
+            null
+          ]
+        },
+        {
+          "roll": 38,
+          "usn": "22BI26MCA040-T",
+          "name": "J SWETHA",
+          "marks": [
+            20,
+            "ab",
+            18,
+            16,
+            20,
+            16,
+            null
+          ]
+        },
+        {
+          "roll": 39,
+          "usn": "22BI26MCA041-T",
+          "name": "DEEPAK N",
+          "marks": [
+            11,
+            8,
+            9,
+            "ab",
+            7,
+            8,
+            null
+          ]
+        },
+        {
+          "roll": 40,
+          "usn": "22BI26MCA042-T",
+          "name": "K V SHRUTHI",
+          "marks": [
+            14,
+            16,
+            15,
+            18,
+            20,
+            19,
+            null
+          ]
+        },
+        {
+          "roll": 41,
+          "usn": "22BI26MCA043-T",
+          "name": "M BHUMIKA",
+          "marks": [
+            13,
+            16,
+            19,
+            11,
+            20,
+            19,
+            null
+          ]
+        },
+        {
+          "roll": 42,
+          "usn": "22BI26MCA044-T",
+          "name": "B SANDHYA",
+          "marks": [
+            20,
+            20,
+            19,
+            20,
+            20,
+            19,
+            null
+          ]
+        },
+        {
+          "roll": 43,
+          "usn": "22BI26MCA045-T",
+          "name": "PAVITHRA D R",
+          "marks": [
+            16,
+            20,
+            12,
+            14,
+            20,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 44,
+          "usn": "22BI26MCA046-T",
+          "name": "MADEEHA ANJUM",
+          "marks": [
+            18,
+            19,
+            18,
+            16,
+            20,
+            16,
+            null
+          ]
+        },
+        {
+          "roll": 45,
+          "usn": "22BI26MCA047-T",
+          "name": "K MANJULA",
+          "marks": [
+            15,
+            20,
+            10,
+            5,
+            19,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 46,
+          "usn": "22BI26MCA048-T",
+          "name": "RADHIKA",
+          "marks": [
+            8,
+            16,
+            10,
+            9,
+            17,
+            15,
+            null
+          ]
+        }
+      ],
+      "faculty": [
+        "Dr. Pralahad M",
+        "Sharvani V.",
+        null,
+        "Dr.SDN Hayath Ali",
+        "Prakash O S",
+        null,
+        null
+      ],
+      "marksSummary": [
+        {
+          "label": "NO OF STUDENTS ABSENT",
+          "values": [
+            6,
+            8,
+            6,
+            11,
+            6,
+            9,
+            0
+          ]
+        },
+        {
+          "label": "0-9 IA - MARKS",
+          "values": [
+            3,
+            2,
+            4,
+            9,
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "10-15 IA - MARKS",
+          "values": [
+            19,
+            4,
+            22,
+            13,
+            3,
+            8,
+            0
+          ]
+        },
+        {
+          "label": ">15 IA - MARKS",
+          "values": [
+            17,
+            31,
+            13,
+            12,
+            34,
+            26,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "students": [
+        {
+          "roll": 47,
+          "usn": "22BI26MCA049-T",
+          "name": "MEGHANA",
+          "marks": [
+            10,
+            12,
+            10,
+            16,
+            13,
+            15,
+            null
+          ]
+        },
+        {
+          "roll": 48,
+          "usn": "22BI26MCA050-T",
+          "name": "SNEHALATHA V",
+          "marks": [
+            10,
+            14,
+            10,
+            15,
+            8,
+            10,
+            null
+          ]
+        },
+        {
+          "roll": 49,
+          "usn": "22BI26MCA051-T",
+          "name": "ANUSHA H",
+          "marks": [
+            10,
+            15,
+            12,
+            11,
+            14,
+            15,
+            null
+          ]
+        },
+        {
+          "roll": 50,
+          "usn": "22BI26MCA052-T",
+          "name": "MOHAMMED FARHAN H I",
+          "marks": [
+            "ab",
+            12,
+            6,
+            "ab",
+            6,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 51,
+          "usn": "22BI26MCA053-T",
+          "name": "BADRISH A E",
+          "marks": [
+            "ab",
+            12,
+            17,
+            18,
+            18,
+            12,
+            null
+          ]
+        },
+        {
+          "roll": 52,
+          "usn": "22BI26MCA054-T",
+          "name": "SHRAVANITHI A G",
+          "marks": [
+            10,
+            "ab",
+            11,
+            12,
+            16,
+            12,
+            null
+          ]
+        },
+        {
+          "roll": 53,
+          "usn": "22BI26MCA055-T",
+          "name": "P DARSHAN",
+          "marks": [
+            12,
+            12,
+            13,
+            14,
+            17,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 54,
+          "usn": "22BI26MCA056-T",
+          "name": "SHAIK AFZAL AHMED",
+          "marks": [
+            6,
+            14,
+            12,
+            5,
+            16,
+            7,
+            null
+          ]
+        },
+        {
+          "roll": 55,
+          "usn": "22BI26MCA057-T",
+          "name": "SAI PANINDRA D",
+          "marks": [
+            "ab",
+            12,
+            12,
+            10,
+            10,
+            7,
+            null
+          ]
+        },
+        {
+          "roll": 56,
+          "usn": "22BI26MCA058-T",
+          "name": "K SOUJANYA",
+          "marks": [
+            20,
+            16,
+            15,
+            16,
+            20,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 57,
+          "usn": "22BI26MCA059-T",
+          "name": "NARASIMHA",
+          "marks": [
+            14,
+            16,
+            "ab",
+            14,
+            17,
+            15,
+            null
+          ]
+        },
+        {
+          "roll": 58,
+          "usn": "22BI26MCA060-T",
+          "name": "SHIVARAJ",
+          "marks": [
+            "ab",
+            12,
+            11,
+            9,
+            12,
+            12,
+            null
+          ]
+        },
+        {
+          "roll": 59,
+          "usn": "22BI26MCA061-T",
+          "name": "AKHEELASAI",
+          "marks": [
+            12,
+            12,
+            9,
+            5,
+            8,
+            10,
+            null
+          ]
+        },
+        {
+          "roll": 60,
+          "usn": "22BI26MCA062-T",
+          "name": "VINAY KUMAR",
+          "marks": [
+            "ab",
+            16,
+            7,
+            2,
+            5,
+            7,
+            null
+          ]
+        },
+        {
+          "roll": 61,
+          "usn": "22BI26MCA063-T",
+          "name": "MOHAMMAD HAMID",
+          "marks": [
+            4,
+            10,
+            11,
+            7,
+            16,
+            7,
+            null
+          ]
+        },
+        {
+          "roll": 62,
+          "usn": "22BI26MCA064-T",
+          "name": "RAGHAVENDRA G",
+          "marks": [
+            14,
+            12,
+            4,
+            6,
+            6,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 63,
+          "usn": "22BI26MCA065-T",
+          "name": "LEELA PRASAD",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 64,
+          "usn": "22BI26MCA066-T",
+          "name": "SAMREEN BANU B",
+          "marks": [
+            8,
+            16,
+            14,
+            18,
+            18,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 65,
+          "usn": "22BI26MCA067-T",
+          "name": "H TANUJA",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 66,
+          "usn": "22BI26MCA068-T",
+          "name": "K AYESHA",
+          "marks": [
+            20,
+            16,
+            16,
+            18,
+            20,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 67,
+          "usn": "22BI26MCA069-T",
+          "name": "SHRAVANI P",
+          "marks": [
+            0,
+            18,
+            14,
+            16,
+            20,
+            15,
+            null
+          ]
+        },
+        {
+          "roll": 68,
+          "usn": "22BI26MCA070-T",
+          "name": "RAKSHAK KUMAR SS",
+          "marks": [
+            "ab",
+            12,
+            14,
+            10,
+            13,
+            7,
+            null
+          ]
+        },
+        {
+          "roll": 69,
+          "usn": "22BI26MCA071-T",
+          "name": "H BHAVANI",
+          "marks": [
+            12,
+            17,
+            17,
+            17,
+            20,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 70,
+          "usn": "22BI26MCA072-T",
+          "name": "H NIKITH",
+          "marks": [
+            "ab",
+            15,
+            7,
+            7,
+            10,
+            3,
+            null
+          ]
+        },
+        {
+          "roll": 71,
+          "usn": "22BI26MCA073-T",
+          "name": "RAJESHWARI K",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 72,
+          "usn": "22BI26MCA074-T",
+          "name": "SAHKEER MAHMAD",
+          "marks": [
+            12,
+            16,
+            10,
+            7,
+            12,
+            7,
+            null
+          ]
+        },
+        {
+          "roll": 73,
+          "usn": "22BI26MCA075-T",
+          "name": "SURABHI P",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 74,
+          "usn": "22BI26MCA076-T",
+          "name": "RAKESH HUGAR",
+          "marks": [
+            12,
+            12,
+            10,
+            4,
+            12,
+            7,
+            null
+          ]
+        },
+        {
+          "roll": 75,
+          "usn": "22BI26MCA077-T",
+          "name": "D VENKAT UDAY",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 76,
+          "usn": "22BI26MCA078-T",
+          "name": "G PRIYANKA",
+          "marks": [
+            "ab",
+            15,
+            18,
+            "ab",
+            20,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 77,
+          "usn": "22BI26MCA079-T",
+          "name": "D SWETHA PRIYA",
+          "marks": [
+            "ab",
+            19,
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 78,
+          "usn": "22BI26MCA080-T",
+          "name": "GOWTHAMI P",
+          "marks": [
+            "ab",
+            16,
+            13,
+            "ab",
+            20,
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 79,
+          "usn": "22BI26MCA081-T",
+          "name": "KAPILESHWARAPU NAGA SIRISHA",
+          "marks": [
+            10,
+            16,
+            11,
+            11,
+            14,
+            9,
+            null
+          ]
+        },
+        {
+          "roll": 80,
+          "usn": "22BI26MCA082-T",
+          "name": "K RAKSHITHA REDDY",
+          "marks": [
+            10,
+            12,
+            12,
+            18,
+            15,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 81,
+          "usn": "22BI26MCA083-T",
+          "name": "LAVANYA E",
+          "marks": [
+            12,
+            18,
+            13,
+            20,
+            20,
+            13,
+            null
+          ]
+        },
+        {
+          "roll": 82,
+          "usn": "22BI26MCA084-T",
+          "name": "ABHISHEK GOPALARAO KHATIK",
+          "marks": [
+            "ab",
+            12,
+            7,
+            14,
+            6,
+            3,
+            null
+          ]
+        },
+        {
+          "roll": 83,
+          "usn": "22BI26MCA085-T",
+          "name": "SHAMBHAVI HIREMATH",
+          "marks": [
+            18,
+            16,
+            14,
+            20,
+            20,
+            17,
+            null
+          ]
+        },
+        {
+          "roll": 84,
+          "usn": "22BI26MCA086-T",
+          "name": "M TEJASWI",
+          "marks": [
+            14,
+            20,
+            19,
+            20,
+            20,
+            16,
+            null
+          ]
+        },
+        {
+          "roll": 85,
+          "usn": "22BI26MCA087-T",
+          "name": "V DANU SHREE",
+          "marks": [
+            10,
+            12,
+            10,
+            7,
+            14,
+            11,
+            null
+          ]
+        },
+        {
+          "roll": 86,
+          "usn": "22BI26MCA088-T",
+          "name": "T SREERAM ROHAN",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 87,
+          "usn": "22BI26MCA089-T",
+          "name": "APOORVA H N",
+          "marks": [
+            10,
+            16,
+            "ab",
+            12,
+            "ab",
+            10,
+            null
+          ]
+        },
+        {
+          "roll": 88,
+          "usn": "22BI26MCA090-T",
+          "name": "DEVASATH SREEKANTH NAIK",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 89,
+          "usn": "22BI26MCA091-T",
+          "name": "S R GAGAN REDDY",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 90,
+          "usn": "22BI26MCA092-T",
+          "name": "D NARASIMHULU",
+          "marks": [
+            "ab",
+            12,
+            12,
+            6,
+            13,
+            3,
+            null
+          ]
+        },
+        {
+          "roll": 91,
+          "usn": "22BI26MCA093-T",
+          "name": "P SAI DEEKSHITH",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            "ab",
+            null
+          ]
+        },
+        {
+          "roll": 92,
+          "usn": "22BI26MCA094-T",
+          "name": "YASEER",
+          "marks": [
+            "ab",
+            "ab",
+            "ab",
+            2,
+            11,
+            5,
+            null
+          ]
+        },
+        {
+          "roll": 93,
+          "usn": "22BI26MCA095-T",
+          "name": "NETRAVATHI H",
+          "marks": [
+            10,
+            16,
+            18,
+            13,
+            19,
+            18,
+            null
+          ]
+        },
+        {
+          "roll": 94,
+          "usn": "22BI26MCA096-T",
+          "name": "N AKSHITA",
+          "marks": [
+            0,
+            12,
+            7,
+            12,
+            11,
+            11,
+            null
+          ]
+        },
+        {
+          "roll": 95,
+          "usn": "22BI26MCA097-T",
+          "name": "K M PALLAVI",
+          "marks": [
+            20,
+            16,
+            12,
+            9,
+            20,
+            10,
+            null
+          ]
+        }
+      ],
+      "faculty": [
+        null,
+        "Sharvani V.",
+        null,
+        "Dr. SDN Hayath Ali",
+        "Prakash O S",
+        null,
+        null
+      ],
+      "marksSummary": [
+        {
+          "label": "NO OF STUDENTS ABSENT",
+          "values": [
+            22,
+            11,
+            12,
+            13,
+            11,
+            13,
+            0
+          ]
+        },
+        {
+          "label": "0-9 IA - MARKS",
+          "values": [
+            5,
+            0,
+            7,
+            13,
+            6,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "10-15 IA - MARKS",
+          "values": [
+            18,
+            21,
+            23,
+            12,
+            14,
+            14,
+            0
+          ]
+        },
+        {
+          "label": ">15 IA - MARKS",
+          "values": [
+            4,
+            17,
+            6,
+            11,
+            18,
+            10,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

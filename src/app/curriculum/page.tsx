@@ -6,7 +6,7 @@ import { BookOpen, Calendar, Award } from 'lucide-react'
 
 export default function Curriculum() {
   return (
-    <div className="min-h-screen bg-black pt-24 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-900/20 via-black to-black">
+    <div className="portal-index min-h-screen px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-900/20 via-black to-black">
       <div className="max-w-7xl mx-auto space-y-12">
         
         <motion.div
@@ -29,7 +29,7 @@ export default function Curriculum() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 }}
-            className="bg-[#FFE5B4] p-8 rounded-2xl border border-gray-200 hover:border-orange-500/50 transition-all duration-300 shadow-sm"
+            className="bg-background p-8 rounded-2xl border border-gray-200 hover:border-orange-500/50 transition-all duration-300 shadow-sm"
           >
             <BookOpen className="h-10 w-10 text-orange-400 mb-6" />
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Core Subjects</h3>
@@ -57,7 +57,7 @@ export default function Curriculum() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="bg-[#FFE5B4] p-8 rounded-2xl border border-gray-200 hover:border-purple-500/50 transition-all duration-300 shadow-sm"
+            className="bg-background p-8 rounded-2xl border border-gray-200 hover:border-purple-500/50 transition-all duration-300 shadow-sm"
           >
             <Award className="h-10 w-10 text-purple-400 mb-6" />
             <h3 className="text-2xl font-bold text-white mb-4">Electives</h3>
@@ -85,7 +85,7 @@ export default function Curriculum() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 }}
-            className="bg-[#FFE5B4] p-8 rounded-2xl border border-gray-200 hover:border-orange-500/50 transition-all duration-300 shadow-sm"
+            className="bg-background p-8 rounded-2xl border border-gray-200 hover:border-orange-500/50 transition-all duration-300 shadow-sm"
           >
             <Calendar className="h-10 w-10 text-orange-400 mb-6" />
             <h3 className="text-2xl font-bold text-white mb-4">Program Structure</h3>
@@ -114,7 +114,7 @@ export default function Curriculum() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4 }}
-              className="bg-[#FFE5B4] p-8 rounded-2xl border border-gray-200 hover:border-green-500/50 transition-all duration-300 shadow-sm h-full"
+              className="bg-background p-8 rounded-2xl border border-gray-200 hover:border-green-500/50 transition-all duration-300 shadow-sm h-full"
             >
               <Calendar className="h-10 w-10 text-green-500 mb-6" />
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Event Calendar</h3>

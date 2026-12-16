@@ -4,7 +4,7 @@ export default function AboutMCA() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="bg-[#7c0014] relative py-16 md:py-24">
+      <section className="portal-masthead bg-[#4338a0] relative py-16 md:py-24">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">
             About MCA Department
@@ -16,10 +16,10 @@ export default function AboutMCA() {
       </section>
 
       {/* About Content */}
-      <section className="bg-[#FFE5B4] py-16 md:py-24">
+      <section className="bg-background py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl">
-            <h2 className="text-center text-[#7c0014] relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#7c0014] font-serif text-3xl font-bold mb-12">
+            <h2 className="text-center text-primary relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#4338a0] font-serif text-3xl font-bold mb-12">
               Welcome to MCA
             </h2>
             <div className="mt-8 space-y-6 text-gray-600 leading-relaxed text-lg">
@@ -51,7 +51,7 @@ export default function AboutMCA() {
       {/* Features */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <h2 className="text-center text-[#7c0014] relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#7c0014] font-serif text-3xl font-bold mb-16">
+          <h2 className="text-center text-primary relative after:content-[''] after:absolute after:-bottom-4 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1 after:bg-[#4338a0] font-serif text-3xl font-bold mb-16">
             Why Choose Us
           </h2>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
@@ -89,10 +89,10 @@ export default function AboutMCA() {
             ].map((feature) => (
               <div
                 key={feature.title}
-                className="shadow-md border border-gray-100 rounded-xl bg-[#FFE5B4] p-6 hover:shadow-lg transition-shadow"
+                className="shadow-md border border-gray-100 rounded-xl bg-background p-6 hover:shadow-lg transition-shadow"
               >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#7c0014]/10">
-                  <feature.icon className="h-6 w-6 text-[#7c0014]" />
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#4338a0]/10">
+                  <feature.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-serif text-lg font-semibold text-gray-900">
                   {feature.title}

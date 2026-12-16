@@ -1,0 +1,44 @@
+{
+  "period": "07-12-2026 to 12-12-2026",
+  "subjects": [
+    "Mathematical Foundations for Computer Applications",
+    "Database Management Systems",
+    "Introduction to AI & Applications",
+    "Data Structures and Algorithms",
+    "Operating System & Shell Scripting",
+    "Java Programming",
+    "Data Structures & Algorithms Lab",
+    "Web Programming Lab",
+    "Research Methodology & IPR"
+  ],
+  "sections": [
+    {
+      "name": "A",
+      "rows": [
+        { "faculty": "Dr. PRAHALAD M", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 10, "covered": 22 },
+        { "faculty": "Prof. SHARVANI V", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
+        { "faculty": "Prof. SREELAKSHMI J", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
+        { "faculty": "Dr. SDN HAYATH ALI", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
+        { "faculty": "Prof. PRAKASH O S", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 7, "covered": 20 },
+        { "faculty": "Prof. JENNIFER MARY S", "hoursGot": 4, "hoursTaken": 4, "planned": 10, "coveredReported": 10, "covered": 20 },
+        { "faculty": "Prof. NIDA FATIMA K", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
+        { "faculty": "Prof. PRADHYUMN S G", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
+        { "faculty": "Dr. GIRISH KUMAR D", "hoursGot": 4, "hoursTaken": 4, "planned": 8, "coveredReported": 8, "covered": 20 }
+      ]
+    },
+    {
+      "name": "B",
+      "rows": [
+        { "faculty": "Dr. MANJUNATHA M", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 10, "covered": 20 },
+        { "faculty": "Prof. SHARVANI V", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 10, "covered": 20 },
+        { "faculty": "Prof. SREELAKSHMI J", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
+        { "faculty": "Dr. SDN HAYATH ALI", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
+        { "faculty": "Prof. PRAKASH O S", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 7, "covered": 20 },
+        { "faculty": "Prof. JENNIFER MARY S", "hoursGot": 4, "hoursTaken": 4, "planned": 10, "coveredReported": 10, "covered": 20 },
+        { "faculty": "Prof. NIDA FATIMA K", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
+        { "faculty": "Prof. SUBHASHREE D C", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
+        { "faculty": "Dr. GIRISH KUMAR D", "hoursGot": 4, "hoursTaken": 4, "planned": 8, "coveredReported": 8, "covered": 20 }
+      ]
+    }
+  ]
+}

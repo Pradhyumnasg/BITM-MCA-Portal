@@ -1,5 +1,6 @@
 'use client'
 
+import { usePortalSession } from "@/components/PortalSession"
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Clock, BookOpen, FlaskConical } from 'lucide-react'
@@ -155,12 +156,12 @@ function TimetableGrid({ data }: { data: SectionData }) {
       <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm bg-white">
         <table className="w-full min-w-[760px] border-collapse text-xs">
           <thead>
-            <tr className="bg-[#7c0014] text-white">
+            <tr className="bg-[#4338a0] text-white">
               <th className="py-3 px-4 text-left font-black uppercase tracking-wider w-24">Day</th>
               {PRE_SLOTS.map(s => (
                 <th key={s} className="py-3 px-2 text-center font-bold text-[10px] tracking-wide border-l border-white/20">{s}</th>
               ))}
-              <th className="py-3 px-2 text-center font-bold text-[10px] tracking-wide border-l border-white/10 bg-[#5a000f] text-orange-300 w-16">
+              <th className="py-3 px-2 text-center font-bold text-[10px] tracking-wide border-l border-white/10 bg-[#202459] text-orange-300 w-16">
                 LUNCH
               </th>
               {POST_SLOTS.map(s => (
@@ -174,7 +175,7 @@ function TimetableGrid({ data }: { data: SectionData }) {
               return (
                 <tr key={day} className={di % 2 === 0 ? 'bg-white' : 'bg-gray-50/60'}>
                   {/* Day label */}
-                  <td className="py-2.5 px-4 font-extrabold text-[#7c0014] text-[11px] uppercase tracking-wide border-t border-gray-100 whitespace-nowrap">
+                  <td className="py-2.5 px-4 font-extrabold text-primary text-[11px] uppercase tracking-wide border-t border-gray-100 whitespace-nowrap">
                     {day}
                   </td>
 
@@ -220,7 +221,7 @@ function TimetableGrid({ data }: { data: SectionData }) {
       {/* Faculty Legend */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="bg-gray-50 border-b border-gray-100 px-5 py-3 flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-[#7c0014]" />
+          <BookOpen className="w-4 h-4 text-primary" />
           <span className="text-xs font-black text-gray-700 uppercase tracking-widest">Subject & Faculty</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
@@ -248,30 +249,28 @@ export default function TimetablePage() {
   const [activeSem,   setActiveSem]   = useState<typeof semTabs[number]>('I Sem')
   const [activeSection, setActiveSection] = useState<'Section A' | 'Section B'>('Section A')
   const [isMounted, setIsMounted] = useState(false)
-  const [userRole, setUserRole] = useState<string | null>(null)
+  const { role: userRole } = usePortalSession()
   const [userBatch, setUserBatch] = useState<string | null>(null)
 
   React.useEffect(() => {
     setIsMounted(true)
     if (typeof window !== 'undefined') {
-      const role = localStorage.getItem('bitm_user_role')
       const batch = localStorage.getItem('bitm_user_batch')
-      setUserRole(role)
       setUserBatch(batch)
-      if (role === 'student' && batch) {
+      if (userRole === 'student' && batch) {
         setActiveBatch(batch)
       }
     }
-  }, [])
+  }, [userRole])
 
   const semData = semesters[activeSem]
   const sectionData = semData.sections?.[activeSection]
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
 
       {/* Hero */}
-      <section className="bg-[#7c0014] pt-24 pb-32 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-24 pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div
@@ -307,7 +306,7 @@ export default function TimetablePage() {
 
           {/* Batch Row */}
           <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">Select Batch</span>
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">Select Batch</span>
             <div className="flex bg-gray-100 p-1.5 rounded-2xl shadow-inner border border-gray-200/50 gap-1">
               {(isMounted && userRole === 'student'
                 ? [userBatch || '2025-2027']
@@ -318,7 +317,7 @@ export default function TimetablePage() {
                   onClick={() => setActiveBatch(b)}
                   className={`flex-1 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 ${
                     activeBatch === b
-                      ? 'bg-[#7c0014] text-white shadow-lg scale-[1.02]'
+                      ? 'bg-[#4338a0] text-white shadow-lg scale-[1.02]'
                       : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200/50'
                   }`}
                 >
@@ -331,7 +330,7 @@ export default function TimetablePage() {
           {/* Sem Row — only for 2025-27 */}
           {activeBatch === '2025-2027' && (
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">Select Semester</span>
+              <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">Select Semester</span>
               <div className="flex flex-wrap bg-gray-100 p-1.5 rounded-2xl shadow-inner border border-gray-200/50 gap-1">
                 {semTabs.map(s => (
                   <button
@@ -413,7 +412,7 @@ export default function TimetablePage() {
                         onClick={() => setActiveSection(sec)}
                         className={`px-5 py-1.5 rounded-lg font-bold text-xs transition-all duration-200 ${
                           activeSection === sec
-                            ? 'bg-[#7c0014] text-white shadow'
+                            ? 'bg-[#4338a0] text-white shadow'
                             : 'text-gray-500 hover:text-gray-800'
                         }`}
                       >

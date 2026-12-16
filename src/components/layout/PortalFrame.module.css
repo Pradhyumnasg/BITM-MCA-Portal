@@ -1,0 +1,96 @@
+.frame {
+  --section-ink: var(--brand-indigo);
+  --section-light: var(--brand-lime);
+  --section-photo: url('/review-assets/college-building.webp');
+  background: hsl(var(--background));
+}
+.frame[data-area=lms], .frame[data-area=student-portal], .frame[data-area=infrastructure] {
+  --section-photo: url('/infrastructure/lab-1.jpg');
+}
+.frame[data-area=events] { --section-photo: url('/codex-1.png'); }
+.frame[data-path="/events/pratibimba"] { --section-photo: url('/pratibimba-1.png'); }
+.frame[data-path="/events/kridaashakti"] { --section-photo: url('/kridaashakti-1.jpg'); }
+.frame[data-path="/events/food-fiesta"] { --section-photo: url('/food-fiesta-1.jpg'); }
+.frame[data-path="/events/samvid"] { --section-photo: url('/samvid-1.png'); }
+.frame[data-path="/events/nirvana"] { --section-photo: url('/review-assets/college-building.webp'); }
+.bar, .trail, .find, .input, .dialog header, .results a { display: flex; align-items: center; }
+.bar {
+  max-width: 100rem;
+  margin-inline: auto;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem clamp(.85rem, 2vw, 2rem);
+  border-bottom: 1px solid hsl(var(--border));
+}
+.trail { gap: .45rem; flex-wrap: wrap; font-size: .875rem; color: hsl(var(--muted-foreground)); }
+.trail a { display: inline-flex; align-items: center; gap: .4rem; }
+.trail a:hover { text-decoration: underline; }
+.trail span { font-weight: 650; color: hsl(var(--foreground)); text-transform: capitalize; }
+.find { flex: none; gap: .6rem; border-radius: .65rem; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); padding: .55rem .85rem; font-size: .875rem; cursor: pointer; }
+.find:hover { border-color: hsl(var(--primary)); }
+.dialog {
+  position: fixed; margin: auto; width: min(36rem, calc(100vw - 2rem)); padding: 1.25rem;
+  border: 1px solid hsl(var(--border)); border-radius: 1.25rem; background: hsl(var(--card));
+  color: hsl(var(--foreground)); box-shadow: 0 24px 90px #111a3e44;
+}
+.dialog::backdrop { background: #10193299; backdrop-filter: blur(4px); }
+.dialog header { justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.dialog header h2 { font-size: 1.4rem; }
+.dialog header button { padding: .55rem; }
+.input { gap: .7rem; padding: .8rem; background: hsl(var(--muted)); border-radius: .65rem; }
+.input input { width: 100%; min-width: 0; }
+.results { margin-top: .8rem; overflow: auto; max-height: min(50dvh, 24rem); }
+.results a { min-height: 2.85rem; justify-content: space-between; gap: .75rem; padding: .65rem; border-bottom: 1px solid hsl(var(--border)); }
+.results small { color: hsl(var(--muted-foreground)); text-align: right; }
+.results a:is(:hover, :focus-visible) { background: hsl(var(--primary) / .08); }
+
+/* Shared masthead for directory, archive and report pages. */
+.frame :global(.portal-masthead), .frame :global(.hero-gradient), .frame :global(.page-header) {
+  position: relative; isolation: isolate; overflow: hidden; margin-top: 0;
+  padding: clamp(2rem, 5vw, 4rem) clamp(.5rem, 2vw, 2rem) clamp(3.5rem, 7vw, 5.5rem);
+  background: var(--section-ink); color: white; text-align: left;
+}
+.frame :is(:global(.portal-masthead), :global(.hero-gradient), :global(.page-header))::before {
+  position: absolute; content: ''; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, var(--section-ink) 15%, transparent 100%), var(--section-photo) right 49% / cover;
+  opacity: .4;
+}
+.frame :is(:global(.portal-masthead), :global(.hero-gradient)) > :global(.container) { position: relative; text-align: left; }
+.frame :is(:global(.portal-masthead), :global(.hero-gradient), :global(.page-header)) h1 {
+  font: 550 clamp(2.25rem, 4.3vw, 4.5rem)/1.04 Georgia, serif; letter-spacing: -.045em; color: #fff;
+}
+.frame[data-path="/lms/result"] :global(.portal-masthead) h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  text-align: center;
+}
+.frame[data-path="/lms/result"] :global(.portal-masthead) p {
+  margin-inline: auto;
+  text-align: center;
+}
+.frame :global(.portal-masthead) h1 span, .frame :global(.page-header) :global(.eyebrow) { color: var(--section-light); }
+.frame :is(:global(.portal-masthead), :global(.hero-gradient)) p { margin-inline-start: 0; }
+.frame :global(.portal-masthead) p { color: #e4edf5; }
+.frame :global(.portal-masthead) :global(.text-primary),
+.frame :global(.hero-gradient) :global(.text-secondary) { color: var(--section-light); }
+.frame :global(.page-header) :is(p, a, :global(.section-number)) { color: #edf2fc; }
+.frame :global(.portal-surface) { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 1rem; box-shadow: var(--shadow-card); }
+.frame :global(.portal-index) { background: hsl(var(--background)); padding-block: clamp(2rem, 5vw, 4.5rem); }
+.frame :global(.portal-index) :is(h1, h3, h4, td, th) { color: hsl(var(--foreground)); }
+.frame :global(.portal-index) :is(p, li) { color: hsl(var(--muted-foreground)); }
+.frame :global(.portal-index) h1 { font-family: Georgia, serif; }
+.frame :global(.portal-index) :global(.bg-background) { background: hsl(var(--card)); }
+.frame :global(.review-purpose) { background: var(--section-ink); }
+.frame :global(.portal-jumps) { display: flex; flex-wrap: wrap; gap: .5rem; }
+.frame :global(.portal-jumps) a { background: hsl(var(--card)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); border-radius: 2rem; font-weight: 650; padding: .7rem 1rem; }
+.frame :global(.portal-jumps) a:hover { border-color: hsl(var(--primary)); }
+.frame :global(.portal-target) { scroll-margin-top: 6rem; }
+@media (max-width: 600px) {
+  .bar { align-items: flex-start; gap: .5rem; }
+  .trail { padding-block: .45rem; }
+  .find { padding-inline: .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: arrive .18s ease-out; }
+  .frame :global(.portal-masthead) h1 { animation: arrive .36s ease-out; }
+}
+@keyframes arrive { from { opacity: .3; transform: translateY(.5rem); } }

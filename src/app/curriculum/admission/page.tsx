@@ -7,9 +7,9 @@ import Link from "next/link";
 
 export default function AdmissionPage() {
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-20 pb-28 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-20 pb-28 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
@@ -33,13 +33,13 @@ export default function AdmissionPage() {
           {/* Important Note Banner */}
           <div className="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-2xl border border-orange-200 space-y-3">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#7c0014] animate-ping" />
-              <h3 className="text-xs font-black text-[#7c0014] uppercase tracking-widest">Admission Guidance Note</h3>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#4338a0] animate-ping" />
+              <h3 className="text-xs font-black text-primary uppercase tracking-widest">Admission Guidance Note</h3>
             </div>
             <p className="text-base md:text-lg font-black text-gray-900 leading-snug">
               For admissions, eligibility details, and application submission, please contact our faculty coordinators:
             </p>
-            <p className="text-sm font-extrabold text-[#7c0014] bg-white p-3.5 rounded-xl border border-orange-200">
+            <p className="text-sm font-extrabold text-primary bg-white p-3.5 rounded-xl border border-orange-200">
               Dr. Hayath Ali: 8277595140, Mrs. Sharvani: 9008543330, Mrs. Shubhasree: 8884637522 or visit the campus for details.
             </p>
           </div>
@@ -96,7 +96,7 @@ export default function AdmissionPage() {
           {/* Campus Location Card */}
           <div className="bg-amber-500/10 p-6 rounded-2xl border border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <MapPin className="w-6 h-6 text-[#7c0014] shrink-0 mt-1" />
+              <MapPin className="w-6 h-6 text-primary shrink-0 mt-1" />
               <div>
                 <h4 className="font-black text-base text-gray-900 uppercase">Campus Visit & Admissions Cell</h4>
                 <p className="text-xs text-gray-600 font-medium mt-0.5">
@@ -106,7 +106,7 @@ export default function AdmissionPage() {
             </div>
             <Link
               href="/"
-              className="px-5 py-3 bg-[#7c0014] text-white text-xs font-black rounded-xl hover:bg-[#600010] transition-colors shrink-0 uppercase tracking-wider text-center"
+              className="px-5 py-3 bg-[#4338a0] text-white text-xs font-black rounded-xl hover:bg-[#202459] transition-colors shrink-0 uppercase tracking-wider text-center"
             >
               Return Home
             </Link>

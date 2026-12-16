@@ -26,10 +26,9 @@ export default function ResultChart({
 
   if (!validData || validData.length === 0) {
     return (
-      <div className="w-full h-[280px] flex items-center justify-center bg-gray-50/80 rounded-2xl border border-gray-200/60 p-6 text-center">
+      <div className="w-full min-h-24 flex items-center justify-center bg-gray-50/80 rounded-2xl border border-gray-200/60 p-6 text-center">
         <div className="flex flex-col items-center gap-2">
-          <span className="text-3xl">📊</span>
-          <span className="text-gray-500 font-extrabold text-sm">No marks announced for this semester yet.</span>
+          <span className="text-muted-foreground font-medium text-sm">No marks announced for this semester yet.</span>
         </div>
       </div>
     );
@@ -47,7 +46,7 @@ export default function ResultChart({
             <span className="text-xs font-black text-gray-800 truncate pr-2 uppercase">
               {validData[hoveredIdx].fullName}
             </span>
-            <span className="text-xs font-black text-[#7c0014] bg-red-50 border border-red-100 px-2.5 py-0.5 rounded-full shrink-0">
+            <span className="text-xs font-black text-primary bg-red-50 border border-red-100 px-2.5 py-0.5 rounded-full shrink-0">
               {validData[hoveredIdx].marks} / {validData[hoveredIdx].maxMark ?? maxDomain} marks
             </span>
           </>
@@ -126,7 +125,7 @@ export default function ResultChart({
                 {/* Subject Acronym Label */}
                 <span
                   className={`text-[10px] font-extrabold tracking-wider uppercase mt-2 transition-colors truncate max-w-full px-0.5 ${
-                    isHovered ? "text-[#7c0014]" : "text-gray-500"
+                    isHovered ? "text-primary" : "text-gray-500"
                   }`}
                 >
                   {item.name}

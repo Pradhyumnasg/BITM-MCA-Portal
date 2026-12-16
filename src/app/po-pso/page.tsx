@@ -35,9 +35,9 @@ export default function POandPSO() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4]">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="bg-[#7c0014] relative py-16 md:py-24">
+      <section className="portal-masthead bg-[#4338a0] relative py-16 md:py-24">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">
             Program Outcomes
@@ -56,9 +56,9 @@ export default function POandPSO() {
               {outcomes.map((outcome, index) => (
                 <li
                   key={index}
-                  className="flex flex-col sm:flex-row items-start gap-4 rounded-xl bg-[#FFE5B4] p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+                  className="flex flex-col sm:flex-row items-start gap-4 rounded-xl bg-background p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                 >
-                  <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#7c0014]/10 text-xl font-black text-[#7c0014]">
+                  <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#4338a0]/10 text-xl font-black text-primary">
                     {index + 1}
                   </span>
                   <div className="pt-2">

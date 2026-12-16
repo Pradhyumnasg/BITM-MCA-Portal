@@ -15,16 +15,20 @@ export default async function StudentDashboard() {
   // Fetch student name if available
   const { data: userData } = await supabase
     .from('users')
-    .select('name')
+    .select('name, role')
     .eq('id', user.id)
     .single()
+
+  if (userData?.role === 'faculty') redirect('/lms/notes')
+  if (userData?.role === 'admin' || userData?.role === 'hod') redirect('/admin')
+  if (userData?.role !== 'student') redirect('/login')
 
   const studentName = userData?.name || user.email?.split('@')[0] || 'Student'
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-24 pb-32 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-24 pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full border border-white/20 mb-6">
@@ -42,14 +46,18 @@ export default async function StudentDashboard() {
 
       {/* Main Content Area */}
       <section className="container mx-auto px-4 max-w-6xl -mt-10 relative z-20 space-y-8">
+        <nav className="portal-jumps" aria-label="Student resources">
+          <Link href="/lms/timetable">Class timetable</Link><Link href="/lms/result">Semester results</Link>
+          <Link href="/feedback/subject-feedback">Subject feedback</Link>
+        </nav>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* LMS Study Materials */}
           <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-xl hover:shadow-2xl transition-all group flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 border border-orange-100 flex items-center justify-center mb-4 font-black group-hover:bg-[#7c0014] group-hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 border border-orange-100 flex items-center justify-center mb-4 font-black group-hover:bg-[#4338a0] group-hover:text-white transition-colors">
                 <BookOpen className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-extrabold text-gray-900 mb-1 group-hover:text-[#7c0014] transition-colors">
+              <h3 className="text-xl font-extrabold text-gray-900 mb-1 group-hover:text-primary transition-colors">
                 Study Materials & Notes
               </h3>
               <p className="text-sm text-gray-500 font-medium mb-6 leading-relaxed">
@@ -58,7 +66,7 @@ export default async function StudentDashboard() {
             </div>
             <Link
               href="/lms/notes"
-              className="w-full text-center bg-[#7c0014] hover:bg-[#9c0018] text-white font-bold rounded-xl py-2.5 text-sm transition shadow-md flex items-center justify-center gap-1"
+              className="w-full text-center bg-[#4338a0] hover:bg-[#202459] text-white font-bold rounded-xl py-2.5 text-sm transition shadow-md flex items-center justify-center gap-1"
             >
               View LMS Notes <ChevronRight className="w-4 h-4" />
             </Link>
@@ -67,10 +75,10 @@ export default async function StudentDashboard() {
           {/* Club Activity */}
           <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-xl hover:shadow-2xl transition-all group flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center mb-4 font-black group-hover:bg-[#7c0014] group-hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center mb-4 font-black group-hover:bg-[#4338a0] group-hover:text-white transition-colors">
                 <Star className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-extrabold text-gray-900 mb-1 group-hover:text-[#7c0014] transition-colors">
+              <h3 className="text-xl font-extrabold text-gray-900 mb-1 group-hover:text-primary transition-colors">
                 Club Activity
               </h3>
               <p className="text-sm text-gray-500 font-medium mb-6 leading-relaxed">
@@ -79,7 +87,7 @@ export default async function StudentDashboard() {
             </div>
             <Link
               href="/events/codex"
-              className="w-full text-center border-2 border-gray-200 text-gray-800 font-bold rounded-xl py-2.5 text-sm hover:border-[#7c0014] hover:text-[#7c0014] transition flex items-center justify-center gap-1"
+              className="w-full text-center border-2 border-gray-200 text-gray-800 font-bold rounded-xl py-2.5 text-sm hover:border-primary hover:text-primary transition flex items-center justify-center gap-1"
             >
               Explore Clubs <ChevronRight className="w-4 h-4" />
             </Link>
@@ -88,10 +96,10 @@ export default async function StudentDashboard() {
           {/* Project Submissions */}
           <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-xl hover:shadow-2xl transition-all group flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-green-50 text-green-600 border border-green-100 flex items-center justify-center mb-4 font-black group-hover:bg-[#7c0014] group-hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-2xl bg-green-50 text-green-600 border border-green-100 flex items-center justify-center mb-4 font-black group-hover:bg-[#4338a0] group-hover:text-white transition-colors">
                 <FolderOpen className="h-6 w-6" />
               </div>
-              <h3 className="text-xl font-extrabold text-gray-900 mb-1 group-hover:text-[#7c0014] transition-colors">
+              <h3 className="text-xl font-extrabold text-gray-900 mb-1 group-hover:text-primary transition-colors">
                 Project Records
               </h3>
               <p className="text-sm text-gray-500 font-medium mb-6 leading-relaxed">
@@ -99,8 +107,8 @@ export default async function StudentDashboard() {
               </p>
             </div>
             <Link
-              href="/achievements/internship"
-              className="w-full text-center border-2 border-gray-200 text-gray-800 font-bold rounded-xl py-2.5 text-sm hover:border-[#7c0014] hover:text-[#7c0014] transition flex items-center justify-center gap-1"
+              href="/achievements/project"
+              className="w-full text-center border-2 border-gray-200 text-gray-800 font-bold rounded-xl py-2.5 text-sm hover:border-primary hover:text-primary transition flex items-center justify-center gap-1"
             >
               View Records <ChevronRight className="w-4 h-4" />
             </Link>

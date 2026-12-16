@@ -1,11 +1,15 @@
 "use client";
 
+import { usePortalSession } from "@/components/PortalSession"
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, Award, BarChart3, GraduationCap, ChevronRight, Percent, Star, CheckCircle2, Building2, BarChart2, UserCheck, Users } from "lucide-react";
+import { TransitionMarks } from "@/components/TransitionMarks";
 import ResultChart from "@/components/ResultChart";
 import { marks2023_2025, marks2024_2026, marks2025_2027, type StudentMarks } from "@/data/student-marks";
-import { allStudents } from "@/data/student-records";
+import { BATCH_CURRICULUM } from "@/data/lms-curriculum";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/review/components/ui/tabs";
+import { allStudents, type StudentRecord } from "@/data/student-records";
 
 // Helper to compute stats for a single semester
 const calculateSemStats = (semObj: Record<string, number | null> | undefined, isProject200: boolean = false) => {
@@ -32,6 +36,27 @@ const calculateSemStats = (semObj: Record<string, number | null> | undefined, is
   };
 };
 
+function ResultPanels({ children, student, staff }: {
+  children: React.ReactNode;
+  student?: StudentRecord;
+  staff: boolean;
+}) {
+  if (!student) return children;
+
+  return (
+    <Tabs defaultValue="marks">
+      <TabsList aria-label="Student result views">
+        <TabsTrigger value="marks">Marks</TabsTrigger>
+        <TabsTrigger value="transitions">Transitions</TabsTrigger>
+      </TabsList>
+      <TabsContent value="marks">{children}</TabsContent>
+      <TabsContent value="transitions" forceMount className="data-[state=inactive]:hidden">
+        <TransitionMarks key={student.usn} student={student} staff={staff} />
+      </TabsContent>
+    </Tabs>
+  );
+}
+
 export default function ResultPage() {
   const [selectedBatch, setSelectedBatch] = useState<string>("2023-2025");
   const [searchQuery, setSearchQuery] = useState("");
@@ -39,30 +64,35 @@ export default function ResultPage() {
   const [modalStudent, setModalStudent] = useState<StudentMarks | null>(null);
   const [chartSem, setChartSem] = useState<"sem1" | "sem2" | "sem3" | "sem4">("sem1");
   const [isMounted, setIsMounted] = useState(false);
-  const [userRole, setUserRole] = useState<string | null>(null);
+  const { role: userRole } = usePortalSession()
   const [userBatch, setUserBatch] = useState<string | null>(null);
+
+  const batches = [...new Set(allStudents.map(student => student.batch))].sort();
+  const transitionBatch = Number(selectedBatch.slice(0, 4)) >= 2026;
+  const staff = ["admin", "faculty", "hod"].includes(userRole ?? "");
 
   const analyticsSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsMounted(true);
     if (typeof window !== "undefined") {
-      const role = localStorage.getItem("bitm_user_role");
       const batch = localStorage.getItem("bitm_user_batch");
-      setUserRole(role);
       setUserBatch(batch);
-      if (role === "student" && batch) {
-        setSelectedBatch(batch);
+      if (userRole === "student") {
+        setSelectedBatch(batch || "2025-2027");
       }
     }
-  }, []);
+  }, [userRole]);
 
   // Determine active dataset based on batch
-  const currentData = useMemo(() => {
+  const currentData = useMemo<StudentMarks[]>(() => {
     if (selectedBatch === "2024-2026") return marks2024_2026;
     if (selectedBatch === "2023-2025") return marks2023_2025;
     if (selectedBatch === "2025-2027") return marks2025_2027;
-    return [];
+    const subjects = BATCH_CURRICULUM[selectedBatch]?.[1] ?? [];
+    return allStudents.filter(student => student.batch === selectedBatch).map(({ name, usn }) => ({
+      name, usn, sem1: Object.fromEntries(subjects.map(subject => [subject, null])), total: null,
+    }));
   }, [selectedBatch]);
 
   // Default to the logged-in student or first student whenever batch changes or page mounts
@@ -204,7 +234,7 @@ export default function ResultPage() {
   }, [activeStudent, chartSem, selectedBatch]);
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
+    <div className="min-h-screen bg-background pb-20 font-sans">
       {/* Student Profile Detail Modal */}
       <AnimatePresence>
         {modalStudent && (
@@ -223,7 +253,7 @@ export default function ResultPage() {
               className="bg-white max-w-4xl w-full rounded-3xl overflow-hidden shadow-2xl border border-gray-200 my-8 flex flex-col"
             >
               {/* Modal Header */}
-              <div className="p-6 md:p-8 bg-[#7c0014] text-white flex justify-between items-start gap-4 relative overflow-hidden shrink-0">
+              <div className="p-6 md:p-8 bg-[#4338a0] text-white flex justify-between items-start gap-4 relative overflow-hidden shrink-0">
                 <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
                 <div className="relative z-10 flex-1">
                   <div className="flex items-center gap-3 mb-3">
@@ -261,7 +291,7 @@ export default function ResultPage() {
 
                   <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs">
                     <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-1">Current Standing</span>
-                    <span className="text-xs font-extrabold text-[#7c0014]">
+                    <span className="text-xs font-extrabold text-primary">
                       {selectedBatch === "2023-2025" ? "MCA Completed (Graduated)" : selectedBatch === "2024-2026" ? "MCA 4th Sem" : "MCA 1st Sem"}
                     </span>
                   </div>
@@ -302,9 +332,9 @@ export default function ResultPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <BarChart3 className="h-5 w-5 text-orange-500" />
-                      <h4 className="text-base font-extrabold text-gray-900">Performance Visual Analytics</h4>
+                      <h4 className="text-base font-extrabold text-gray-900">Semester marks</h4>
                     </div>
-                    <span className="text-xs font-black text-[#7c0014] bg-red-50 px-3 py-1 rounded-full border border-red-100">
+                    <span className="text-xs font-black text-primary bg-red-50 px-3 py-1 rounded-full border border-red-100">
                       {chartSem.toUpperCase()}
                     </span>
                   </div>
@@ -315,10 +345,10 @@ export default function ResultPage() {
                 <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <BarChart2 className="h-5 w-5 text-[#7c0014]" />
+                      <BarChart2 className="h-5 w-5 text-primary" />
                       <h4 className="text-base font-extrabold text-gray-900">Academic Marks Breakdown</h4>
                     </div>
-                    <span className="text-xs font-black text-[#7c0014] bg-[#7c0014]/10 px-3 py-1 rounded-full border border-[#7c0014]/20">
+                    <span className="text-xs font-black text-primary bg-[#4338a0]/10 px-3 py-1 rounded-full border border-primary/20">
                       Evaluated Records Available
                     </span>
                   </div>
@@ -336,13 +366,13 @@ export default function ResultPage() {
                             onClick={() => setChartSem(semKey)}
                             className={`py-2 px-4 text-xs font-black uppercase tracking-wider border-b-2 transition-all flex items-center gap-1.5 shrink-0 ${
                               chartSem === semKey
-                                ? "border-[#7c0014] text-[#7c0014] bg-red-50/50 rounded-t-lg"
+                                ? "border-primary text-primary bg-red-50/50 rounded-t-lg"
                                 : "border-transparent text-gray-400 hover:text-gray-700"
                             }`}
                           >
                             <span>{semLabel}</span>
                             {hasData && (
-                              <span className="text-[10px] bg-[#7c0014]/10 text-[#7c0014] px-1.5 py-0.5 rounded-full font-bold">
+                              <span className="text-[10px] bg-[#4338a0]/10 text-primary px-1.5 py-0.5 rounded-full font-bold">
                                 {stats.percentage}%
                               </span>
                             )}
@@ -392,7 +422,7 @@ export default function ResultPage() {
                                         </span>
                                       </>
                                     ) : (
-                                      <span className="text-gray-400 font-bold italic">N/A</span>
+                                      <span className="text-gray-400 font-bold italic">{transitionBatch ? "Pending" : "N/A"}</span>
                                     )}
                                   </div>
                                 </div>
@@ -400,7 +430,7 @@ export default function ResultPage() {
                             })}
                           </div>
 
-                          <div className="p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-[#7c0014]">
+                          <div className="p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-primary">
                             <span>Semester Total Aggregate</span>
                             <span className="font-black text-sm">
                               {stats.obtained} / {stats.totalMax} ({stats.percentage}%)
@@ -418,17 +448,17 @@ export default function ResultPage() {
       </AnimatePresence>
 
       {/* Page Header */}
-      <section className="bg-[#7c0014] pt-20 pb-28 relative overflow-hidden">
+      <section className="portal-masthead bg-[#4338a0] pt-20 pb-28 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <h1 className="text-4xl md:text-6xl font-black text-white mb-4 uppercase tracking-tight leading-tight">
-              Student <span className="text-orange-400">Results</span>
+            <h1 className="text-4xl md:text-6xl font-black text-white mb-4 tracking-tight leading-tight">
+              Student results
             </h1>
             <p className="text-base md:text-lg text-white/80 max-w-3xl mx-auto font-medium px-4">
-              Comprehensive academic analytics and grading records across multiple batches.
+              Select a batch and student to view semester marks.
             </p>
           </motion.div>
         </div>
@@ -439,20 +469,20 @@ export default function ResultPage() {
         <div className="bg-white/95 backdrop-blur-xl p-4 sm:p-6 rounded-3xl shadow-xl border border-gray-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* Toggles */}
           <div className="flex flex-col gap-2 w-full lg:w-auto">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">
-              Select Batch Cycle
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">
+              Batch
             </span>
             <div className="flex flex-wrap lg:flex-nowrap bg-gray-100 p-1.5 rounded-2xl shadow-inner border border-gray-200/50 w-full lg:w-fit gap-1">
               {(isMounted && userRole === "student"
                 ? [userBatch || "2025-2027"]
-                : ["2023-2025", "2024-2026", "2025-2027"]
+                : batches
               ).map((batch) => (
                 <button
                   key={batch}
                   onClick={() => setSelectedBatch(batch)}
                   className={`flex-1 lg:flex-none px-4 sm:px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 ${
                     selectedBatch === batch
-                      ? "bg-[#7c0014] text-white shadow-lg transform scale-[1.02]"
+                      ? "bg-[#4338a0] text-white shadow-lg transform scale-[1.02]"
                       : "text-gray-500 hover:text-gray-800 hover:bg-gray-200/50"
                   }`}
                 >
@@ -464,8 +494,8 @@ export default function ResultPage() {
 
           {/* Search Box */}
           <div className="flex flex-col gap-2 w-full lg:w-[400px]">
-            <span className="text-[10px] font-bold text-[#7c0014] uppercase tracking-[0.2em] ml-2">
-              Locate Student
+            <span className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] ml-2">
+              Student search
             </span>
             <div className="relative group">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -473,7 +503,7 @@ export default function ResultPage() {
               </div>
               <input
                 type="text"
-                placeholder="Search by Name or USN..."
+                placeholder="Name or USN"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-white border-2 border-gray-200 text-gray-900 text-base rounded-2xl block pl-12 p-3 transition-all outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-400/20 shadow-sm"
@@ -484,21 +514,21 @@ export default function ResultPage() {
       </section>
 
       {/* Main Page Content: Active Student Bar Chart & Academic Breakdown Display */}
-      {activeStudent && (
+      {activeStudent && currentData.includes(activeStudent) && (
         <section ref={analyticsSectionRef} className="container mx-auto px-4 max-w-6xl mb-12 scroll-mt-6">
           <div className="bg-white rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden p-6 md:p-8 space-y-6">
             {/* Active Student Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-6">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-[#7c0014] text-white rounded-2xl flex items-center justify-center font-black text-2xl shadow-md">
+                <div className="w-14 h-14 bg-[#4338a0] text-white rounded-2xl flex items-center justify-center font-black text-2xl shadow-md">
                   {activeStudent.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-black uppercase tracking-wider bg-orange-50 text-orange-600 border border-orange-200 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-muted text-muted-foreground border border-border px-2.5 py-0.5 rounded-full">
                       USN: {activeStudent.usn}
                     </span>
-                    <span className="text-[10px] font-black uppercase tracking-wider bg-red-50 text-[#7c0014] border border-red-100 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-red-50 text-primary border border-red-100 px-2.5 py-0.5 rounded-full">
                       MCA {selectedBatch}
                     </span>
                   </div>
@@ -510,13 +540,14 @@ export default function ResultPage() {
 
             </div>
 
+            <ResultPanels student={transitionBatch ? activeStudentPlacement ?? undefined : undefined} staff={staff}>
             {/* Academic Breakdown & Bar Chart Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Main Performance Analytics Bar Chart FIRST (lg:col-span-2) */}
               <div className="lg:col-span-2 bg-white p-5 sm:p-6 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-black text-lg text-gray-900 flex items-center gap-2">
-                    <BarChart3 className="w-5 h-5 text-orange-500" /> Performance Visual Analytics — {chartSem.toUpperCase()}
+                    <BarChart3 className="w-5 h-5 text-orange-500" /> Semester marks · {chartSem.toUpperCase()}
                   </h3>
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
                     {activeStudent.name}
@@ -542,7 +573,7 @@ export default function ResultPage() {
                             onClick={() => setChartSem(semKey)}
                             className={`px-2 py-1 text-[10px] font-black rounded-md transition-colors ${
                               chartSem === semKey
-                                ? "bg-[#7c0014] text-white"
+                                ? "bg-[#4338a0] text-white"
                                 : "bg-white text-gray-500 hover:text-gray-900 border border-gray-200"
                             }`}
                           >
@@ -585,7 +616,7 @@ export default function ResultPage() {
                                   </span>
                                 </>
                               ) : (
-                                <span className="text-gray-400 font-bold italic">N/A</span>
+                                <span className="text-gray-400 font-bold italic">{transitionBatch ? "Pending" : "N/A"}</span>
                               )}
                             </div>
                           </div>
@@ -600,7 +631,7 @@ export default function ResultPage() {
                   const stats = chartSem === "sem1" ? sem1Stats : chartSem === "sem2" ? sem2Stats : chartSem === "sem3" ? sem3Stats : sem4Stats;
                   if (!stats) return null;
                   return (
-                    <div className="mt-4 p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-[#7c0014]">
+                    <div className="mt-4 p-3 bg-red-50/80 rounded-xl border border-red-100 flex items-center justify-between text-xs font-bold text-primary">
                       <span>{chartSem.toUpperCase()} Aggregate</span>
                       <span className="font-black text-sm">
                         {stats.obtained} / {stats.totalMax} ({stats.percentage}%)
@@ -610,6 +641,7 @@ export default function ResultPage() {
                 })()}
               </div>
             </div>
+            </ResultPanels>
           </div>
         </section>
       )}
@@ -618,10 +650,10 @@ export default function ResultPage() {
       <section className="container mx-auto px-4 max-w-6xl">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#7c0014]" /> Student Roster ({filteredData.length})
+            <Users className="w-5 h-5 text-primary" /> Student Roster ({filteredData.length})
           </h3>
           <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-            Click any student card to view results & bar chart
+            Select a student to view results
           </span>
         </div>
 
@@ -646,16 +678,16 @@ export default function ResultPage() {
                       onClick={() => handleSelectActiveStudent(student)}
                       className={`rounded-3xl p-6 border shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between ${
                         isActive
-                          ? "bg-white border-[#7c0014] ring-2 ring-[#7c0014]/20 shadow-md"
+                          ? "bg-white border-primary ring-2 ring-[#4338a0]/20 shadow-md"
                           : "bg-white border-gray-200"
                       }`}
                     >
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#7c0014]/5 to-transparent rounded-bl-full pointer-events-none" />
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#4338a0]/5 to-transparent rounded-bl-full pointer-events-none" />
 
                       <div className="flex flex-col h-full gap-4">
                         <div className="flex items-start justify-between">
                           <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-xl shadow-sm border transition-colors ${
-                            isActive ? "bg-[#7c0014] text-white border-[#7c0014]" : "bg-red-50 text-[#7c0014] border-red-100/50 group-hover:bg-[#7c0014] group-hover:text-white"
+                            isActive ? "bg-[#4338a0] text-white border-primary" : "bg-red-50 text-primary border-red-100/50 group-hover:bg-[#4338a0] group-hover:text-white"
                           }`}>
                             {(student.name || "S").charAt(0).toUpperCase()}
                           </div>
@@ -666,7 +698,7 @@ export default function ResultPage() {
 
                         <div className="flex-1 mt-2">
                           <h3 className={`text-xl font-extrabold transition-colors leading-tight mb-1 ${
-                            isActive ? "text-[#7c0014]" : "text-gray-900 group-hover:text-[#7c0014]"
+                            isActive ? "text-primary" : "text-gray-900 group-hover:text-primary"
                           }`}>
                             {student.name}
                           </h3>
@@ -680,7 +712,7 @@ export default function ResultPage() {
                           <div className="flex -space-x-1">
                             {(["sem1", "sem2", "sem3", "sem4"] as const).map((s) => {
                               const semObj = student[s];
-                              const hasData = semObj && typeof semObj === "object" && Object.keys(semObj).length > 0;
+                              const hasData = semObj && typeof semObj === "object" && Object.values(semObj).some(mark => typeof mark === "number");
                               return (
                                 <div
                                   key={s}
@@ -693,7 +725,7 @@ export default function ResultPage() {
                               );
                             })}
                           </div>
-                          <div className="flex items-center text-[#7c0014] font-bold text-sm gap-1 group-hover:translate-x-1 transition-transform">
+                          <div className="flex items-center text-primary font-bold text-sm gap-1 group-hover:translate-x-1 transition-transform">
                             {isActive ? "Active View" : "View Results"} <ChevronRight className="w-4 h-4" />
                           </div>
                         </div>
@@ -705,7 +737,7 @@ export default function ResultPage() {
             ) : (
               <div className="py-20 flex flex-col items-center justify-center text-center bg-white/60 backdrop-blur-xl rounded-3xl border border-gray-200/50 shadow-sm mx-auto">
                 <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6 shadow-inner pointer-events-none">
-                  <div className="text-4xl">🗂️</div>
+                  <Search size={28} aria-hidden="true" />
                 </div>
                 <h3 className="text-2xl font-black text-gray-800 mb-3">No Records Found</h3>
                 <p className="text-gray-500 font-medium max-w-sm px-6 leading-relaxed">

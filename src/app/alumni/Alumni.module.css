@@ -1,0 +1,13 @@
+.page { min-height: 100%; background: linear-gradient(145deg, #f8fafc, #eef6f7); padding: clamp(2rem, 6vw, 5rem) 1rem clamp(4rem, 8vw, 7rem); color: #172033; }
+.hero, .card { width: min(100%, 1220px); margin-inline: auto; }
+.hero { margin-bottom: 2rem; }
+.eyebrow, .label { color: #197f87; font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.hero h1 { margin-top: .55rem; font-size: clamp(2.2rem, 6vw, 4.5rem); letter-spacing: -.06em; }
+.intro { margin-top: .65rem; color: #64748b; font-size: 1.05rem; }
+.card { display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; border: 1px solid #d7e2e6; border-radius: 1.5rem; background: #fff; box-shadow: 0 20px 50px rgba(23, 32, 51, .1); }
+.imageFrame { position: relative; min-height: 430px; background: #dbe7ea; }
+.imageFrame img { object-fit: contain; padding: 1rem; }
+.copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.copy h2 { margin-top: .5rem; font-size: clamp(1.5rem, 3vw, 2.35rem); letter-spacing: -.04em; }
+.caption { display: grid; gap: 1rem; margin-top: 1.25rem; color: #475569; font-size: .98rem; line-height: 1.75; }
+@media (max-width: 850px) { .card { grid-template-columns: 1fr; } .imageFrame { min-height: min(68vw, 480px); } }

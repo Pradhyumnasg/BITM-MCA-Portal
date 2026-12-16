@@ -14,25 +14,25 @@ import Link from 'next/link'
 
 export default function NirvanaPage() {
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-32">
+    <div className="min-h-screen bg-background pb-32">
       
       {/* Background Decor */}
       <div className="fixed inset-0 pointer-events-none opacity-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_#7c0014_0%,_transparent_40%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,_#4338a0_0%,_transparent_40%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,_#f97316_0%,_transparent_40%)]" />
       </div>
 
       {/* Navigation & Header Section */}
-      <section className="relative pt-32 pb-24 border-b border-gray-200 overflow-hidden bg-[#FFE5B4] shadow-sm">
+      <section className="portal-masthead relative pt-32 pb-24 border-b border-gray-200 overflow-hidden bg-background shadow-sm">
         <div className="container mx-auto px-4 relative z-10 text-center">
           
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#7c0014]/5 backdrop-blur-md rounded-full border border-[#7c0014]/10 mb-8"
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#4338a0]/5 backdrop-blur-md rounded-full border border-primary/10 mb-8"
           >
-            <Moon className="h-4 w-4 text-[#7c0014]" />
-            <span className="text-xs font-bold text-[#7c0014] uppercase tracking-widest italic tracking-tighter">Nirvana (Peace & Wellness Club)</span>
+            <Moon className="h-4 w-4 text-primary" />
+            <span className="text-xs font-bold text-primary uppercase tracking-widest italic tracking-tighter">Nirvana (Peace & Wellness Club)</span>
           </motion.div>
           
           <motion.h1
@@ -58,11 +58,11 @@ export default function NirvanaPage() {
 
       {/* Status Section */}
       <section className="container mx-auto px-4 mt-20 relative z-20">
-        <div className="max-w-4xl mx-auto text-center py-20 bg-[#FFE5B4] rounded-[50px] border border-gray-100 shadow-[0_30px_60px_rgba(0,0,0,0.05)] overflow-hidden relative group">
+        <div className="max-w-4xl mx-auto text-center py-20 bg-background rounded-[50px] border border-gray-100 shadow-[0_30px_60px_rgba(0,0,0,0.05)] overflow-hidden relative group">
            
            {/* Visual Decor for Empty State */}
            <div className="absolute -top-24 -right-24 h-64 w-64 bg-orange-500/5 rounded-full blur-3xl group-hover:bg-orange-500/10 transition-colors duration-700" />
-           <div className="absolute -bottom-24 -left-24 h-64 w-64 bg-[#7c0014]/5 rounded-full blur-3xl group-hover:bg-[#7c0014]/10 transition-colors duration-700" />
+           <div className="absolute -bottom-24 -left-24 h-64 w-64 bg-[#4338a0]/5 rounded-full blur-3xl group-hover:bg-[#4338a0]/10 transition-colors duration-700" />
 
            <div className="relative z-10 space-y-12 px-8">
               
@@ -72,7 +72,7 @@ export default function NirvanaPage() {
                 transition={{ type: "spring", damping: 12 }}
                 className="flex justify-center"
               >
-                  <div className="p-10 bg-[#FFE5B4] rounded-full shadow-inner border border-gray-100 flex items-center justify-center group/icon relative">
+                  <div className="p-10 bg-background rounded-full shadow-inner border border-gray-100 flex items-center justify-center group/icon relative">
                      <Wind className="h-20 w-20 text-gray-200 group-hover/icon:scale-110 transition-transform duration-500" />
                      <Sparkles className="h-8 w-8 text-orange-500 absolute top-8 right-8 animate-pulse" />
                   </div>
@@ -85,7 +85,7 @@ export default function NirvanaPage() {
                    transition={{ delay: 0.3 }}
                    className="text-3xl md:text-5xl font-black text-gray-900 uppercase italic tracking-tighter"
                  >
-                   Event Not Yet <span className="text-[#7c0014]">Occurred</span>
+                   Event Not Yet <span className="text-primary">Occurred</span>
                  </motion.h2>
 
                  <motion.p
@@ -105,11 +105,11 @@ export default function NirvanaPage() {
                 transition={{ delay: 0.5 }}
                 className="flex flex-wrap items-center justify-center gap-6 pt-4"
               >
-                 <div className="flex items-center gap-3 px-6 py-3 bg-[#FFE5B4] rounded-2xl border border-gray-100">
+                 <div className="flex items-center gap-3 px-6 py-3 bg-background rounded-2xl border border-gray-100">
                     <Calendar className="h-4 w-4 text-orange-500" />
                     <span className="text-xs font-bold text-gray-600 uppercase tracking-widest">Enroute 2026</span>
                  </div>
-                 <div className="flex items-center gap-3 px-6 py-3 bg-[#FFE5B4] rounded-2xl border border-gray-100">
+                 <div className="flex items-center gap-3 px-6 py-3 bg-background rounded-2xl border border-gray-100">
                     <Clock className="h-4 w-4 text-orange-500" />
                     <span className="text-xs font-bold text-gray-600 uppercase tracking-widest">Coming Soon</span>
                  </div>
@@ -120,7 +120,7 @@ export default function NirvanaPage() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
               >
-                 <button className="px-10 py-5 bg-[#7c0014] text-white font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-orange-500 transition-all shadow-xl flex items-center justify-center gap-3 mx-auto group/btn">
+                 <button className="px-10 py-5 bg-[#4338a0] text-white font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-orange-500 transition-all shadow-xl flex items-center justify-center gap-3 mx-auto group/btn">
                     <Bell className="h-4 w-4 group-hover/btn:rotate-12 transition-transform" /> Notify me about Nirvana events
                  </button>
               </motion.div>
@@ -132,7 +132,7 @@ export default function NirvanaPage() {
       <section className="container mx-auto px-4 mt-32 text-center">
          <Link 
            href="/events" 
-           className="inline-flex items-center gap-2 text-gray-400 hover:text-[#7c0014] transition-colors text-xs font-black uppercase tracking-[0.3em]"
+           className="inline-flex items-center gap-2 text-gray-400 hover:text-primary transition-colors text-xs font-black uppercase tracking-[0.3em]"
          >
            <ArrowLeft className="h-4 w-4" /> Return to Forums
          </Link>

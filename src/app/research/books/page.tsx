@@ -1,4 +1,5 @@
 'use client'
+import { ArchiveFilters } from '@/components/ArchiveFilters'
 
 import { useState } from 'react'
 import { BookOpen, ExternalLink, Calendar, Search, Globe, Bookmark } from 'lucide-react'
@@ -69,7 +70,7 @@ export default function BooksPage() {
     .map((group: any) => ({
       ...group,
       books: group.books.filter((b: any) =>
-        b.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        b.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         group.faculty.toLowerCase().includes(searchTerm.toLowerCase()) ||
         b.isbn.toLowerCase().includes(searchTerm.toLowerCase())
       )
@@ -77,10 +78,10 @@ export default function BooksPage() {
     .filter((group: any) => group.books.length > 0)
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] pb-20 font-sans">
-      
+    <div className="min-h-screen bg-background pb-20 font-sans">
+
       {/* Hero Header */}
-      <section className="bg-[#7c0014] pt-20 pb-28 relative overflow-hidden text-center">
+      <section className="portal-masthead bg-[#4338a0] pt-20 pb-28 relative overflow-hidden text-center">
         <div className="container mx-auto px-4 relative z-10">
           <span className="inline-block px-3 py-1 bg-white/10 text-orange-300 text-xs font-black uppercase tracking-widest rounded-full mb-4 border border-white/20">
             Authored Books & Textbooks
@@ -96,38 +97,8 @@ export default function BooksPage() {
 
       {/* Controls Bar */}
       <section className="container mx-auto px-4 max-w-6xl -mt-8 relative z-20">
-        <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-4 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          
-          {/* Year Buttons */}
-          <div className="flex bg-gray-100 p-1 rounded-2xl border border-gray-200">
-            {["2025-26", "2024-25", "2023-24"].map((year) => (
-              <button
-                key={year}
-                onClick={() => setSelectedYear(year)}
-                className={`py-2 px-5 rounded-xl font-black text-xs uppercase tracking-wider transition-all ${
-                  selectedYear === year 
-                    ? "bg-[#7c0014] text-white shadow-md" 
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                {year}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Box */}
-          <div className="relative w-full md:w-[350px]">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <input
-              type="text"
-              placeholder="Search book title, ISBN, author..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7c0014]/20 text-xs font-bold text-gray-900"
-            />
-          </div>
-
-        </div>
+        <ArchiveFilters years={["2025-26", "2024-25", "2023-24"]} year={selectedYear} onYearChange={setSelectedYear}
+          query={searchTerm} onQueryChange={setSearchTerm} placeholder="Search book title, ISBN, author..." />
       </section>
 
       {/* Books List */}

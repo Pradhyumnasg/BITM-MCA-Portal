@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar, CalendarDays, BookOpen, Clock, ChevronRight } from 'lucide-react'
@@ -146,75 +147,92 @@ const eventsData = {
   ],
   "2026": [
     {
-      semester: "MCA II Semester. A.Y 2025-26 (EVEN SEMESTER)",
+      semester: "2026–28 batch · MCA Semester 1 · A.Y. 2026–27 (Odd semester)",
       events: [
-        { name: "Commencement of Classes", date: "01/04/26", type: "academic" },
-        { name: "Python Training", date: "06/04/26", type: "event" },
-        { name: "I.A Tests", date: "08/06/26 to 22/07/26", type: "exam" },
-        { name: "1st I.A", date: "08/06/26 to 13/06/26", type: "exam" },
-        { name: "2nd I.A", date: "16/07/26 to 22/07/26", type: "exam" },
-        { name: "AATS", date: "25/05/26 to 11/07/26", type: "exam" },
-        { name: "AAT-1", date: "25/05/26 to 30/05/26", type: "exam" },
-        { name: "AAT-2", date: "22/06/26 to 27/06/26", type: "exam" },
-        { name: "AAT-2", date: "06/07/26 to 11/07/26", type: "exam" },
-        { name: "Faculty Feedback", date: "20/06/26", type: "academic" },
-        { name: "Course Exit Survey", date: "25/07/26", type: "academic" },
-        { name: "Freezing", date: "25/07/26", type: "academic" },
-        { name: "GOOD FRIDAY", date: "03/04/26", type: "holiday" },
-        { name: "DR. B.R. AMBEDKAR JAYANTHI", date: "14/04/26", type: "holiday" },
-        { name: "BASAVA JAYANTHI", date: "20/04/26", type: "holiday" },
-        { name: "LABOUR DAY", date: "01/05/26", type: "holiday" },
-        { name: "BAKRID", date: "28/05/26", type: "holiday" },
-        { name: "MOHARAM LAST DAY", date: "26/06/26", type: "holiday" },
+        { name: "Orientation programme", date: "12–20 Nov 2026", type: "event" },
+        { name: "Commencement of classes", date: "23 Nov 2026", type: "academic" },
+        { name: "Kanakadasa Jayanthi", date: "27 Nov 2026", type: "holiday" },
+        { name: "T1 completion deadline", date: "8 Dec 2026", type: "academic" },
+        { name: "First review meeting", date: "12 Dec 2026", type: "event" },
+        { name: "T2 completion deadline", date: "23 Dec 2026", type: "academic" },
+        { name: "Christmas", date: "25 Dec 2026", type: "holiday" },
+        { name: "Second review meeting", date: "29 Dec 2026", type: "event" },
+        { name: "First IA test", date: "4–9 Jan 2027", type: "exam" },
+        { name: "Makar Sankranti", date: "14 Jan 2027", type: "holiday" },
+        { name: "Faculty feedback", date: "15 Jan 2027", type: "academic" },
+        { name: "T3 completion deadline", date: "18 Jan 2027", type: "academic" },
+        { name: "Third review meeting", date: "22 Jan 2027", type: "event" },
+        { name: "Department parents meet", date: "23 Jan 2027", type: "event" },
+        { name: "Republic Day", date: "26 Jan 2027", type: "holiday" },
+        { name: "T4 completion deadline", date: "2 Feb 2027", type: "academic" },
+        { name: "Fourth review meeting", date: "8 Feb 2027", type: "event" },
+        { name: "T5 completion deadline", date: "17 Feb 2027", type: "academic" },
+        { name: "Second IA test", date: "22–27 Feb 2027", type: "exam" },
+        { name: "Compensatory test", date: "1–3 Mar 2027", type: "exam" },
+        { name: "Course exit survey", date: "5 Mar 2027", type: "academic" },
+        { name: "Maha Shivaratri", date: "6 Mar 2027", type: "holiday" },
       ],
       keyDates: {
         iaTests: [
-          { name: "1st I.A Test", date: "08/06/26 to 13/06/26", marks: "19/06/2026" },
-          { name: "2nd I.A Test", date: "16/07/26 to 22/07/26", marks: "23/07/2026" }
+          { name: "First IA test", date: "4–9 Jan 2027", marks: "15 Jan 2027" },
+          { name: "Second IA test", date: "22–27 Feb 2027", marks: "1 Mar 2027" },
         ],
-        compensatoryTest: "23/07/2026 & 24/07/2026",
-        parentsMeet: "27/06/2026",
+        compensatoryTest: "1–3 Mar 2027",
+        parentsMeet: "23 Jan 2027",
         summary: [
-          { label: "Term Commencement", date: "01/04/2026" },
-          { label: "No. of Working Days", date: "94 days" },
-          { label: "Course Exit Survey", date: "25/07/2026" },
-          { label: "Freezing", date: "25/07/2026" }
-        ]
-      }
+          { label: "Term commencement", date: "12 Nov 2026" },
+          { label: "Last working day", date: "5 Mar 2027" },
+          { label: "Working days", date: "87" },
+          { label: "Final practical exams", date: "10–13 Mar 2027" },
+          { label: "Final theory exams", date: "15–27 Mar 2027" },
+          { label: "Even semester begins", date: "29 Mar 2027" },
+        ],
+      },
+      workingWeeks: [
+        ["12–15 Nov", 3], ["16–22 Nov", 5], ["23–29 Nov", 5], ["30 Nov–6 Dec", 5],
+        ["7–13 Dec", 6], ["14–20 Dec", 5], ["21–27 Dec", 5], ["28 Dec–3 Jan", 5],
+        ["4–10 Jan", 6], ["11–17 Jan", 4], ["18–24 Jan", 6], ["25–31 Jan", 5],
+        ["1–7 Feb", 5], ["8–14 Feb", 6], ["15–21 Feb", 5], ["22–28 Feb", 6], ["1–7 Mar", 5],
+      ],
     },
     {
-      semester: "MCA IV Semester. A.Y 2025-26 (EVEN SEMESTER)",
+      semester: "MCA Semester 3 · A.Y. 2026–27 (Odd semester)",
+      image: "/review-files/documents/mca-semester-3-calendar-2026-27.jpg",
       events: [
-        { name: "Commencement of Classes", date: "02/02/26", type: "academic" },
-        { name: "1st I.A", date: "16/03/26", type: "exam" },
-        { name: "2nd I.A", date: "04/05/26", type: "exam" },
-        { name: "AAT-1", date: "13/03/26", type: "exam" },
-        { name: "AAT-2", date: "10/04/26", type: "exam" },
-        { name: "AAT-3", date: "30/04/26", type: "exam" },
-        { name: "Faculty Feedback", date: "28/03/26", type: "academic" },
-        { name: "UGADI", date: "19/03/2026", type: "holiday" },
-        { name: "KUTUB A RAMZAN", date: "21/03/2026", type: "holiday" },
-        { name: "MAHAVEER JAYANTHI", date: "31/03/2026", type: "holiday" },
-        { name: "GOOD FRIDAY", date: "03/04/2026", type: "holiday" },
-        { name: "Dr.B.R.AMBEDKAR JAYANTHI", date: "14/04/2026", type: "holiday" },
-        { name: "BASAVA JAYANTHI", date: "20/04/2026", type: "holiday" },
-        { name: "LABOUR DAY", date: "01/05/2026", type: "holiday" },
-        { name: "COURSE EXIT SURVEY", date: "16/05/26", type: "academic" }
+        { name: "Commencement of classes", date: "27 Aug 2026", type: "academic" },
+        { name: "Varasiddi Vinayaka Vrata", date: "14 Sep 2026", type: "holiday" },
+        { name: "AAT-1", date: "28–30 Sep 2026", type: "exam" },
+        { name: "Gandhi Jayanthi", date: "2 Oct 2026", type: "holiday" },
+        { name: "Mahalaya Amavasya", date: "10 Oct 2026", type: "holiday" },
+        { name: "First IA test", date: "15–17 Oct 2026", type: "exam" },
+        { name: "Mahanavami and Ayudha Pooja", date: "20 Oct 2026", type: "holiday" },
+        { name: "Vijayadashami", date: "21 Oct 2026", type: "holiday" },
+        { name: "Faculty feedback", date: "24 Oct 2026", type: "academic" },
+        { name: "AAT-2", date: "26–28 Oct 2026", type: "exam" },
+        { name: "Balipadyami, Deepavali", date: "10 Nov 2026", type: "holiday" },
+        { name: "AAT-3", date: "23–25 Nov 2026", type: "exam" },
+        { name: "Kanakadasa Jayanthi", date: "27 Nov 2026", type: "holiday" },
+        { name: "Second IA test", date: "5–8 Dec 2026", type: "exam" },
+        { name: "Course exit survey", date: "11 Dec 2026", type: "academic" },
       ],
       keyDates: {
         iaTests: [
-          { name: "1st I.A Test", date: "16/03/26", marks: "20/03/2026" },
-          { name: "2nd I.A Test", date: "04/05/26", marks: "07/05/2026" }
+          { name: "First IA test", date: "15–17 Oct 2026", marks: "23 Oct 2026" },
+          { name: "Second IA test", date: "5–8 Dec 2026", marks: "9 Dec 2026" },
         ],
-        compensatoryTest: "11/05/2026",
-        parentsMeet: "11/04/2026",
+        compensatoryTest: "9–10 Dec 2026",
+        parentsMeet: "7 Nov 2026",
         summary: [
-          { label: "Term Commencement", date: "02/02/2026" },
-          { label: "Last working Day", date: "16/05/2026" },
-          { label: "Commencement of Exams", date: "25/05/26" }
-        ]
-      }
-    }
+          { label: "Term commencement", date: "27 Aug 2026" },
+          { label: "Last working day", date: "12 Dec 2026" },
+          { label: "Working days", date: "82" },
+          { label: "Final practical exams", date: "21 Dec 2026" },
+          { label: "Final theory exams", date: "28 Dec 2026" },
+          { label: "Next semester begins", date: "18 Jan 2027" },
+        ],
+      },
+    },
+
   ]
 };
 
@@ -239,10 +257,10 @@ const getEventIcon = (type: string) => {
 };
 
 export default function CurriculumEvents() {
-  const [activeYear, setActiveYear] = useState<"2024" | "2025" | "2026">("2025");
+  const [activeYear, setActiveYear] = useState<"2024" | "2025" | "2026">("2026");
 
   return (
-    <div className="min-h-screen bg-[#FFE5B4] text-gray-900 pt-24 px-4 sm:px-6 lg:px-8 pb-20">
+    <div className="min-h-screen bg-background text-gray-900 pt-24 px-4 sm:px-6 lg:px-8 pb-20">
       <div className="max-w-7xl mx-auto space-y-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -251,7 +269,7 @@ export default function CurriculumEvents() {
           className="text-center"
         >
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 mb-4">
-            Curriculum <span className="text-[#7c0014]">Event Calendar</span>
+            Curriculum <span className="text-primary">Event Calendar</span>
           </h1>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto font-medium">
             Academic Calendar & Important Dates
@@ -266,8 +284,8 @@ export default function CurriculumEvents() {
               onClick={() => setActiveYear(year)}
               className={`px-8 py-3 rounded-full font-bold transition-all duration-300 ${
                 activeYear === year
-                  ? 'bg-[#7c0014] text-white shadow-[0_8px_20px_rgba(124,0,20,0.3)]'
-                  : 'bg-white/60 text-gray-700 hover:bg-white hover:text-[#7c0014] border border-gray-300/50 hover:shadow-md'
+                  ? 'bg-[#4338a0] text-white shadow-[0_8px_20px_rgba(67,56,160,0.3)]'
+                  : 'bg-white/60 text-gray-700 hover:bg-white hover:text-primary border border-gray-300/50 hover:shadow-md'
               }`}
             >
               {year}
@@ -283,19 +301,25 @@ export default function CurriculumEvents() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
           >
             {eventsData[activeYear].map((semester, idx) => (
               <div 
                 key={idx}
-                className="bg-white/90 backdrop-blur-xl border border-gray-200/60 rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_40px_rgb(124,0,20,0.08)] hover:border-[#7c0014]/20 transition-all duration-500"
+                className="bg-white/90 backdrop-blur-xl border border-gray-200/60 rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_40px_rgb(67,56,160,0.08)] hover:border-primary/20 transition-all duration-500"
               >
-                <div className="p-6 border-b border-gray-200/80 bg-gradient-to-r from-[#7c0014]/5 to-transparent">
-                  <h3 className="text-xl font-bold text-[#7c0014] leading-tight">
+                <div className="p-6 border-b border-gray-200/80 bg-gradient-to-r from-[#4338a0]/5 to-transparent">
+                  <h3 className="text-xl font-bold text-primary leading-tight">
                     {semester.semester}
                   </h3>
                 </div>
                 
+                {"image" in semester && semester.image && (
+                  <a href={semester.image} target="_blank" rel="noreferrer" className="block px-6 pt-6 text-sm font-semibold text-primary">
+                    <Image src={semester.image} alt="Signed MCA Semester 3 academic calendar for 2026–27" width={855} height={1280} className="mb-2 h-56 w-full rounded-lg border bg-gray-50 object-contain" />
+                    Open full-size calendar
+                  </a>
+                )}
                 <div className="p-6 space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar">
                   {semester.events.map((event, eIdx) => (
                     <motion.div
@@ -322,18 +346,29 @@ export default function CurriculumEvents() {
                 {/* Key Dates Table Section */}
                 {semester.keyDates && (
                   <div className="bg-gray-50 p-6 border-t border-gray-200">
-                    <h4 className="text-[#7c0014] font-extrabold mb-4 uppercase tracking-wider text-sm flex items-center gap-2">
+                    <h4 className="text-primary font-extrabold mb-4 uppercase tracking-wider text-sm flex items-center gap-2">
                        <CalendarDays className="w-4 h-4" /> Term Details & Tests
                     </h4>
                     
                     <div className="space-y-4">
+                      {"workingWeeks" in semester && semester.workingWeeks && (
+                        <details className="rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-800">
+                          <summary className="cursor-pointer font-semibold">Weekly working days</summary>
+                          <table className="mt-3 w-full text-left">
+                            <thead><tr><th scope="col">Week</th><th scope="col">Dates</th><th scope="col">Days</th></tr></thead>
+                            <tbody>{semester.workingWeeks.map(([dates, days], week) => (
+                              <tr key={dates}><th scope="row">{week + 1}</th><td>{dates}</td><td>{days}</td></tr>
+                            ))}</tbody>
+                          </table>
+                        </details>
+                      )}
                       {semester.keyDates.iaTests && semester.keyDates.iaTests.length > 0 && (
                         <div className="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm">
                           <table className="w-full text-left text-sm">
-                            <thead className="bg-[#7c0014]/10 text-[#7c0014]">
+                            <thead className="bg-[#4338a0]/10 text-primary">
                               <tr>
-                                <th className="p-3 font-bold border-b border-[#7c0014]/20">I.A. TESTS</th>
-                                <th className="p-3 font-bold border-l border-b border-[#7c0014]/20 bg-[#7c0014]/15">Marks entry</th>
+                                <th className="p-3 font-bold border-b border-primary/20">I.A. TESTS</th>
+                                <th className="p-3 font-bold border-l border-b border-primary/20 bg-[#4338a0]/15">Marks entry</th>
                               </tr>
                             </thead>
                             <tbody className="text-gray-700 divide-y divide-gray-100">
@@ -343,7 +378,7 @@ export default function CurriculumEvents() {
                                      <span className="text-gray-900 font-bold mr-2">{t.name}</span>
                                      <span className="text-gray-600 text-xs sm:text-sm block sm:inline mt-1 sm:mt-0">{t.date}</span>
                                    </td>
-                                   <td className="p-3 text-[#7c0014] font-semibold">{t.marks}</td>
+                                   <td className="p-3 text-primary font-semibold">{t.marks}</td>
                                  </tr>
                                ))}
                             </tbody>
@@ -370,7 +405,7 @@ export default function CurriculumEvents() {
                            {semester.keyDates.summary.map((sum: any, sid: number) => (
                              <div key={sid} className="flex justify-between items-center text-sm border-b border-gray-100 pb-2 last:border-0 last:pb-0">
                                <span className="text-gray-600 font-semibold">{sum.label}</span>
-                               <span className="font-extrabold text-[#7c0014] text-right">{sum.date}</span>
+                               <span className="font-extrabold text-primary text-right">{sum.date}</span>
                              </div>
                            ))}
                          </div>
@@ -406,11 +441,11 @@ export default function CurriculumEvents() {
           border-radius: 4px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(124, 0, 20, 0.2);
+          background: rgba(67, 56, 160, 0.2);
           border-radius: 4px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(124, 0, 20, 0.4);
+          background: rgba(67, 56, 160, 0.4);
         }
       `}</style>
     </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { firstSemester, commonCourses, tracks } from '@/data/syllabus-2026'
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BookOpen, Layers, Laptop, ShieldCheck, Cloud, Code, Database, ChevronRight, FileText, CheckCircle2 } from 'lucide-react'
@@ -63,7 +64,7 @@ const semesters = [
 const specializations = [
   {
     title: "AIML (A)",
-    icon: <Database className="w-6 h-6 text-[#7c0014]" />,
+    icon: <Database className="w-6 h-6 text-primary" />,
     courses: [
       { code: "MMCA311A", name: "Machine Learning" },
       { code: "MMCA311B", name: "Natural Language Processing" },
@@ -73,7 +74,7 @@ const specializations = [
   },
   {
     title: "DATA SCIENCE & ANALYTICS (B)",
-    icon: <Laptop className="w-6 h-6 text-[#7c0014]" />,
+    icon: <Laptop className="w-6 h-6 text-primary" />,
     courses: [
       { code: "MMCB311A", name: "Data Mining & Warehousing" },
       { code: "MMCB311B", name: "Big Data Analytics" },
@@ -83,7 +84,7 @@ const specializations = [
   },
   {
     title: "SECURITY (C)",
-    icon: <ShieldCheck className="w-6 h-6 text-[#7c0014]" />,
+    icon: <ShieldCheck className="w-6 h-6 text-primary" />,
     courses: [
       { code: "MMCC311A", name: "Ethical Hacking" },
       { code: "MMCC311B", name: "Cyber Security" },
@@ -93,7 +94,7 @@ const specializations = [
   },
   {
     title: "CLOUD COMPUTING (D)",
-    icon: <Cloud className="w-6 h-6 text-[#7c0014]" />,
+    icon: <Cloud className="w-6 h-6 text-primary" />,
     courses: [
       { code: "MMCD311A", name: "Cloud with AWS" },
       { code: "MMCD311B", name: "DevOps" },
@@ -127,11 +128,28 @@ const getTypeColor = (type: string) => {
   }
 };
 
+const batches = ["2026–28 batch", "2024 scheme"] as const;
+const syllabusPdf = "/review-files/documents/BITM-MCA-2026-SYLLABUS.pdf";
 export default function SchemeAndSyllabus() {
+  const [batch, setBatch] = useState(0);
   const [activeTab, setActiveTab] = useState<string>("sem1");
 
+  const [trackIndex, setTrackIndex] = useState(0);
+  const currentScheme = batch === 0;
+  const secondSemester = [...commonCourses, ...tracks[trackIndex].courses];
+  const semesterRows = currentScheme ? [
+    { id: "sem1", title: "I Semester", courses: firstSemester, note: "Additional Mathematics carries PP in the syllabus.", credits: firstSemester.reduce((total, course) => total + (typeof course.credits === "number" ? course.credits : 0), 0) },
+    { id: "sem2", title: "II Semester", courses: secondSemester, note: "Common courses and the selected specialization.", credits: secondSemester.reduce((total, course) => total + course.credits, 0) },
+  ] : semesters;
+  const trackCards = currentScheme ? tracks.map(track => ({ ...track, icon: <BookOpen className="w-6 h-6 text-primary" /> })) : specializations;
+
+  function selectBatch(index: number) {
+    if (batch !== index) setActiveTab("sem1");
+    setBatch(index);
+  }
+
   return (
-    <div className="min-h-screen bg-[#FFE5B4] text-gray-900 pt-24 px-4 sm:px-6 lg:px-8 pb-24 font-sans">
+    <div className="min-h-screen bg-background text-gray-900 pt-24 px-4 sm:px-6 lg:px-8 pb-24 font-sans">
       <div className="max-w-7xl mx-auto space-y-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -140,27 +158,44 @@ export default function SchemeAndSyllabus() {
           className="text-center"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 border border-gray-300 shadow-sm mb-6">
-            <Layers className="w-4 h-4 text-[#7c0014]" />
-            <span className="text-xs font-bold text-[#7c0014] tracking-widest uppercase">2024 Scheme & Syllabus</span>
+            <Layers className="w-4 h-4 text-primary" />
+            <span className="text-xs font-bold text-primary tracking-widest uppercase">Scheme &amp; Syllabus</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 mb-6">
-            MCA <span className="text-[#7c0014]">Curriculum Roadmap</span>
+            MCA <span className="text-primary">Curriculum Roadmap</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto font-medium leading-relaxed">
-            A comprehensive 80-credit structure implementing Outcome Based Education (OBE) and Choice Based Credit System (CBCS).
+            {batch === 0 ? "2026–28 batch · Semesters I and II" : "2024 scheme · 80 credits · Outcome Based Education (OBE) and Choice Based Credit System (CBCS)"}
           </p>
         </motion.div>
 
+        <div role="tablist" aria-label="Curriculum scheme" className="flex flex-wrap justify-center gap-3">
+          {batches.map((label, index) => (
+            <button key={label} type="button" role="tab" id={`batch-tab-${index}`}
+              aria-selected={batch === index} aria-controls={batch === index ? `batch-panel-${index}` : undefined} tabIndex={batch === index ? 0 : -1}
+              className={`rounded-xl border px-5 py-3 font-semibold ${batch === index ? "bg-primary text-primary-foreground" : "bg-card text-card-foreground"}`}
+              onClick={() => selectBatch(index)}
+              onKeyDown={event => {
+                const next = { ArrowRight: 1 - index, ArrowLeft: 1 - index, Home: 0, End: 1 }[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                selectBatch(next);
+                document.getElementById(`batch-tab-${next}`)?.focus();
+              }}>{label}</button>
+          ))}
+        </div>
+
+        <section id={`batch-panel-${batch}`} role="tabpanel" aria-labelledby={`batch-tab-${batch}`}>
         {/* Semesters & Specializations Navigation */}
         <div className="flex flex-wrap justify-center gap-3 mb-8">
-          {semesters.map((sem) => (
+          {semesterRows.map((sem) => (
             <button
               key={sem.id}
               onClick={() => setActiveTab(sem.id)}
               className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 ${
                 activeTab === sem.id
-                  ? 'bg-[#7c0014] text-white shadow-lg scale-105'
-                  : 'bg-white/60 text-gray-700 hover:bg-white hover:text-[#7c0014] border border-gray-300'
+                  ? 'bg-[#4338a0] text-white shadow-lg scale-105'
+                  : 'bg-white/60 text-gray-700 hover:bg-white hover:text-primary border border-gray-300'
               }`}
             >
               {sem.title}
@@ -170,8 +205,8 @@ export default function SchemeAndSyllabus() {
             onClick={() => setActiveTab('electives')}
             className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 ${
               activeTab === 'electives'
-                ? 'bg-[#7c0014] text-white shadow-lg scale-105'
-                : 'bg-white/60 text-gray-700 hover:bg-white hover:text-[#7c0014] border border-gray-300'
+                ? 'bg-[#4338a0] text-white shadow-lg scale-105'
+                : 'bg-white/60 text-gray-700 hover:bg-white hover:text-primary border border-gray-300'
             }`}
           >
             Specializations <ChevronRight className="w-4 h-4" />
@@ -183,7 +218,7 @@ export default function SchemeAndSyllabus() {
           <AnimatePresence mode="wait">
             
             {/* SEMESTERS RENDER LOGIC */}
-            {semesters.map((sem) => (
+            {semesterRows.map((sem) => (
               activeTab === sem.id && (
                 <motion.div
                   key={sem.id}
@@ -195,7 +230,7 @@ export default function SchemeAndSyllabus() {
                 >
                   <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-6 border-b border-gray-200">
                     <div>
-                      <h2 className="text-3xl font-extrabold text-[#7c0014] mb-2">{sem.title}</h2>
+                      <h2 className="text-3xl font-extrabold text-primary mb-2">{sem.title}</h2>
                       {sem.note && <p className="text-sm text-gray-600 font-medium bg-red-50 inline-block px-3 py-1 rounded-md mt-2 border border-red-100">{sem.note}</p>}
                     </div>
                     <div className="mt-4 md:mt-0 flex flex-col items-end">
@@ -204,13 +239,19 @@ export default function SchemeAndSyllabus() {
                     </div>
                   </div>
 
+                  {currentScheme && sem.id === "sem2" && <label className="mb-5 flex flex-wrap items-center gap-3 font-semibold">
+                    Specialization
+                    <select value={trackIndex} onChange={event => setTrackIndex(Number(event.target.value))} className="max-w-full rounded-lg border bg-white p-2">
+                      {tracks.map((track, index) => <option key={track.title} value={index}>{track.title}</option>)}
+                    </select>
+                  </label>}
                   <div className="overflow-x-auto rounded-2xl border border-gray-200">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="bg-[#7c0014]/5 text-[#7c0014]">
+                        <tr className="bg-[#4338a0]/5 text-primary">
                           <th className="p-4 font-bold border-b border-gray-200 w-24">Code</th>
                           <th className="p-4 font-bold border-b border-gray-200">Course Title</th>
-                          <th className="p-4 font-bold border-b border-gray-200 w-32 text-center">Type</th>
+                          <th className="p-4 font-bold border-b border-gray-200 w-32 text-center">{currentScheme ? "Hours/week (L:T:P:TW/SL)" : "Type"}</th>
                           <th className="p-4 font-bold border-b border-gray-200 w-24 text-center">Credits</th>
                         </tr>
                       </thead>
@@ -218,7 +259,7 @@ export default function SchemeAndSyllabus() {
                         {sem.courses.map((course, idx) => (
                           <tr key={idx} className="hover:bg-gray-50/50 transition-colors">
                             <td className="p-4 text-gray-500 font-mono text-sm font-semibold">{course.code}</td>
-                            <td className="p-4 text-gray-900 font-bold">{course.name}</td>
+                            <td className="p-4 text-gray-900 font-bold">{"page" in course ? <a href={`${syllabusPdf}#page=${course.page}`} target="_blank" rel="noreferrer" className="text-primary underline">{course.name}</a> : course.name}</td>
                             <td className="p-4 text-center">
                               <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold border ${getTypeColor(course.type)}`}>
                                 {course.type}
@@ -245,24 +286,24 @@ export default function SchemeAndSyllabus() {
                 className="p-8"
               >
                 <div className="mb-8 pb-6 border-b border-gray-200 flex flex-col items-center text-center">
-                  <h2 className="text-3xl font-extrabold text-[#7c0014] mb-3">Specializations & Electives</h2>
+                  <h2 className="text-3xl font-extrabold text-primary mb-3">{currentScheme ? "Specializations" : "Specializations & Electives"}</h2>
                   <p className="text-gray-600 font-medium max-w-2xl">
-                    In the 3rd Semester, students can opt for any three courses from one of the four prestigious specialization tracks listed below. The 4th Semester offers open professional electives.
+                    {currentScheme ? "Semester II offers three specialization tracks." : "In the 3rd Semester, students can opt for any three courses from one of the four prestigious specialization tracks listed below. The 4th Semester offers open professional electives."}
                   </p>
                 </div>
 
                 <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-                  <BookOpen className="text-[#7c0014] w-5 h-5" /> 3rd Semester Tracks
+                  <BookOpen className="text-primary w-5 h-5" /> {currentScheme ? "2nd Semester Tracks" : "3rd Semester Tracks"}
                 </h3>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                  {specializations.map((spec, idx) => (
-                    <div key={idx} className="bg-white border-2 border-gray-100 rounded-2xl p-6 hover:border-[#7c0014]/30 hover:shadow-lg transition-all duration-300">
+                  {trackCards.map((spec, idx) => (
+                    <div key={idx} className="bg-white border-2 border-gray-100 rounded-2xl p-6 hover:border-primary/30 hover:shadow-lg transition-all duration-300">
                        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
                          <div className="p-3 bg-red-50 rounded-xl">
                             {spec.icon}
                          </div>
-                         <h4 className="font-extrabold text-[#7c0014] uppercase tracking-wide">{spec.title}</h4>
+                         <h4 className="font-extrabold text-primary uppercase tracking-wide">{spec.title}</h4>
                        </div>
                        <ul className="space-y-3">
                          {spec.courses.map((course, cIdx) => (
@@ -270,7 +311,7 @@ export default function SchemeAndSyllabus() {
                               <CheckCircle2 className="w-5 h-5 text-gray-300 group-hover:text-green-500 transition-colors shrink-0 mt-0.5" />
                               <div>
                                 <span className="block text-xs font-mono text-gray-400 mb-0.5">{course.code}</span>
-                                <span className="block text-sm font-bold text-gray-800 group-hover:text-[#7c0014] transition-colors">{course.name}</span>
+                                <span className="block text-sm font-bold text-gray-800 group-hover:text-primary transition-colors">{course.name}</span>
                               </div>
                            </li>
                          ))}
@@ -279,14 +320,14 @@ export default function SchemeAndSyllabus() {
                   ))}
                 </div>
 
-                <div className="bg-[#7c0014]/5 border-2 border-[#7c0014]/10 rounded-2xl p-8">
-                  <h3 className="text-xl font-bold text-[#7c0014] mb-6 flex items-center gap-2">
+                {!currentScheme && <div className="bg-[#4338a0]/5 border-2 border-primary/10 rounded-2xl p-8">
+                  <h3 className="text-xl font-bold text-primary mb-6 flex items-center gap-2">
                     <FileText className="w-5 h-5" /> 4th Semester Professional Electives (MMC411X)
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {professionalElectives.map((elec, idx) => (
                       <div key={idx} className="bg-white border border-gray-200 p-4 rounded-xl flex items-center gap-3 hover:shadow-md transition-shadow">
-                        <div className="w-1.5 h-1.5 bg-[#7c0014] rounded-full shrink-0"/>
+                        <div className="w-1.5 h-1.5 bg-[#4338a0] rounded-full shrink-0"/>
                         <div>
                           <div className="text-xs font-mono text-gray-500">{elec.code}</div>
                           <div className="text-sm font-bold text-gray-900">{elec.name}</div>
@@ -294,13 +335,18 @@ export default function SchemeAndSyllabus() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </div>}
 
               </motion.div>
             )}
 
           </AnimatePresence>
         </div>
+          {currentScheme && <div className="mt-5 flex flex-wrap justify-center gap-5">
+            <a href={syllabusPdf} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">Open syllabus PDF</a>
+            <a href={syllabusPdf} download className="font-semibold text-primary underline">Download PDF</a>
+          </div>}
+        </section>
       </div>
     </div>
   )
