@@ -53,7 +53,7 @@ export const facultyRecords: FacultyRecord[] = [
     name: "Dr. Girish Kumar D",
     designation: "Professor & HOD",
     teachingExp: "18 Years",
-    email: "girishkumar@bitm.du.in",
+    email: "girishkumar@bitm.edu.in",
     image: "/faculty/girish-kumar.jpg",
     roleTag: "admin",
     journals: [

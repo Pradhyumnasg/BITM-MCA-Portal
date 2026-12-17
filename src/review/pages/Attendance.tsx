@@ -14,8 +14,9 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, PieChart, Pie, Cell, Legend
 import source from "@/review/data/ia-analysis.json";
 
 import { matchesPerformance, performanceFilters, type SubjectRecord } from "@/review/lib/ia-filters";
+import { excludedStudentUsns } from "@/review/lib/excluded-students";
 type Student = { usn: string; name: string; subjects: Record<string, SubjectRecord | undefined> };
-const students: Student[] = source.students.map(student => {
+const students: Student[] = source.students.filter(student => !excludedStudentUsns.has(student.usn)).map(student => {
   const subjects: Student["subjects"] = {};
   for (const [key, value] of Object.entries(student.subjects)) {
     if (!value) continue;
@@ -68,7 +69,7 @@ const Attendance = () => {
 
   return (
     <div className="min-h-screen">
-      <PageHeader number="03" title="Performance, in perspective." description="IA Performance & Analytics · Third semester · First internal assessment · 2026–27" />
+      <PageHeader number="05" title="Performance, in perspective." description="IA Performance & Analytics · Third semester · First internal assessment · 2026–27" />
       <div className="container mx-auto px-4 md:px-8 pb-14">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">Source: {source.source}</p>

@@ -13,7 +13,7 @@ export default function SyllabusCoverage() {
 
   return <div>
     {/* Hero Section */}
-    <PageHeader number="02" title="Syllabus Coverage" description={`Semester ${syllabusReport.semester} · Weekly report · ${syllabusReport.period}`} aside={<a className="btn-secondary gap-2" href={syllabusReport.sourceUrl} target="_blank" rel="noopener noreferrer">View source report<ArrowUpRight size={16} /></a>} />
+      <PageHeader number="04" title="Syllabus Coverage" description={`Semester ${syllabusReport.semester} · Weekly report · ${syllabusReport.period}`} aside={<a className="btn-secondary gap-2" href={syllabusReport.sourceUrl} target="_blank" rel="noopener noreferrer">View source report<ArrowUpRight size={16} /></a>} />
     {/* Content Section */}
     <section className="container px-4 md:px-8 pb-10 space-y-7">
       <div className="coverage-toolbar"><div><p className="eyebrow">Teaching progress</p><h2 className="text-2xl mt-2">Section {section} at a glance</h2></div><div className="segmented-control" role="group" aria-label="Select syllabus section">{["A", "B"].map(value => <button type="button" key={value} aria-pressed={section === value} onClick={() => setSection(value)}>Section {value}</button>)}</div></div>

@@ -1,4 +1,5 @@
 import report from "@/review/data/semester-one-t1.json";
+import { excludedStudentUsns } from "@/review/lib/excluded-students";
 
 export type Metric = "marks" | "attendance";
 
@@ -15,7 +16,7 @@ export function semesterOneAnalysis(metric: Metric) {
       ...subject,
       sections: report.sections.map(section => {
         const counts = bands.map(() => 0);
-        const students = section.students.map(student => ({ name: student.name, usn: student.usn, value: student[metric][i] }));
+        const students = section.students.filter(student => !excludedStudentUsns.has(student.usn)).map(student => ({ name: student.name, usn: student.usn, value: student[metric][i] }));
         const groups: typeof students[] = bands.map(() => []);
         let total = 0;
         let recorded = 0;
@@ -32,7 +33,7 @@ export function semesterOneAnalysis(metric: Metric) {
             groups[groups.length - 1].push(student);
           }
         }
-        return { name: section.name, size: section.students.length, counts, groups, students: students.filter(student => typeof student.value === "number"), recorded, mean: recorded ? total / recorded : null };
+        return { name: section.name, size: students.length, counts, groups, students: students.filter(student => typeof student.value === "number"), recorded, mean: recorded ? total / recorded : null };
       }),
     })),
   };

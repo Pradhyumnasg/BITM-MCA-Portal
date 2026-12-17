@@ -6,9 +6,6 @@ export default function SyllabusCoveragePage() {
   return <>
     <PageHeader number="02" title="Syllabus Coverage" description={`Weekly report · ${report.period} · A Sec and B Sec`} />
     <div className={styles.page}>
-      <section className={styles.note}>
-        <strong>Coverage rule applied:</strong> reported coverage below 20% is shown as 20%, with 80% remaining. Values above 20% remain unchanged.
-      </section>
       <div className={styles.sectionGrid}>
         {report.sections.map(section => {
           const average = section.rows.reduce((sum, row) => sum + row.covered, 0) / section.rows.length;

@@ -6,7 +6,7 @@ const facultyData = [
     name: "Dr. Girish Kumar D",
     designation: "Professor & HOD",
     teachingExp: "18 Years",
-    email: "girishkumar@bitm.du.in",
+    email: "girishkumar@bitm.edu.in",
     image: "/faculty/girish-kumar.jpg",
     website: "https://sites.google.com/view/drgirishkumard"
   },

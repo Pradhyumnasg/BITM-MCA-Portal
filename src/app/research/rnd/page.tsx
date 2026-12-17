@@ -11,15 +11,27 @@ import Link from 'next/link'
 export default function RndPage() {
   const [activeYear, setActiveYear] = React.useState<'ALL' | '2025-26' | '2024-25' | '2023-24'>('ALL')
 
+  const countsByYear = {
+    patents: { '2025-26': 3, '2024-25': 4, '2023-24': 1 },
+    journals: { '2025-26': 5, '2024-25': 2, '2023-24': 1 },
+    conferences: { '2025-26': 0, '2024-25': 3, '2023-24': 2 },
+    books: { '2025-26': 2, '2024-25': 1, '2023-24': 1 },
+    globalCertifications: { '2025-26': 6, '2024-25': 0, '2023-24': 0 },
+    nptel: { '2025-26': 9, '2024-25': 0, '2023-24': 0 },
+    workshops: { '2025-26': 4, '2024-25': 4, '2023-24': 1 },
+    outreach: { '2025-26': 4, '2024-25': 7, '2023-24': 1 },
+  } as const
+  const countFor = (values: Record<'2025-26' | '2024-25' | '2023-24', number>) =>
+    activeYear === 'ALL' ? Object.values(values).reduce((total, value) => total + value, 0) : values[activeYear]
   const auditSummary = [
-    { label: "Patents (Granted & Published)", count: 8, icon: ShieldCheck, color: "text-amber-700 bg-amber-50 border-amber-200", link: "/research/patent" },
-    { label: "Journal Publications", count: 8, icon: FileText, color: "text-red-700 bg-red-50 border-red-200", link: "/research/journal" },
-    { label: "Conference Publications", count: 5, icon: Layers, color: "text-orange-700 bg-orange-50 border-orange-200", link: "/research/conference" },
-    { label: "Book Publications", count: 4, icon: BookOpen, color: "text-indigo-700 bg-indigo-50 border-indigo-200", link: "/research/books" },
-    { label: "Global Certifications & Proctored", count: 5, icon: Award, color: "text-emerald-700 bg-emerald-50 border-emerald-200", link: "/research/certificates" },
-    { label: "NPTEL Certifications", count: 9, icon: GraduationCap, color: "text-blue-700 bg-blue-50 border-blue-200", link: "/research/certificates" },
-    { label: "Workshops & SDPs Organized", count: 5, icon: Sparkles, color: "text-purple-700 bg-purple-50 border-purple-200", link: "/research/fdp-sdp" },
-    { label: "Outreach & External Interaction", count: 13, icon: Users, color: "text-teal-700 bg-teal-50 border-teal-200", link: "/research/fdp-sdp" },
+    { label: "Patents (Granted & Published)", count: countFor(countsByYear.patents), icon: ShieldCheck, color: "text-amber-700 bg-amber-50 border-amber-200", link: "/research/patent" },
+    { label: "Journal Publications", count: countFor(countsByYear.journals), icon: FileText, color: "text-red-700 bg-red-50 border-red-200", link: "/research/journal" },
+    { label: "Conference Publications", count: countFor(countsByYear.conferences), icon: Layers, color: "text-orange-700 bg-orange-50 border-orange-200", link: "/research/conference" },
+    { label: "Book Publications", count: countFor(countsByYear.books), icon: BookOpen, color: "text-indigo-700 bg-indigo-50 border-indigo-200", link: "/research/books" },
+    { label: "Global Certifications & Proctored", count: countFor(countsByYear.globalCertifications), icon: Award, color: "text-emerald-700 bg-emerald-50 border-emerald-200", link: "/research/certificates" },
+    { label: "NPTEL Certifications", count: countFor(countsByYear.nptel), icon: GraduationCap, color: "text-blue-700 bg-blue-50 border-blue-200", link: "/research/certificates" },
+    { label: "Workshops & SDPs Organized", count: countFor(countsByYear.workshops), icon: Sparkles, color: "text-purple-700 bg-purple-50 border-purple-200", link: "/research/fdp-sdp" },
+    { label: "Outreach & External Interaction", count: countFor(countsByYear.outreach), icon: Users, color: "text-teal-700 bg-teal-50 border-teal-200", link: "/research/fdp-sdp" },
   ]
 
   return (

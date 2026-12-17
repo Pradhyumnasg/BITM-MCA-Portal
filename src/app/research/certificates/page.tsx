@@ -10,7 +10,8 @@ const certDataByYear: Record<string, { globalCerts: any[], nptelCerts: any[], pr
       {
         faculty: "Dr. Girish Kumar D",
         title: "AWS Cloud Practitioner",
-        date: "11th July 2025"
+        date: "11th July 2025",
+        link: "https://cp.certmetrics.com/amazon/en/public/verify/credential/83b7fc44f9064bd987fe04812c6024a6"
       },
       {
         faculty: "Dr. SDN Hayath Ali",

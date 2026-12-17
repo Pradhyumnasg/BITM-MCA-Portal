@@ -1,0 +1,10 @@
+[
+  {
+    "id": "conn_default_playground",
+    "name": "Local Analytical Playground (SQLite)",
+    "type": "sqlite",
+    "filePath": ":memory:",
+    "readOnly": false,
+    "createdAt": "2026-11-21T04:26:46.359Z"
+  }
+]
