@@ -21,7 +21,7 @@ export default function LegacyBrand() { return <>
             {/* College name — significantly larger with distinct spacing */}
             <div className="flex flex-col justify-center min-w-0 space-y-0.5 sm:space-y-1.5">
               <span className="font-black text-xs sm:text-xl md:text-3xl lg:text-4xl text-white tracking-wider uppercase leading-tight drop-shadow-md truncate sm:whitespace-normal">
-                Ballari Institute Of Technology and Management
+                Ballari Institute of Technology and Management
               </span>
               <span className="text-[10px] sm:text-xs md:text-base text-white/90 font-bold tracking-wider sm:tracking-widest uppercase truncate sm:whitespace-normal">
                 Department of Master of Computer Applications

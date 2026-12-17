@@ -1,5 +1,6 @@
 import report from "@/review/data/semester-one-t1.json";
 import PageHeader from "@/review/components/common/PageHeader";
+import StudentRecords from "@/review/components/StudentRecords";
 
 import SemesterOneCharts from "@/review/components/SemesterOneCharts";
 import { semesterOneAnalysis, type Metric } from "@/review/lib/semester-one-analysis";
@@ -36,21 +37,7 @@ export default function SemesterOneReport({ metric }: { metric: Metric }) {
         }));
         return <section key={label} aria-labelledby={`section-${section.name}`}>
           <h2 id={`section-${section.name}`} className="text-2xl font-semibold">{label}</h2>
-          <p className="mb-4 text-sm text-muted-foreground">{section.students.length} students · {subjects.length} subjects</p>
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${label} student records`}>
-            <table className="w-full text-sm">
-              <caption className="sr-only">{label} · {title}</caption>
-              <thead><tr>
-                {["Roll", "T-USN", "Student"].map(name => <th key={name} scope="col" className={cell}>{name}</th>)}
-                {subjects.map(subject => <th key={subject.code} scope="col" className={cell}>{subject.name}<small className="block font-normal">{subject.code}</small></th>)}
-              </tr></thead>
-              <tbody>{section.students.map(student => <tr key={student.usn}>
-                <td className={cell}>{student.roll}</td><td className={`${cell} whitespace-nowrap`}>{student.usn}</td>
-                <th scope="row" className={`${cell} text-left font-medium`}>{student.name}</th>
-                {subjectIndexes.map(({ subject, index }) => <td key={subject.code} className={cell}>{display(student[metric][index], attendance)}</td>)}
-              </tr>)}</tbody>
-            </table>
-          </div>
+          <StudentRecords section={section} subjects={subjects} metric={metric} />
           <details className="mt-4 rounded-lg border p-4">
             <summary className="cursor-pointer font-semibold">Workbook summary · {label}</summary>
             <div className="mt-3 overflow-x-auto" role="region" aria-label={`${label} workbook summary`} tabIndex={0}>

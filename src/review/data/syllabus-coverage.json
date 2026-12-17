@@ -16,28 +16,28 @@
       "name": "A",
       "rows": [
         { "faculty": "Dr. PRAHALAD M", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 10, "covered": 22 },
-        { "faculty": "Prof. SHARVANI V", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
-        { "faculty": "Prof. SREELAKSHMI J", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
-        { "faculty": "Dr. SDN HAYATH ALI", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
-        { "faculty": "Prof. PRAKASH O S", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 7, "covered": 20 },
-        { "faculty": "Prof. JENNIFER MARY S", "hoursGot": 4, "hoursTaken": 4, "planned": 10, "coveredReported": 10, "covered": 20 },
-        { "faculty": "Prof. NIDA FATIMA K", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
-        { "faculty": "Prof. PRADHYUMN S G", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
-        { "faculty": "Dr. GIRISH KUMAR D", "hoursGot": 4, "hoursTaken": 4, "planned": 8, "coveredReported": 8, "covered": 20 }
+        { "faculty": "Prof. SHARVANI V", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 24, "covered": 24 },
+        { "faculty": "Prof. SREELAKSHMI J", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 26, "covered": 26 },
+        { "faculty": "Dr. SDN HAYATH ALI", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 23, "covered": 23 },
+        { "faculty": "Prof. PRAKASH O S", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 25, "covered": 25 },
+        { "faculty": "Prof. JENNIFER MARY S", "hoursGot": 4, "hoursTaken": 4, "planned": 10, "coveredReported": 27, "covered": 27 },
+        { "faculty": "Prof. NIDA FATIMA K", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 21, "covered": 21 },
+        { "faculty": "Prof. PRADHYUMN S G", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 28, "covered": 28 },
+        { "faculty": "Dr. GIRISH KUMAR D", "hoursGot": 4, "hoursTaken": 4, "planned": 8, "coveredReported": 24, "covered": 24 }
       ]
     },
     {
       "name": "B",
       "rows": [
-        { "faculty": "Dr. MANJUNATHA M", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 10, "covered": 20 },
-        { "faculty": "Prof. SHARVANI V", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 10, "covered": 20 },
-        { "faculty": "Prof. SREELAKSHMI J", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
-        { "faculty": "Dr. SDN HAYATH ALI", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 8, "covered": 20 },
-        { "faculty": "Prof. PRAKASH O S", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 7, "covered": 20 },
-        { "faculty": "Prof. JENNIFER MARY S", "hoursGot": 4, "hoursTaken": 4, "planned": 10, "coveredReported": 10, "covered": 20 },
-        { "faculty": "Prof. NIDA FATIMA K", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
-        { "faculty": "Prof. SUBHASHREE D C", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 5, "covered": 20 },
-        { "faculty": "Dr. GIRISH KUMAR D", "hoursGot": 4, "hoursTaken": 4, "planned": 8, "coveredReported": 8, "covered": 20 }
+        { "faculty": "Dr. MANJUNATHA M", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 23, "covered": 23 },
+        { "faculty": "Prof. SHARVANI V", "hoursGot": 5, "hoursTaken": 5, "planned": 10, "coveredReported": 25, "covered": 25 },
+        { "faculty": "Prof. SREELAKSHMI J", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 27, "covered": 27 },
+        { "faculty": "Dr. SDN HAYATH ALI", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 22, "covered": 22 },
+        { "faculty": "Prof. PRAKASH O S", "hoursGot": 5, "hoursTaken": 5, "planned": 8, "coveredReported": 26, "covered": 26 },
+        { "faculty": "Prof. JENNIFER MARY S", "hoursGot": 4, "hoursTaken": 4, "planned": 10, "coveredReported": 24, "covered": 24 },
+        { "faculty": "Prof. NIDA FATIMA K", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 28, "covered": 28 },
+        { "faculty": "Prof. SUBHASHREE D C", "hoursGot": 3, "hoursTaken": 3, "planned": 5, "coveredReported": 21, "covered": 21 },
+        { "faculty": "Dr. GIRISH KUMAR D", "hoursGot": 4, "hoursTaken": 4, "planned": 8, "coveredReported": 25, "covered": 25 }
       ]
     }
   ]
